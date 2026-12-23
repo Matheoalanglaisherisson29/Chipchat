@@ -1,0 +1,48 @@
+
+:root {
+  --primary: #3478f6;
+  --background: #101b35;
+  --surface: #1b2945;
+  --text: #ffffff;
+  --muted: #9aabc9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.logo {
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.search:focus {
+  outline: 2px solid var(--primary);
+}
+
+nav button:hover {
+  color: var(--primary);
+}
+
+.empty {
+  border: 1px solid #293b5c;
+  box-shadow: 0 12px 35px rgba(0,0,0,.15);
+}
