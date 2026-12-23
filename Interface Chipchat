@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#101b35">
+
+  <title>ChipChat</title>
+
+  <style>
+
+    * { box-sizing: border-box; }
+
+    body {
+
+      margin: 0;
+
+      background: #101b35;
+
+      color: white;
+
+      font-family: Arial, sans-serif;
+
+    }
+
+    header {
+
+      padding: 24px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      border-bottom: 1px solid #293653;
+
+    }
+
+    .logo { font-size: 26px; font-weight: bold; }
+
+    .logo span { color: #5794ff; }
+
+    main { padding: 24px; max-width: 850px; margin: auto; }
+
+    .search {
+
+      width: 100%; padding: 15px; border: 0;
+
+      border-radius: 14px; background: #202e4c;
+
+      color: white; font-size: 16px;
+
+    }
+
+    h2 { margin-top: 30px; }
+
+    .empty {
+
+      margin-top: 20px; padding: 35px 20px;
+
+      background: #1b2945; border-radius: 20px;
+
+      text-align: center;
+
+    }
+
+    nav {
+
+      display: flex; justify-content: space-around;
+
+      gap: 8px; padding: 15px 5px;
+
+      background: #172440; position: fixed;
+
+      bottom: 0; width: 100%;
+
+    }
+
+    nav button {
+
+      background: none; border: 0; color: white;
+
+      font-size: 12px; padding: 8px;
+
+    }
+
+    nav button span { display: block; font-size: 21px; margin-bottom: 5px; }
+
+    @media(min-width:700px) {
+
+      nav { position: static; justify-content: center; }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">Chip<span>Chat</span></div>
+
+    <div>●</div>
+
+  </header>
+
+  <main>
+
+    <h2>Messages</h2>
+
+    <input class="search" placeholder="Rechercher une conversation...">
+
+    <section class="empty">
+
+      <div style="font-size:42px">💬</div>
+
+      <h3>Bienvenue sur ChipChat</h3>
+
+      <p>Tes conversations commenceront ici.</p>
+
+    </section>
+
+  </main>
+
+  <nav>
+
+    <button><span>💬</span>Messages</button>
+
+    <button><span>👥</span>Amis</button>
+
+    <button><span>📸</span>Caméra</button>
+
+    <button><span>✨</span>Chip AI</button>
+
+    <button><span>⚙️</span>Profil</button>
+    button>
+
+  </nav>
+
+</body>
+
+</html>
