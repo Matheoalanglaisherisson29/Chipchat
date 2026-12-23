@@ -8,14 +8,12 @@
   <title>ChipChat</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       background: #101b35;
-      color: #fff;
+      color: white;
       font-family: Arial, sans-serif;
       padding-bottom: 90px;
     }
@@ -33,9 +31,7 @@
       font-weight: bold;
     }
 
-    .logo span {
-      color: #5794ff;
-    }
+    .logo span { color: #5794ff; }
 
     .avatar {
       background: #25385c;
@@ -72,9 +68,7 @@
       text-align: center;
     }
 
-    .empty-icon {
-      font-size: 45px;
-    }
+    .empty-icon { font-size: 45px; }
 
     .empty p {
       color: #aebbd2;
@@ -109,9 +103,7 @@
       margin-bottom: 10px;
     }
 
-    .quick-card small {
-      color: #aebbd2;
-    }
+    .quick-card small { color: #aebbd2; }
 
     nav {
       position: fixed;
@@ -140,33 +132,13 @@
       margin-bottom: 5px;
     }
 
-    nav button.active {
-      color: #5794ff;
-    }
+    nav button.active { color: #5794ff; }
 
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .blue-button {
-      border: 0;
-      border-radius: 12px;
-      padding: 13px 20px;
-      background: #3478ed;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
+    .page { display: none; }
+    .page.active { display: block; }
 
     @media (min-width: 700px) {
-      body {
-        padding-bottom: 30px;
-      }
-
+      body { padding-bottom: 30px; }
       nav {
         position: static;
         justify-content: center;
@@ -177,30 +149,23 @@
 </head>
 
 <body>
-
   <header>
     <div class="logo">Chip<span>Chat</span></div>
     <div class="avatar">👤</div>
   </header>
 
   <main>
-
     <section id="messages" class="page active">
       <h2>Messages</h2>
 
-      <input
-        class="search"
-        type="search"
-        placeholder="Rechercher une conversation..."
-      >
+      <input class="search" type="search"
+        placeholder="Rechercher une conversation...">
 
       <div class="empty">
         <div class="empty-icon">💬</div>
         <h3>Bienvenue sur ChipChat</h3>
-        <p>
-          Tes conversations commenceront ici.
-          Retrouve tes amis et partage tes moments.
-        </p>
+        <p>Tes conversations commenceront ici.
+          Retrouve tes amis et partage tes moments.</p>
       </div>
 
       <h3 class="section-title">Découvrir ChipChat</h3>
@@ -268,26 +233,21 @@
         <p>Personnalise bientôt tes couleurs et ton apparence.</p>
       </div>
     </section>
-
   </main>
 
   <nav>
     <button class="active" data-page="messages">
       <span>💬</span>Messages
     </button>
-
     <button data-page="friends">
       <span>👥</span>Amis
     </button>
-
     <button data-page="camera">
       <span>📸</span>Caméra
     </button>
-
     <button data-page="ai">
       <span>✨</span>Chip AI
     </button>
-
     <button data-page="profile">
       <span>⚙️</span>Profil
     </button>
@@ -302,10 +262,7 @@
         const destination = button.dataset.page;
 
         pages.forEach(page => {
-          page.classList.toggle(
-            "active",
-            page.id === destination
-          );
+          page.classList.toggle("active", page.id === destination);
         });
 
         document.querySelectorAll("nav button").forEach(navButton => {
@@ -319,6 +276,5 @@
       });
     });
   </script>
-
 </body>
 </html>
