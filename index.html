@@ -2,279 +2,339 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101b35">
-  <title>ChipChat</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChipChat</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #101b35;
-      color: white;
-      font-family: Arial, sans-serif;
-      padding-bottom: 90px;
-    }
-
-    header {
-      padding: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #293653;
-    }
-
-    .logo {
-      font-size: 27px;
-      font-weight: bold;
-    }
-
-    .logo span { color: #5794ff; }
-
-    .avatar {
-      background: #25385c;
-      border-radius: 50%;
-      padding: 12px;
-    }
-
-    main {
-      max-width: 850px;
-      margin: auto;
-      padding: 22px;
-    }
-
-    h2 {
-      font-size: 25px;
-      margin-bottom: 20px;
-    }
-
-    .search {
-      width: 100%;
-      padding: 16px;
-      border: 1px solid #304365;
-      border-radius: 15px;
-      background: #202e4c;
-      color: white;
-      font-size: 15px;
-    }
-
-    .empty {
-      margin-top: 25px;
-      padding: 35px 20px;
-      background: #1b2945;
-      border-radius: 20px;
-      text-align: center;
-    }
-
-    .empty-icon { font-size: 45px; }
-
-    .empty p {
-      color: #aebbd2;
-      line-height: 1.5;
-    }
-
-    .section-title {
-      margin-top: 35px;
-      margin-bottom: 15px;
-    }
-
-    .quick-menu {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .quick-card {
-      background: #1b2945;
-      border: 1px solid #304365;
-      border-radius: 17px;
-      padding: 20px;
-      color: white;
-      text-align: left;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .quick-card span {
-      display: block;
-      font-size: 25px;
-      margin-bottom: 10px;
-    }
-
-    .quick-card small { color: #aebbd2; }
-
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-around;
-      background: #172440;
-      border-top: 1px solid #304365;
-      padding: 12px 3px;
-      z-index: 10;
-    }
-
-    nav button {
-      background: none;
-      border: 0;
-      color: #b8c5dd;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    nav button span {
-      display: block;
-      font-size: 22px;
-      margin-bottom: 5px;
-    }
-
-    nav button.active { color: #5794ff; }
-
-    .page { display: none; }
-    .page.active { display: block; }
-
-    @media (min-width: 700px) {
-      body { padding-bottom: 30px; }
-      nav {
-        position: static;
-        justify-content: center;
-        gap: 35px;
-      }
-    }
-  </style>
+<style>
+:root {
+  --blue:#3985ff;
+  --bg:#071426;
+  --panel:#10233d;
+  --text:#ffffff;
+  --muted:#a8bad2;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+header{
+  padding:20px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid #203653;
+}
+.logo{font-size:27px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#60a5fa}
+main{max-width:720px;margin:auto;padding:18px}
+.panel{
+  background:var(--panel);border:1px solid #263e5c;
+  border-radius:22px;padding:22px;margin-bottom:16px;
+}
+h1{font-size:27px}
+h2{font-size:21px}
+p{color:var(--muted);line-height:1.5}
+input{
+  width:100%;padding:15px;margin:8px 0;
+  background:#071426;border:1px solid #345071;
+  color:white;border-radius:13px;font-size:16px;
+}
+button{
+  border:0;border-radius:15px;padding:14px;
+  color:white;background:var(--blue);
+  font-size:15px;font-weight:650;cursor:pointer;
+  transition:transform .2s,background .2s;
+}
+button:active{transform:scale(.94)}
+.secondary{background:#203653}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#status{color:#93c5fd;min-height:22px}
+.page{display:none}
+.page.active{display:block}
+nav{
+  position:sticky;bottom:0;background:#071426;
+  display:flex;justify-content:space-around;gap:5px;
+  padding:10px 5px;border-top:1px solid #263e5c;
+}
+nav button{
+  background:transparent;color:#9eb3ce;
+  min-width:0;flex:1;padding:10px 3px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:11px;
+}
+nav button.active{color:#60a5fa;background:#122b4b}
+nav i{width:23px;height:23px}
+.tile-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.tile{
+  background:#142b49;border:1px solid #2c4565;
+  border-radius:18px;padding:19px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.tile i{width:30px;height:30px;color:#60a5fa}
+.tile span{font-weight:650}
+.tile:active{background:#1b3d66}
+video{width:100%;border-radius:16px;background:black}
+.small{font-size:12px}
+[hidden]{display:none!important}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="logo">Chip<span>Chat</span></div>
-    <div class="avatar">👤</div>
-  </header>
 
-  <main>
-    <section id="messages" class="page active">
-      <h2>Messages</h2>
+<header>
+  <div class="logo">Chip<span>Chat</span></div>
+  <button id="logout" class="secondary" hidden>
+    <i data-lucide="log-out"></i>
+  </button>
+</header>
 
-      <input class="search" type="search"
-        placeholder="Rechercher une conversation...">
+<main>
 
-      <div class="empty">
-        <div class="empty-icon">💬</div>
-        <h3>Bienvenue sur ChipChat</h3>
-        <p>Tes conversations commenceront ici.
-          Retrouve tes amis et partage tes moments.</p>
-      </div>
+<section id="auth" class="panel">
+  <h1>Bienvenue sur ChipChat 💙</h1>
+  <p>Discute, partage et retrouve tes amis.</p>
+  <h2>Créer ton compte</h2>
+  <input id="username" placeholder="Ton pseudo" maxlength="24">
+  <input id="email" type="email" placeholder="Ton adresse e-mail">
+  <input id="password" type="password" placeholder="Mot de passe">
+  <div class="actions">
+    <button id="signup">Créer mon compte</button>
+    <button id="login" class="secondary">Connexion</button>
+  </div>
+  <p id="status"></p>
+</section>
 
-      <h3 class="section-title">Découvrir ChipChat</h3>
+<section id="app" hidden>
 
-      <div class="quick-menu">
-        <button class="quick-card" data-page="friends">
-          <span>👥</span>
-          Trouver des amis
-          <small>Fais de nouvelles rencontres</small>
-        </button>
-
-        <button class="quick-card" data-page="camera">
-          <span>📸</span>
-          Caméra
-          <small>Capture tes moments</small>
-        </button>
-
-        <button class="quick-card" data-page="ai">
-          <span>✨</span>
-          Chip AI
-          <small>Ton assistant intelligent</small>
-        </button>
-
-        <button class="quick-card" data-page="profile">
-          <span>⚙️</span>
-          ChipStyle
-          <small>Personnalise ton application</small>
-        </button>
-      </div>
-    </section>
-
-    <section id="friends" class="page">
-      <h2>👥 Amis</h2>
-      <input class="search" placeholder="Rechercher un pseudo...">
-      <div class="empty">
-        <div class="empty-icon">🌎</div>
-        <h3>Retrouve tes amis</h3>
-        <p>La recherche d'amis sera disponible ici.</p>
-      </div>
-    </section>
-
-    <section id="camera" class="page">
-      <h2>📸 Caméra</h2>
-      <div class="empty">
-        <div class="empty-icon">📷</div>
-        <h3>Capture ton moment</h3>
-        <p>Ton espace photo et vidéo ChipChat.</p>
-      </div>
-    </section>
-
-    <section id="ai" class="page">
-      <h2>✨ Chip AI</h2>
-      <div class="empty">
-        <div class="empty-icon">🤖</div>
-        <h3>Découvre Chip AI</h3>
-        <p>Ton assistant intelligent intégré à ChipChat.</p>
-      </div>
-    </section>
-
-    <section id="profile" class="page">
-      <h2>⚙️ Profil et paramètres</h2>
-      <div class="empty">
-        <div class="empty-icon">🎨</div>
-        <h3>ChipStyle</h3>
-        <p>Personnalise bientôt tes couleurs et ton apparence.</p>
-      </div>
-    </section>
-  </main>
-
-  <nav>
-    <button class="active" data-page="messages">
-      <span>💬</span>Messages
+<div id="messages" class="page active">
+  <div class="panel">
+    <h1>Messages 💬</h1>
+    <p>Ton espace de discussion ChipChat.</p>
+    <p id="accountInfo"></p>
+  </div>
+  <div class="tile-grid">
+    <button class="tile" data-open="friends">
+      <i data-lucide="users"></i><span>Retrouver des amis</span>
     </button>
-    <button data-page="friends">
-      <span>👥</span>Amis
+    <button class="tile" data-open="camera">
+      <i data-lucide="camera"></i><span>Prendre une photo</span>
     </button>
-    <button data-page="camera">
-      <span>📸</span>Caméra
-    </button>
-    <button data-page="ai">
-      <span>✨</span>Chip AI
-    </button>
-    <button data-page="profile">
-      <span>⚙️</span>Profil
-    </button>
-  </nav>
+  </div>
+</div>
 
-  <script>
-    const buttons = document.querySelectorAll("[data-page]");
-    const pages = document.querySelectorAll(".page");
+<div id="friends" class="page">
+  <div class="panel">
+    <h1><i data-lucide="users"></i> Amis</h1>
+    <p>Recherche des personnes par leur pseudo.</p>
+    <input id="friendSearch" placeholder="Rechercher un pseudo">
+    <button id="searchFriends">Rechercher</button>
+    <div id="friendResults"></div>
+  </div>
+</div>
 
-    buttons.forEach(button => {
-      button.addEventListener("click", () => {
-        const destination = button.dataset.page;
+<div id="camera" class="page">
+  <div class="panel">
+    <h1><i data-lucide="camera"></i> Caméra</h1>
+    <p>Autorise l'accès à la caméra de ton appareil.</p>
+    <video id="cameraVideo" autoplay playsinline hidden></video>
+    <div class="actions">
+      <button id="startCamera">Ouvrir</button>
+      <button id="stopCamera" class="secondary">Fermer</button>
+    </div>
+    <p id="cameraStatus"></p>
+  </div>
+</div>
 
-        pages.forEach(page => {
-          page.classList.toggle("active", page.id === destination);
-        });
+<div id="chipai" class="page">
+  <div class="panel">
+    <h1><i data-lucide="sparkles"></i> Chip AI</h1>
+    <p>Ton assistant intelligent intégré à ChipChat.</p>
+    <p>La connexion à l'intelligence artificielle sera ajoutée ensuite.</p>
+  </div>
+</div>
 
-        document.querySelectorAll("nav button").forEach(navButton => {
-          navButton.classList.toggle(
-            "active",
-            navButton.dataset.page === destination
-          );
-        });
+<div id="profile" class="page">
+  <div class="panel">
+    <h1><i data-lucide="user-round"></i> Mon profil</h1>
+    <p id="profileEmail"></p>
+    <h2><i data-lucide="palette"></i> ChipStyle</h2>
+    <p>Personnalise bientôt les couleurs de ton application.</p>
+    <button id="blueTheme">Bleu par défaut</button>
+  </div>
+</div>
 
-        window.scrollTo(0, 0);
-      });
+</section>
+</main>
+
+<nav id="navigation" hidden>
+  <button class="active" data-page="messages">
+    <i data-lucide="message-circle"></i><span>Messages</span>
+  </button>
+  <button data-page="friends">
+    <i data-lucide="users"></i><span>Amis</span>
+  </button>
+  <button data-page="camera">
+    <i data-lucide="camera"></i><span>Caméra</span>
+  </button>
+  <button data-page="chipai">
+    <i data-lucide="sparkles"></i><span>Chip AI</span>
+  </button>
+  <button data-page="profile">
+    <i data-lucide="user-round"></i><span>Profil</span>
+  </button>
+</nav>
+
+<script>
+const SUPABASE_URL="https://kwmhmogusldfbxdnqend.supabase.co";
+const SUPABASE_KEY="COLLE_TA_NOUVELLE_CLE_PUBLISHABLE_ICI";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+
+function icons(){
+  if(window.lucide) lucide.createIcons();
+}
+
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  $(name).classList.add("active");
+  document.querySelector(`nav button[data-page="${name}"]`)?.classList.add("active");
+  icons();
+}
+
+async function refresh(){
+  const {data:{session}}=await db.auth.getSession();
+  $("auth").hidden=!!session;
+  $("app").hidden=!session;
+  $("navigation").hidden=!session;
+  $("logout").hidden=!session;
+
+  if(session){
+    $("accountInfo").textContent=session.user.email;
+    $("profileEmail").textContent=session.user.email;
+    showPage("messages");
+  }
+  icons();
+}
+
+$("signup").onclick=async()=>{
+  const username=$("username").value.trim();
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(!username||!email||password.length<8){
+    $("status").textContent="Remplis les champs. Mot de passe : 8 caractères minimum.";
+    return;
+  }
+
+  $("status").textContent="Création du compte...";
+  const {error}=await db.auth.signUp({
+    email,password,options:{data:{username}}
+  });
+
+  $("status").textContent=error?error.message:
+    "Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";
+  await refresh();
+};
+
+$("login").onclick=async()=>{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email||!password){
+    $("status").textContent="Entre ton e-mail et ton mot de passe.";
+    return;
+  }
+
+  $("status").textContent="Connexion...";
+  const {error}=await db.auth.signInWithPassword({email,password});
+  $("status").textContent=error?error.message:"Connexion réussie !";
+  await refresh();
+};
+
+$("logout").onclick=async()=>{
+  await db.auth.signOut();
+  stopCamera();
+  await refresh();
+};
+
+document.querySelectorAll("nav button").forEach(b=>{
+  b.onclick=()=>showPage(b.dataset.page);
+});
+
+document.querySelectorAll("[data-open]").forEach(b=>{
+  b.onclick=()=>showPage(b.dataset.open);
+});
+
+$("searchFriends").onclick=async()=>{
+  const term=$("friendSearch").value.trim();
+  if(term.length<2){
+    $("friendResults").textContent="Entre au moins deux caractères.";
+    return;
+  }
+
+  const {data,error}=await db.from("profiles")
+    .select("username,display_name")
+    .eq("discoverable",true)
+    .ilike("username","%"+term+"%")
+    .limit(10);
+
+  $("friendResults").replaceChildren();
+
+  if(error){
+    $("friendResults").textContent=error.message;
+    return;
+  }
+
+  if(!data.length){
+    $("friendResults").textContent="Aucun profil trouvé.";
+    return;
+  }
+
+  data.forEach(person=>{
+    const p=document.createElement("p");
+    p.textContent=person.display_name||person.username;
+    $("friendResults").appendChild(p);
+  });
+};
+
+let cameraStream=null;
+
+async function startCamera(){
+  try{
+    cameraStream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:"user"},audio:false
     });
-  </script>
+    $("cameraVideo").srcObject=cameraStream;
+    $("cameraVideo").hidden=false;
+    $("cameraStatus").textContent="Caméra activée.";
+  }catch(e){
+    $("cameraStatus").textContent="Caméra indisponible ou autorisation refusée.";
+  }
+}
+
+function stopCamera(){
+  if(cameraStream){
+    cameraStream.getTracks().forEach(t=>t.stop());
+    cameraStream=null;
+  }
+  $("cameraVideo").srcObject=null;
+  $("cameraVideo").hidden=true;
+  $("cameraStatus").textContent="Caméra fermée.";
+}
+
+$("startCamera").onclick=startCamera;
+$("stopCamera").onclick=stopCamera;
+
+$("blueTheme").onclick=()=>{
+  document.documentElement.style.setProperty("--blue","#3985ff");
+};
+
+db.auth.onAuthStateChange(()=>refresh());
+refresh();
+icons();
+</script>
 </body>
 </html>
