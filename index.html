@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -63,6 +64,16 @@ nav i{width:22px;height:22px}
 .chat-compose{display:flex;gap:8px;align-items:center;margin-top:12px}
 .chat-compose textarea{flex:1;margin:0}
 .chat-compose button{min-height:48px}
+.ai-heading{display:flex;align-items:center;gap:12px}
+.ai-avatar{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:var(--accent);font-size:24px;flex-shrink:0}
+.ai-messages{display:flex;flex-direction:column;gap:12px;min-height:250px;max-height:55vh;overflow-y:auto;padding:12px 2px}
+.ai-bubble{max-width:88%;padding:13px 15px;border-radius:17px;background:var(--panel2);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.ai-bubble.mine{background:var(--accent);align-self:flex-end}
+.ai-bubble small{display:block;font-size:11px;opacity:.75;margin-top:6px}
+.ai-compose{display:flex;gap:8px;align-items:center;margin-top:12px}
+.ai-compose textarea{flex:1;margin:0;min-height:48px;max-height:130px}
+.ai-compose button{min-width:50px;min-height:48px}
+.ai-welcome{padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--panel2);margin-bottom:8px}
 @media(max-width:480px){nav button{font-size:9px}.color-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -159,7 +170,30 @@ nav i{width:22px;height:22px}
 </div>
 </div>
 
-<div id="chipai" class="page"><div class="panel"><h1>Chip AI ✨</h1><p>Ton assistant intelligent intégré à ChipChat.</p><p>La connexion à l'intelligence artificielle sera ajoutée ensuite.</p></div></div>
+<!-- PAGE CHIP AI -->
+<div id="chipai" class="page">
+<div class="panel">
+<div class="ai-heading">
+<div class="ai-avatar">✨</div>
+<div>
+<h1 style="margin:0">Chip AI</h1>
+<p style="margin:5px 0 0">Ton assistant intelligent</p>
+</div>
+</div>
+<p>Bienvenue ! Pose-moi une question ou raconte-moi ce que tu souhaites faire. 💙</p>
+<div id="aiMessages" class="ai-messages">
+<div class="ai-welcome">
+<strong>✨ Bonjour !</strong>
+<p style="margin-bottom:0">Je suis Chip AI, ton assistant dans ChipChat. Comment puis-je t'aider ?</p>
+</div>
+</div>
+<div class="ai-compose">
+<textarea id="aiInput" rows="1" maxlength="2000" placeholder="Écris ton message à Chip AI..."></textarea>
+<button id="aiSend" aria-label="Envoyer à Chip AI"><i data-lucide="send"></i></button>
+</div>
+<p id="aiStatus" class="status"></p>
+</div>
+</div>
 
 <div id="profile" class="page">
 <div class="panel">
@@ -205,6 +239,7 @@ let currentUser=null,currentProfile=null,authMode="signup";
 let cameraStream=null,cameraFacingMode="environment",scanAnimation=null,scanActive=false,cameraStarting=false;
 let lastScannedValue="",scannedUser=null,photoData=null,acceptedFriends=[];
 let activeConversation=null,activeFriend=null,messageTimer=null;
+let aiSending=false;
 
 function icons(){if(window.lucide)lucide.createIcons()}
 
@@ -261,8 +296,7 @@ if(!currentUser||!userId)return "none";
 const {data,error}=await db.from("friend_requests")
 .select("id,sender_id,receiver_id,status")
 .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${userId}),and(sender_id.eq.${userId},receiver_id.eq.${currentUser.id})`)
-.in("status",["pending","accepted"])
-.limit(1);
+.in("status",["pending","accepted"]).limit(1);
 if(error)return "unknown";
 if(!data?.length)return "none";
 return data[0].status==="accepted"?"accepted":"pending";
@@ -325,8 +359,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.data
 async function openConversation(friend){
 if(!currentUser||!friend?.id)return;
 if(await friendshipState(friend.id)!=="accepted"){
-alert("Vous devez être amis pour discuter.");
-return;
+alert("Vous devez être amis pour discuter.");return;
 }
 activeFriend=friend;
 $("chatTitle").textContent=profileName(friend);
@@ -335,8 +368,7 @@ $("chatMessages").textContent="Ouverture de la conversation...";
 $("chatStatus").textContent="";
 showPage("chat");
 const {data:rows,error}=await db.from("conversations").select("id,user_a_id,user_b_id")
-.or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`)
-.limit(1);
+.or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`).limit(1);
 if(error){$("chatMessages").textContent="Erreur : "+error.message;return}
 if(rows?.length){activeConversation=rows[0]}
 else{
@@ -373,11 +405,7 @@ async function sendMessage(){
 const content=$("messageInput").value.trim();
 if(!content||!activeConversation||!currentUser)return;
 $("sendMessage").disabled=true;$("chatStatus").textContent="Envoi...";
-const {error}=await db.from("messages").insert({
-conversation_id:activeConversation.id,
-sender_id:currentUser.id,
-content
-});
+const {error}=await db.from("messages").insert({conversation_id:activeConversation.id,sender_id:currentUser.id,content});
 $("sendMessage").disabled=false;
 if(error){$("chatStatus").textContent="Message non envoyé : "+error.message;return}
 $("messageInput").value="";$("chatStatus").textContent="";
@@ -386,6 +414,74 @@ await loadMessages();
 $("sendMessage").onclick=sendMessage;
 $("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
 $("backToMessages").onclick=()=>showPage("messages");
+
+/* CHIP AI */
+function addAIMessage(content,mine=false){
+const box=$("aiMessages");
+const bubble=document.createElement("div");
+bubble.className="ai-bubble"+(mine?" mine":"");
+const text=document.createElement("div");
+text.textContent=content;
+bubble.append(text);
+box.append(bubble);
+box.scrollTop=box.scrollHeight;
+}
+
+async function sendAIMessage(){
+const input=$("aiInput");
+const message=input.value.trim();
+
+if(!message||aiSending)return;
+if(!currentUser){
+$("aiStatus").textContent="Connecte-toi pour utiliser Chip AI.";
+return;
+}
+
+aiSending=true;
+$("aiSend").disabled=true;
+$("aiStatus").textContent="Chip AI réfléchit...";
+addAIMessage(message,true);
+input.value="";
+
+try{
+const {data,error}=await db.functions.invoke("chip-ai",{
+body:{message}
+});
+
+if(error){
+throw error;
+}
+
+if(data?.error){
+throw new Error(data.error);
+}
+
+if(data?.reply){
+addAIMessage(data.reply);
+}else{
+addAIMessage("Je n'ai pas reçu de réponse. Réessaie.");
+}
+
+$("aiStatus").textContent="";
+
+}catch(error){
+console.error("Chip AI :",error);
+addAIMessage("Je n'arrive pas à répondre pour le moment. Vérifie la fonction chip-ai dans Supabase et réessaie.");
+$("aiStatus").textContent="Erreur de connexion à Chip AI.";
+}finally{
+aiSending=false;
+$("aiSend").disabled=false;
+input.focus();
+}
+}
+
+$("aiSend").onclick=sendAIMessage;
+$("aiInput").addEventListener("keydown",e=>{
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();
+sendAIMessage();
+}
+});
 
 async function refresh(){
 const {data:{session}}=await db.auth.getSession();
