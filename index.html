@@ -11,56 +11,25 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
 :root{
---accent:#69b7ff;
---bg:#f2f8ff;
---panel:#ffffff;
---panel2:#e8f3ff;
---text:#172b45;
---muted:#70849d;
---border:#d8e9fa;
-color-scheme:light;
+--accent:#69b7ff;--bg:#f2f8ff;--panel:#fff;--panel2:#e8f3ff;
+--text:#172b45;--muted:#70849d;--border:#d8e9fa;color-scheme:light;
 }
 :root[data-theme="dark"]{
---bg:#091525;
---panel:#12243a;
---panel2:#1a304b;
---text:#f4f8ff;
---muted:#a9bdd5;
---border:#29415e;
-color-scheme:dark;
+--bg:#091525;--panel:#12243a;--panel2:#1a304b;
+--text:#f4f8ff;--muted:#a9bdd5;--border:#29415e;color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;background:var(--bg);color:var(--text);
-font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
-transition:background .25s,color .25s
-}
-header{
-position:sticky;top:0;z-index:4;padding:16px 20px;
-display:flex;justify-content:space-between;align-items:center;
-background:var(--panel);border-bottom:1px solid var(--border);
-}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;transition:background .25s,color .25s}
+header{position:sticky;top:0;z-index:4;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-bottom:1px solid var(--border)}
 .logo{font-size:26px;font-weight:800}.logo span{color:var(--accent)}
 main{max-width:720px;margin:auto;padding:16px 16px 110px}
-.panel{
-background:var(--panel);border:1px solid var(--border);
-border-radius:22px;padding:20px;margin-bottom:15px;
-box-shadow:0 5px 22px rgba(65,130,190,.05);
-}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:20px;margin-bottom:15px;box-shadow:0 5px 22px rgba(65,130,190,.05)}
 h1{font-size:26px}h2{font-size:20px}
 p{color:var(--muted);line-height:1.5}
-input,textarea{
-width:100%;padding:14px;margin:8px 0;background:var(--bg);
-border:1px solid var(--border);color:var(--text);
-border-radius:12px;font-size:16px
-}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:12px;font-size:16px}
 textarea{resize:vertical;min-height:48px}
 input[type=color]{height:55px;padding:5px}
-button{
-border:0;border-radius:14px;padding:13px 15px;
-background:var(--accent);color:#102a46;font-weight:700;cursor:pointer;
-transition:transform .15s,opacity .15s
-}
+button{border:0;border-radius:14px;padding:13px 15px;background:var(--accent);color:#102a46;font-weight:700;cursor:pointer;transition:transform .15s,opacity .15s}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
@@ -68,15 +37,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions button{flex:1}
 .page{display:none}.page.active{display:block}
-nav{
-position:fixed;bottom:0;left:0;right:0;z-index:5;
-display:flex;justify-content:space-around;gap:3px;padding:8px 3px max(8px,env(safe-area-inset-bottom));
-background:var(--panel);border-top:1px solid var(--border);overflow-x:auto;
-}
-nav button{
-flex:1;min-width:0;padding:8px 2px;display:flex;align-items:center;
-flex-direction:column;gap:5px;background:transparent;color:var(--muted);font-size:10px
-}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;gap:3px;padding:8px 3px max(8px,env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--border);overflow-x:auto}
+nav button{flex:1;min-width:0;padding:8px 2px;display:flex;align-items:center;flex-direction:column;gap:5px;background:transparent;color:var(--muted);font-size:10px}
 nav button.active{color:#2385e8;background:var(--panel2)}
 :root[data-theme="dark"] nav button.active{color:var(--accent)}
 nav i{width:22px;height:22px}
@@ -127,21 +89,55 @@ nav i{width:22px;height:22px}
 .ai-progress{height:7px;background:var(--bg);border-radius:10px;overflow:hidden;margin-top:10px}
 .ai-progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
 .theme-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
-.theme-choice{
-background:var(--panel2);color:var(--text);border:2px solid var(--border);
-padding:13px 5px;border-radius:16px;display:flex;align-items:center;
-flex-direction:column;gap:8px;font-size:13px
-}
+.theme-choice{background:var(--panel2);color:var(--text);border:2px solid var(--border);padding:13px 5px;border-radius:16px;display:flex;align-items:center;flex-direction:column;gap:8px;font-size:13px}
 .theme-choice i{width:23px;height:23px}
 .theme-choice.selected{border-color:var(--accent);background:var(--panel2);color:#2385e8}
 :root[data-theme="dark"] .theme-choice.selected{color:var(--accent)}
 .theme-preview{display:flex;gap:8px;align-items:center;margin-top:8px}
 .theme-preview span{width:18px;height:18px;border-radius:50%;background:var(--accent)}
-@media(max-width:480px){
-nav button{font-size:9px}
-.color-grid{grid-template-columns:repeat(3,1fr)}
-.theme-options{gap:6px}
+
+/* CHIP AVATAR */
+.avatar-home{
+display:flex;align-items:center;justify-content:space-between;gap:15px;
+padding:17px;border-radius:22px;background:linear-gradient(135deg,#d9efff,#edf7ff);
+border:1px solid #c6e4ff;cursor:pointer;overflow:hidden;
 }
+:root[data-theme="dark"] .avatar-home{background:linear-gradient(135deg,#173b60,#12243a);border-color:#294f75}
+.avatar-home h2{margin:0 0 5px;color:#153a61}
+.avatar-home p{margin:0;color:#55718d;font-size:13px}
+:root[data-theme="dark"] .avatar-home h2{color:#eaf5ff}
+:root[data-theme="dark"] .avatar-home p{color:#b7cde3}
+.avatar-home-art{width:105px;height:112px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.avatar-home .chip-figure{transform:scale(.8)}
+.avatar-card{background:linear-gradient(145deg,#d9efff,#f4faff);border:1px solid #c6e4ff;border-radius:25px;padding:18px;text-align:center;overflow:hidden}
+:root[data-theme="dark"] .avatar-card{background:linear-gradient(145deg,#173b60,#12243a);border-color:#294f75}
+.avatar-stage{height:290px;display:flex;align-items:center;justify-content:center;perspective:900px;touch-action:pan-y;cursor:grab;user-select:none}
+.avatar-stage:active{cursor:grabbing}
+.avatar-rotator{width:190px;height:245px;position:relative;transform-style:preserve-3d;transition:transform .08s linear}
+.chip-figure{position:relative;width:170px;height:220px;transform-style:preserve-3d;animation:avatarFloat 3s ease-in-out infinite}
+@keyframes avatarFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.avatar-shadow{position:absolute;bottom:0;left:35px;width:100px;height:15px;background:#5487b5;opacity:.2;filter:blur(8px);border-radius:50%}
+.avatar-body{position:absolute;bottom:8px;left:28px;width:114px;height:105px;border-radius:48px 48px 30px 30px;background:var(--outfit,#3985ff);border:4px solid rgba(30,60,90,.12);z-index:1}
+.avatar-neck{position:absolute;top:113px;left:70px;width:30px;height:35px;background:var(--skin,#e9b995);border-radius:10px;z-index:2}
+.avatar-head{position:absolute;top:25px;left:39px;width:92px;height:112px;border-radius:45% 45% 42% 42%;background:var(--skin,#e9b995);z-index:3;box-shadow:inset -7px -5px 0 rgba(0,0,0,.06)}
+.avatar-ear{position:absolute;top:74px;width:17px;height:25px;border-radius:50%;background:var(--skin,#e9b995);z-index:2}
+.avatar-ear.left{left:31px}.avatar-ear.right{right:31px}
+.avatar-hair{position:absolute;top:17px;left:37px;width:96px;height:48px;border-radius:55% 55% 30% 20%;background:var(--hair,#38271f);z-index:4}
+.avatar-hair:after{content:"";position:absolute;top:20px;left:0;width:22px;height:35px;background:var(--hair,#38271f);border-radius:0 0 15px 15px}
+.avatar-eyes{position:absolute;top:75px;left:60px;z-index:5;display:flex;gap:29px}
+.avatar-eyes span{width:7px;height:9px;border-radius:50%;background:#263548}
+.avatar-smile{position:absolute;top:103px;left:75px;width:20px;height:10px;border-bottom:3px solid #8b4d48;border-radius:0 0 50% 50%;z-index:5}
+.avatar-shirt-mark{position:absolute;top:154px;left:70px;color:white;font-size:21px;z-index:4}
+.avatar-glasses{position:absolute;top:69px;left:53px;z-index:6;font-size:30px;letter-spacing:5px;color:#24374d}
+.avatar-cap{position:absolute;top:5px;left:31px;z-index:7;font-size:43px;transform:rotate(-8deg)}
+.avatar-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.avatar-controls button{width:100%}
+.avatar-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.avatar-option{padding:12px 5px;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:13px}
+.avatar-option.selected{border:2px solid var(--accent)}
+.avatar-option span{display:block;font-size:22px;margin-bottom:5px}
+.avatar-note{font-size:12px;text-align:center}
+@media(max-width:480px){nav button{font-size:9px}.color-grid{grid-template-columns:repeat(3,1fr)}.theme-options{gap:6px}.avatar-stage{height:260px}}
 </style>
 </head>
 <body>
@@ -151,66 +147,110 @@ nav button{font-size:9px}
 </header>
 <main>
 <section id="auth" class="panel">
-<h1>Bienvenue sur ChipChat 💙</h1>
-<p>Discute, partage et retrouve tes amis.</p>
-<div class="actions">
-<button id="showSignup">Créer un compte</button>
-<button id="showLogin" class="secondary">Connexion</button>
-</div>
+<h1>Bienvenue sur ChipChat 💙</h1><p>Discute, partage et retrouve tes amis.</p>
+<div class="actions"><button id="showSignup">Créer un compte</button><button id="showLogin" class="secondary">Connexion</button></div>
 <div id="usernameField"><h2>Choisis ton pseudo</h2><input id="username" placeholder="Ton pseudo" maxlength="24"></div>
 <h2 id="authTitle">Créer mon compte</h2>
 <input id="email" type="email" placeholder="Adresse e-mail">
 <input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)">
-<div class="actions">
-<button id="signup">Créer mon compte</button>
-<button id="login" class="secondary" hidden>Me connecter</button>
-</div>
+<div class="actions"><button id="signup">Créer mon compte</button><button id="login" class="secondary" hidden>Me connecter</button></div>
 <p id="status" class="status"></p>
 </section>
 <section id="app" hidden>
+
 <div id="messages" class="page active">
-<div class="panel"><h1>Messages 💬</h1><p>Bienvenue dans ton espace ChipChat.</p><h2 id="accountInfo"></h2></div>
+<div class="panel">
+<h1>Messages 💬</h1><p>Bienvenue dans ton espace ChipChat.</p><h2 id="accountInfo"></h2>
+</div>
+
+<div class="panel">
+<div class="avatar-home" id="openAvatar" role="button" tabindex="0">
+<div>
+<h2>Mon ChipAvatar ✨</h2>
+<p>Personnalise ton personnage et découvre ton style.</p>
+<p style="margin-top:10px;font-weight:700;color:#2385e8">Découvrir mon avatar →</p>
+</div>
+<div class="avatar-home-art">
+<div class="chip-figure" id="homeAvatarFigure">
+<div class="avatar-shadow"></div><div class="avatar-body"></div><div class="avatar-neck"></div>
+<div class="avatar-ear left"></div><div class="avatar-ear right"></div>
+<div class="avatar-head"></div><div class="avatar-hair"></div>
+<div class="avatar-eyes"><span></span><span></span></div><div class="avatar-smile"></div>
+<div class="avatar-shirt-mark">✦</div>
+</div>
+</div>
+</div>
+</div>
+
 <div class="panel">
 <h2>Mes conversations</h2>
 <input id="conversationSearch" placeholder="Rechercher un ami ou un pseudo..." autocomplete="off">
 <div id="conversationList"><p>Tes amis acceptés apparaîtront ici.</p></div>
 </div>
 </div>
-<div id="chat" class="page">
+
+<div id="avatar" class="page">
 <div class="panel">
 <div class="chat-header">
-<button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button>
-<div><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div>
+<button id="backFromAvatar" class="secondary"><i data-lucide="arrow-left"></i></button>
+<div><h1 style="margin:0">Mon ChipAvatar ✨</h1><p style="margin:4px 0">Ton personnage, ton style.</p></div>
 </div>
+<div class="avatar-card">
+<div class="avatar-stage" id="avatarStage" aria-label="Fais glisser pour faire tourner ton avatar">
+<div class="avatar-rotator" id="avatarRotator">
+<div class="chip-figure" id="avatarFigure">
+<div class="avatar-shadow"></div><div class="avatar-body"></div><div class="avatar-neck"></div>
+<div class="avatar-ear left"></div><div class="avatar-ear right"></div>
+<div class="avatar-head"></div><div class="avatar-hair"></div>
+<div class="avatar-eyes"><span></span><span></span></div><div class="avatar-smile"></div>
+<div class="avatar-shirt-mark">✦</div><div class="avatar-glasses" id="avatarGlasses"></div>
+<div class="avatar-cap" id="avatarCap"></div>
+</div>
+</div>
+</div>
+<strong>Fais glisser ton avatar pour le regarder sous tous les angles.</strong>
+<p class="avatar-note">Rotation à 360° avec ton doigt.</p>
+</div>
+<div class="avatar-controls">
+<button id="dressAvatar"><i data-lucide="shirt"></i> Habiller mon avatar</button>
+<button id="resetAvatar" class="secondary"><i data-lucide="rotate-ccw"></i> Réinitialiser</button>
+</div>
+<div id="avatarEditor" hidden>
+<h2>Personnalisation 🎨</h2>
+<p>Choisis l'apparence de ton ChipAvatar.</p>
+<h3>Teint</h3><div class="avatar-options" id="skinOptions"></div>
+<h3>Cheveux</h3><div class="avatar-options" id="hairOptions"></div>
+<h3>Tenue</h3><div class="avatar-options" id="outfitOptions"></div>
+<h3>Accessoires</h3><div class="avatar-options" id="accessoryOptions"></div>
+<p id="avatarStatus" class="status"></p>
+</div>
+</div>
+</div>
+
+<div id="chat" class="page">
+<div class="panel">
+<div class="chat-header"><button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button><div><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div></div>
 <div id="chatMessages" class="chat-messages"><p>Chargement des messages...</p></div>
-<div class="chat-compose">
-<textarea id="messageInput" rows="1" maxlength="4000" placeholder="Écris ton message..."></textarea>
-<button id="sendMessage" aria-label="Envoyer"><i data-lucide="send"></i></button>
-</div>
+<div class="chat-compose"><textarea id="messageInput" rows="1" maxlength="4000" placeholder="Écris ton message..."></textarea><button id="sendMessage" aria-label="Envoyer"><i data-lucide="send"></i></button></div>
 <p id="chatStatus" class="status"></p>
 </div>
 </div>
+
 <div id="friends" class="page">
 <div class="panel">
 <h1>Amis 👥</h1><p>Retrouve tes amis grâce à leur pseudo.</p>
-<input id="friendSearch" placeholder="Rechercher un pseudo">
-<button id="searchFriends">Rechercher</button>
-<div id="friendResults"></div>
+<input id="friendSearch" placeholder="Rechercher un pseudo"><button id="searchFriends">Rechercher</button><div id="friendResults"></div>
 </div>
 <div class="panel">
-<h2>Mon QR code personnel</h2>
-<p>Fais scanner ce code pour permettre à tes amis de retrouver ton profil.</p>
-<button id="generateQR">Afficher mon QR code</button>
-<div id="qrCode" hidden></div><p id="qrStatus" class="status"></p>
+<h2>Mon QR code personnel</h2><p>Fais scanner ce code pour permettre à tes amis de retrouver ton profil.</p>
+<button id="generateQR">Afficher mon QR code</button><div id="qrCode" hidden></div><p id="qrStatus" class="status"></p>
 </div>
 </div>
+
 <div id="requests" class="page">
-<div class="panel">
-<h1>Demandes d'amis 🔔</h1><p>Retrouve ici les personnes qui souhaitent devenir tes amis.</p>
-<button id="refreshRequests" class="secondary">Actualiser</button>
-<div id="requestList"></div>
+<div class="panel"><h1>Demandes d'amis 🔔</h1><p>Retrouve ici les personnes qui souhaitent devenir tes amis.</p><button id="refreshRequests" class="secondary">Actualiser</button><div id="requestList"></div></div>
 </div>
-</div>
+
 <div id="camera" class="page">
 <div class="panel">
 <h1>Caméra 📸</h1>
@@ -232,49 +272,30 @@ nav button{font-size:9px}
 <div id="scannedProfile" class="result" hidden></div>
 </div>
 </div>
+
 <div id="chipai" class="page">
 <div class="panel">
-<div class="ai-heading">
-<div class="ai-avatar">✨</div>
-<div><h1 style="margin:0">Chip AI</h1><p style="margin:5px 0 0">Ton assistant intelligent</p></div>
-</div>
+<div class="ai-heading"><div class="ai-avatar">✨</div><div><h1 style="margin:0">Chip AI</h1><p style="margin:5px 0 0">Ton assistant intelligent</p></div></div>
 <p>Discute avec Chip AI. La conversation est traitée directement sur ton appareil. 💙</p>
-<div class="ai-tools">
-<button id="aiStart" class="secondary">Charger Chip AI</button>
-<button id="aiClear" class="secondary">Effacer l'historique</button>
-</div>
+<div class="ai-tools"><button id="aiStart" class="secondary">Charger Chip AI</button><button id="aiClear" class="secondary">Effacer l'historique</button></div>
 <p id="aiStatus" class="status">Chip AI n'est pas encore chargé.</p>
 <div id="aiProgress" class="ai-progress" hidden><div id="aiProgressBar"></div></div>
-<div id="aiMessages" class="ai-messages">
-<div class="ai-welcome"><strong>✨ Bonjour !</strong><p style="margin-bottom:0">Je suis Chip AI. Charge-moi pour commencer à discuter.</p></div>
-</div>
-<div class="ai-compose">
-<textarea id="aiInput" rows="1" maxlength="2000" placeholder="Écris ton message à Chip AI..."></textarea>
-<button id="aiSend" aria-label="Envoyer à Chip AI"><i data-lucide="send"></i></button>
+<div id="aiMessages" class="ai-messages"><div class="ai-welcome"><strong>✨ Bonjour !</strong><p style="margin-bottom:0">Je suis Chip AI. Charge-moi pour commencer à discuter.</p></div></div>
+<div class="ai-compose"><textarea id="aiInput" rows="1" maxlength="2000" placeholder="Écris ton message à Chip AI..."></textarea><button id="aiSend" aria-label="Envoyer à Chip AI"><i data-lucide="send"></i></button></div>
 </div>
 </div>
-</div>
+
 <div id="profile" class="page">
 <div class="panel">
 <h1>Mon profil</h1><h2 id="profileUsername"></h2><p id="profileStatus" class="status"></p>
-
-<h2>Apparence 💙</h2>
-<p>Choisis comment ChipChat s'affiche sur ton appareil.</p>
+<h2>Apparence 💙</h2><p>Choisis comment ChipChat s'affiche sur ton appareil.</p>
 <div class="theme-options">
-<button class="theme-choice" data-theme-mode="light">
-<i data-lucide="sun"></i><span>Clair</span>
-</button>
-<button class="theme-choice" data-theme-mode="dark">
-<i data-lucide="moon"></i><span>Sombre</span>
-</button>
-<button class="theme-choice" data-theme-mode="system">
-<i data-lucide="smartphone"></i><span>Système</span>
-</button>
+<button class="theme-choice" data-theme-mode="light"><i data-lucide="sun"></i><span>Clair</span></button>
+<button class="theme-choice" data-theme-mode="dark"><i data-lucide="moon"></i><span>Sombre</span></button>
+<button class="theme-choice" data-theme-mode="system"><i data-lucide="smartphone"></i><span>Système</span></button>
 </div>
 <p id="themeModeStatus" class="status">Mode système</p>
-
-<h2>ChipStyle 🎨</h2>
-<p>Choisis une couleur pour personnaliser ton application.</p>
+<h2>ChipStyle 🎨</h2><p>Choisis une couleur pour personnaliser ton application.</p>
 <div class="color-grid">
 <button class="color-dot" data-color="#69b7ff" style="background:#69b7ff" aria-label="Bleu clair"></button>
 <button class="color-dot" data-color="#3985ff" style="background:#3985ff" aria-label="Bleu"></button>
@@ -289,14 +310,12 @@ nav button{font-size:9px}
 <button class="color-dot" data-color="#64748b" style="background:#64748b" aria-label="Gris"></button>
 <button class="color-dot" data-color="#a855f7" style="background:#a855f7" aria-label="Lavande"></button>
 </div>
-<h3>Couleur personnalisée</h3>
-<input id="customColor" type="color" value="#69b7ff">
-<button id="saveCustomColor">Appliquer ma couleur</button>
-<p id="themeStatus" class="status"></p>
+<h3>Couleur personnalisée</h3><input id="customColor" type="color" value="#69b7ff"><button id="saveCustomColor">Appliquer ma couleur</button><p id="themeStatus" class="status"></p>
 </div>
 </div>
 </section>
 </main>
+
 <nav id="navigation" hidden>
 <button class="active" data-page="messages"><i data-lucide="message-circle"></i><span>Messages</span></button>
 <button data-page="friends"><i data-lucide="users"></i><span>Amis</span></button>
@@ -305,6 +324,7 @@ nav button{font-size:9px}
 <button data-page="chipai"><i data-lucide="sparkles"></i><span>Chip AI</span></button>
 <button data-page="profile"><i data-lucide="user-round"></i><span>Profil</span></button>
 </nav>
+
 <script>
 const SUPABASE_URL="https://kwmhmogusldfbxdnqend.supabase.co";
 const SUPABASE_KEY="sb_publishable_WsLpQQJK2WFyek9lPEsbTw_KQe-qaSo";
@@ -320,9 +340,7 @@ const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
 
 function icons(){if(window.lucide)lucide.createIcons()}
 
-function themeStorageKey(){
-return currentUser?"chipchat_theme_mode_"+currentUser.id:"chipchat_theme_mode_guest";
-}
+function themeStorageKey(){return currentUser?"chipchat_theme_mode_"+currentUser.id:"chipchat_theme_mode_guest"}
 function applyThemeMode(mode,save=true){
 if(!["light","dark","system"].includes(mode))mode="system";
 themeMode=mode;
@@ -335,28 +353,17 @@ button.setAttribute("aria-pressed",selected?"true":"false");
 });
 const labels={light:"Mode clair activé ☀️",dark:"Mode sombre activé 🌙",system:"Mode système activé 📱"};
 $("themeModeStatus").textContent=labels[mode];
-if(save){
-try{localStorage.setItem(themeStorageKey(),mode)}catch(e){}
+if(save){try{localStorage.setItem(themeStorageKey(),mode)}catch(e){}}
 }
-}
-function loadThemeMode(){
-let saved="system";
-try{saved=localStorage.getItem(themeStorageKey())||"system"}catch(e){}
-applyThemeMode(saved,false);
-}
-document.querySelectorAll(".theme-choice").forEach(button=>{
-button.onclick=()=>applyThemeMode(button.dataset.themeMode,true);
-});
-systemTheme.addEventListener?.("change",()=>{
-if(themeMode==="system")applyThemeMode("system",false);
-});
+function loadThemeMode(){let saved="system";try{saved=localStorage.getItem(themeStorageKey())||"system"}catch(e){}applyThemeMode(saved,false)}
+document.querySelectorAll(".theme-choice").forEach(button=>button.onclick=()=>applyThemeMode(button.dataset.themeMode,true));
+systemTheme.addEventListener?.("change",()=>{if(themeMode==="system")applyThemeMode("system",false)});
 
 function setAuthMode(mode){
 authMode=mode;const signupMode=mode==="signup";
 $("usernameField").hidden=!signupMode;$("signup").hidden=!signupMode;$("login").hidden=signupMode;
 $("authTitle").textContent=signupMode?"Créer mon compte":"Me connecter";
-$("showSignup").className=signupMode?"":"secondary";
-$("showLogin").className=signupMode?"secondary":"";
+$("showSignup").className=signupMode?"":"secondary";$("showLogin").className=signupMode?"secondary":"";
 $("status").textContent="";
 }
 $("showSignup").onclick=()=>setAuthMode("signup");
@@ -364,12 +371,10 @@ $("showLogin").onclick=()=>setAuthMode("login");
 
 function applyColor(color){
 if(!/^#[0-9a-fA-F]{6}$/.test(color))return;
-document.documentElement.style.setProperty("--accent",color);
-$("customColor").value=color;
+document.documentElement.style.setProperty("--accent",color);$("customColor").value=color;
 }
 async function saveColor(color){
-applyColor(color);
-if(!currentUser)return;
+applyColor(color);if(!currentUser)return;
 $("themeStatus").textContent="Enregistrement...";
 const {error}=await db.from("profiles").update({theme_color:color}).eq("id",currentUser.id);
 $("themeStatus").textContent=error?"Couleur appliquée, mais sauvegarde impossible : "+error.message:"Ta couleur a été enregistrée ! 💙";
@@ -383,8 +388,7 @@ const {data,error}=await db.from("profiles").select("id,username,display_name,th
 if(error){$("profileStatus").textContent="Erreur de chargement : "+error.message;return}
 currentProfile=data;
 const username=data?.username||currentUser.user_metadata?.username||"Pseudo indisponible";
-$("accountInfo").textContent=username;
-$("profileUsername").textContent=username;
+$("accountInfo").textContent=username;$("profileUsername").textContent=username;
 if(data?.theme_color)applyColor(data.theme_color);
 }
 async function getProfileById(id){
@@ -395,30 +399,23 @@ return Array.isArray(data)?data[0]||null:data;
 function profileName(p){return p?.username||p?.display_name||"Pseudo indisponible"}
 async function friendshipState(userId){
 if(!currentUser||!userId)return "none";
-const {data,error}=await db.from("friend_requests")
-.select("id,sender_id,receiver_id,status")
+const {data,error}=await db.from("friend_requests").select("id,sender_id,receiver_id,status")
 .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${userId}),and(sender_id.eq.${userId},receiver_id.eq.${currentUser.id})`)
 .in("status",["pending","accepted"]).limit(1);
-if(error)return "unknown";
-if(!data?.length)return "none";
+if(error)return "unknown";if(!data?.length)return "none";
 return data[0].status==="accepted"?"accepted":"pending";
 }
 async function loadConversations(){
 if(!currentUser)return;
 const list=$("conversationList");list.textContent="Chargement...";
-const {data:requests,error}=await db.from("friend_requests")
-.select("sender_id,receiver_id").eq("status","accepted")
+const {data:requests,error}=await db.from("friend_requests").select("sender_id,receiver_id").eq("status","accepted")
 .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
 if(error){list.textContent="Impossible de charger tes amis : "+error.message;return}
-const ids=[...new Set((requests||[]).map(r=>r.sender_id===currentUser.id?r.receiver_id:r.sender_id))]
-.filter(id=>id&&id!==currentUser.id);
+const ids=[...new Set((requests||[]).map(r=>r.sender_id===currentUser.id?r.receiver_id:r.sender_id))].filter(id=>id&&id!==currentUser.id);
 acceptedFriends=[];
 for(const id of ids){
 let p=await getProfileById(id);
-if(!p){
-const {data}=await db.from("profiles").select("id,username,display_name").eq("id",id).maybeSingle();
-p=data;
-}
+if(!p){const {data}=await db.from("profiles").select("id,username,display_name").eq("id",id).maybeSingle();p=data}
 if(p&&!acceptedFriends.some(x=>x.id===p.id))acceptedFriends.push(p);
 }
 renderConversations();
@@ -435,8 +432,7 @@ const info=document.createElement("div");info.className="conversation-info";
 const name=document.createElement("strong");name.textContent=profileName(p);
 const desc=document.createElement("p");desc.textContent="Appuie pour discuter";
 info.append(name,desc);row.append(avatar,info);
-row.onclick=()=>openConversation(p);
-row.onkeydown=e=>{if(e.key==="Enter")openConversation(p)};
+row.onclick=()=>openConversation(p);row.onkeydown=e=>{if(e.key==="Enter")openConversation(p)};
 list.append(row);
 });
 }
@@ -453,27 +449,124 @@ if(name==="camera")startCamera();
 if(name==="requests")loadFriendRequests();
 if(name==="messages")loadConversations();
 if(name==="chipai")renderAIHistory();
+if(name==="avatar")renderAvatar();
 icons();
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
+/* CHIP AVATAR */
+const avatarDefaults={skin:"#e9b995",hair:"#38271f",outfit:"#3985ff",accessory:"none"};
+let avatarSettings={...avatarDefaults};
+let avatarAngle=0,draggingAvatar=false,lastPointerX=0;
+function avatarStorageKey(){return currentUser?"chipchat_avatar_"+currentUser.id:"chipchat_avatar_guest"}
+function saveAvatar(){
+try{localStorage.setItem(avatarStorageKey(),JSON.stringify(avatarSettings))}catch(e){}
+$("avatarStatus").textContent="Ton avatar a été sauvegardé sur cet appareil. 💙";
+}
+function loadAvatar(){
+try{
+const saved=JSON.parse(localStorage.getItem(avatarStorageKey())||"null");
+avatarSettings={...avatarDefaults,...(saved||{})};
+}catch(e){avatarSettings={...avatarDefaults}}
+renderAvatar();
+}
+function renderAvatar(){
+["avatarFigure","homeAvatarFigure"].forEach(id=>{
+const figure=$(id);if(!figure)return;
+figure.style.setProperty("--skin",avatarSettings.skin);
+figure.style.setProperty("--hair",avatarSettings.hair);
+figure.style.setProperty("--outfit",avatarSettings.outfit);
+});
+const glasses=$("avatarGlasses"),cap=$("avatarCap");
+if(glasses)glasses.textContent=avatarSettings.accessory==="glasses"?"👓":"";
+if(cap)cap.textContent=avatarSettings.accessory==="cap"?"🧢":"";
+$("avatarRotator").style.transform=`rotateY(${avatarAngle}deg)`;
+document.querySelectorAll(".avatar-option").forEach(b=>{
+b.classList.toggle("selected",b.dataset.value===avatarSettings[b.dataset.type]);
+});
+}
+function buildAvatarOptions(containerId,type,options){
+const box=$(containerId);box.replaceChildren();
+options.forEach(item=>{
+const button=document.createElement("button");button.className="avatar-option";
+button.dataset.type=type;button.dataset.value=item.value;
+const icon=document.createElement("span");icon.textContent=item.icon;
+const label=document.createElement("small");label.textContent=item.label;
+button.append(icon,label);
+button.onclick=()=>{avatarSettings[type]=item.value;renderAvatar();saveAvatar()};
+box.append(button);
+});
+}
+function initAvatarEditor(){
+buildAvatarOptions("skinOptions","skin",[
+{value:"#f5d2b5",icon:"🙂",label:"Clair"},
+{value:"#e9b995",icon:"🙂",label:"Doré"},
+{value:"#c88960",icon:"🙂",label:"Miel"},
+{value:"#8d573d",icon:"🙂",label:"Brun"},
+{value:"#593b30",icon:"🙂",label:"Foncé"},
+{value:"#f0c7a8",icon:"🙂",label:"Pêche"}
+]);
+buildAvatarOptions("hairOptions","hair",[
+{value:"#38271f",icon:"💇",label:"Brun"},
+{value:"#171717",icon:"💇",label:"Noir"},
+{value:"#d4a044",icon:"💇",label:"Blond"},
+{value:"#a84d32",icon:"💇",label:"Roux"},
+{value:"#e8e8e8",icon:"💇",label:"Argent"},
+{value:"#3985ff",icon:"💇",label:"Bleu"}
+]);
+buildAvatarOptions("outfitOptions","outfit",[
+{value:"#3985ff",icon:"👕",label:"Bleu"},
+{value:"#854dff",icon:"👕",label:"Violet"},
+{value:"#202b3d",icon:"👕",label:"Noir"},
+{value:"#e34f91",icon:"👕",label:"Rose"},
+{value:"#16a085",icon:"👕",label:"Vert"},
+{value:"#e67e22",icon:"👕",label:"Orange"}
+]);
+buildAvatarOptions("accessoryOptions","accessory",[
+{value:"none",icon:"✨",label:"Aucun"},
+{value:"glasses",icon:"👓",label:"Lunettes"},
+{value:"cap",icon:"🧢",label:"Casquette"}
+]);
+}
+$("openAvatar").onclick=()=>showPage("avatar");
+$("openAvatar").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showPage("avatar")}};
+$("backFromAvatar").onclick=()=>showPage("messages");
+$("dressAvatar").onclick=()=>{
+$("avatarEditor").hidden=!$("avatarEditor").hidden;
+$("dressAvatar").textContent=$("avatarEditor").hidden?"Habiller mon avatar":"Fermer la personnalisation";
+};
+$("resetAvatar").onclick=()=>{
+if(!confirm("Remettre ton avatar à son apparence de départ ?"))return;
+avatarSettings={...avatarDefaults};avatarAngle=0;renderAvatar();saveAvatar();
+};
+$("avatarStage").addEventListener("pointerdown",e=>{
+draggingAvatar=true;lastPointerX=e.clientX;
+$("avatarStage").setPointerCapture(e.pointerId);
+});
+$("avatarStage").addEventListener("pointermove",e=>{
+if(!draggingAvatar)return;
+const delta=e.clientX-lastPointerX;lastPointerX=e.clientX;
+avatarAngle+=delta*1.3;
+$("avatarRotator").style.transform=`rotateY(${avatarAngle}deg)`;
+});
+function stopAvatarDrag(){draggingAvatar=false}
+$("avatarStage").addEventListener("pointerup",stopAvatarDrag);
+$("avatarStage").addEventListener("pointercancel",stopAvatarDrag);
+initAvatarEditor();
+
+/* CONVERSATIONS */
 async function openConversation(friend){
 if(!currentUser||!friend?.id)return;
 if(await friendshipState(friend.id)!=="accepted"){alert("Vous devez être amis pour discuter.");return}
-activeFriend=friend;
-$("chatTitle").textContent=profileName(friend);
-$("chatSubtitle").textContent="Conversation ChipChat";
-$("chatMessages").textContent="Ouverture de la conversation...";
-$("chatStatus").textContent="";
-showPage("chat");
+activeFriend=friend;$("chatTitle").textContent=profileName(friend);
+$("chatSubtitle").textContent="Conversation ChipChat";$("chatMessages").textContent="Ouverture de la conversation...";
+$("chatStatus").textContent="";showPage("chat");
 const {data:rows,error}=await db.from("conversations").select("id,user_a_id,user_b_id")
 .or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`).limit(1);
 if(error){$("chatMessages").textContent="Erreur : "+error.message;return}
-if(rows?.length){activeConversation=rows[0]}
+if(rows?.length)activeConversation=rows[0];
 else{
-const {data:newConversation,error:createError}=await db.from("conversations")
-.insert({user_a_id:currentUser.id,user_b_id:friend.id})
-.select("id,user_a_id,user_b_id").single();
+const {data:newConversation,error:createError}=await db.from("conversations").insert({user_a_id:currentUser.id,user_b_id:friend.id}).select("id,user_a_id,user_b_id").single();
 if(createError){
 const retry=await db.from("conversations").select("id,user_a_id,user_b_id")
 .or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`).limit(1);
@@ -481,14 +574,12 @@ if(retry.data?.length)activeConversation=retry.data[0];
 else{$("chatMessages").textContent="Impossible de créer la conversation : "+createError.message;return}
 }else activeConversation=newConversation;
 }
-await loadMessages();
-stopMessageRefresh();
+await loadMessages();stopMessageRefresh();
 messageTimer=setInterval(()=>{if($("chat").classList.contains("active"))loadMessages()},5000);
 }
 async function loadMessages(){
 if(!activeConversation)return;
-const {data,error}=await db.from("messages").select("id,sender_id,content,created_at")
-.eq("conversation_id",activeConversation.id).order("created_at",{ascending:true});
+const {data,error}=await db.from("messages").select("id,sender_id,content,created_at").eq("conversation_id",activeConversation.id).order("created_at",{ascending:true});
 if(error){$("chatStatus").textContent="Impossible de charger les messages : "+error.message;return}
 const box=$("chatMessages");box.replaceChildren();
 if(!data?.length){const empty=document.createElement("p");empty.textContent="Aucun message pour le moment. Envoie le premier !";box.append(empty);return}
@@ -501,34 +592,25 @@ bubble.append(content,time);box.append(bubble);
 box.scrollTop=box.scrollHeight;
 }
 async function sendMessage(){
-const content=$("messageInput").value.trim();
-if(!content||!activeConversation||!currentUser)return;
+const content=$("messageInput").value.trim();if(!content||!activeConversation||!currentUser)return;
 $("sendMessage").disabled=true;$("chatStatus").textContent="Envoi...";
 const {error}=await db.from("messages").insert({conversation_id:activeConversation.id,sender_id:currentUser.id,content});
 $("sendMessage").disabled=false;
 if(error){$("chatStatus").textContent="Message non envoyé : "+error.message;return}
-$("messageInput").value="";$("chatStatus").textContent="";
-await loadMessages();
+$("messageInput").value="";$("chatStatus").textContent="";await loadMessages();
 }
 $("sendMessage").onclick=sendMessage;
 $("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
 $("backToMessages").onclick=()=>showPage("messages");
 
-/* CHIP AI : IA LOCALE WEBLLM */
+/* CHIP AI */
 const AI_MODEL="Llama-3.2-1B-Instruct-q4f32_1-MLC";
 const AI_SYSTEM_PROMPT="Tu es Chip AI, l'assistant intégré à ChipChat. Tu réponds en français par défaut, de façon claire, utile, bienveillante et concise. Tu peux discuter de nombreux sujets, expliquer, aider à apprendre et proposer des idées. Tu ne prétends pas connaître des informations que tu n'as pas. Tu signales tes limites quand c'est nécessaire.";
 function aiStorageKey(){return currentUser?"chipchat_ai_history_"+currentUser.id:null}
-function saveAIHistory(){
-const key=aiStorageKey();if(!key)return;
-try{localStorage.setItem(key,JSON.stringify(aiHistory.slice(-40)))}
-catch(e){$("aiStatus").textContent="Impossible de sauvegarder l'historique sur cet appareil."}
-}
+function saveAIHistory(){const key=aiStorageKey();if(!key)return;try{localStorage.setItem(key,JSON.stringify(aiHistory.slice(-40)))}catch(e){$("aiStatus").textContent="Impossible de sauvegarder l'historique sur cet appareil."}}
 function loadAIHistory(){
 const key=aiStorageKey();aiHistory=[];if(!key)return;
-try{
-const saved=JSON.parse(localStorage.getItem(key)||"[]");
-if(Array.isArray(saved))aiHistory=saved.filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.content==="string").slice(-40);
-}catch(e){aiHistory=[]}
+try{const saved=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(saved))aiHistory=saved.filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.content==="string").slice(-40)}catch(e){aiHistory=[]}
 }
 function renderAIHistory(){
 const box=$("aiMessages");box.replaceChildren();
@@ -540,15 +622,11 @@ welcome.append(title,desc);box.append(welcome);return;
 }
 aiHistory.forEach(m=>{
 const bubble=document.createElement("div");bubble.className="ai-bubble"+(m.role==="user"?" mine":"");
-const content=document.createElement("div");content.textContent=m.content;
-bubble.append(content);box.append(bubble);
+const content=document.createElement("div");content.textContent=m.content;bubble.append(content);box.append(bubble);
 });
 box.scrollTop=box.scrollHeight;
 }
-function addAIMessage(content,mine=false){
-aiHistory.push({role:mine?"user":"assistant",content});
-aiHistory=aiHistory.slice(-40);saveAIHistory();renderAIHistory();
-}
+function addAIMessage(content,mine=false){aiHistory.push({role:mine?"user":"assistant",content});aiHistory=aiHistory.slice(-40);saveAIHistory();renderAIHistory()}
 async function loadAIEngine(){
 if(aiEngine)return true;if(aiLoading)return false;
 if(!navigator.gpu){$("aiStatus").textContent="Ce navigateur ne prend pas en charge WebGPU. Chip AI ne peut pas démarrer ici.";return false}
@@ -557,27 +635,17 @@ $("aiStatus").textContent="Préparation du moteur Chip AI...";
 try{
 const webllm=await import("https://esm.run/@mlc-ai/web-llm");
 $("aiStatus").textContent="Téléchargement du modèle Chip AI. Cela peut prendre du temps la première fois...";
-const engine=await webllm.CreateMLCEngine(AI_MODEL,{
-initProgressCallback:(progress)=>{
-const text=progress?.text||"Chargement du modèle...";
-$("aiStatus").textContent=text;
-const match=text.match(/(\d+(?:\.\d+)?)\s*%/);
-if(match)$("aiProgressBar").style.width=Math.min(100,Number(match[1]))+"%";
-}
-});
-aiEngine=engine;$("aiProgressBar").style.width="100%";
-$("aiStatus").textContent="Chip AI est prêt ! Tu peux lui parler. 💙";return true;
-}catch(error){
-console.error("Erreur WebLLM :",error);
-$("aiStatus").textContent="Impossible de charger Chip AI : "+(error?.message||String(error));return false;
-}finally{
-aiLoading=false;$("aiStart").disabled=false;$("aiSend").disabled=false;
-}
+const engine=await webllm.CreateMLCEngine(AI_MODEL,{initProgressCallback:(progress)=>{
+const text=progress?.text||"Chargement du modèle...";$("aiStatus").textContent=text;
+const match=text.match(/(\d+(?:\.\d+)?)\s*%/);if(match)$("aiProgressBar").style.width=Math.min(100,Number(match[1]))+"%";
+}});
+aiEngine=engine;$("aiProgressBar").style.width="100%";$("aiStatus").textContent="Chip AI est prêt ! Tu peux lui parler. 💙";return true;
+}catch(error){console.error("Erreur WebLLM :",error);$("aiStatus").textContent="Impossible de charger Chip AI : "+(error?.message||String(error));return false}
+finally{aiLoading=false;$("aiStart").disabled=false;$("aiSend").disabled=false}
 }
 $("aiStart").onclick=loadAIEngine;
 async function sendAIMessage(){
-const input=$("aiInput");const message=input.value.trim();
-if(!message||aiSending)return;
+const input=$("aiInput");const message=input.value.trim();if(!message||aiSending)return;
 if(!currentUser){$("aiStatus").textContent="Connecte-toi pour utiliser Chip AI.";return}
 if(!aiEngine){const ready=await loadAIEngine();if(!ready)return}
 aiSending=true;$("aiSend").disabled=true;$("aiStart").disabled=true;
@@ -588,35 +656,26 @@ const response=await aiEngine.chat.completions.create({messages,temperature:0.7,
 const reply=response?.choices?.[0]?.message?.content?.trim();
 if(reply)addAIMessage(reply,false);else addAIMessage("Je n'ai pas réussi à formuler une réponse. Réessaie.");
 $("aiStatus").textContent="Chip AI est prêt. 💙";
-}catch(error){
-console.error("Erreur de réponse Chip AI :",error);
-$("aiStatus").textContent="La réponse a échoué. Réessaie.";
-addAIMessage("Désolé, une erreur est survenue pendant ma réponse. Tu peux réessayer.");
-}finally{
-aiSending=false;$("aiSend").disabled=false;$("aiStart").disabled=false;input.focus();
-}
+}catch(error){console.error("Erreur de réponse Chip AI :",error);$("aiStatus").textContent="La réponse a échoué. Réessaie.";addAIMessage("Désolé, une erreur est survenue pendant ma réponse. Tu peux réessayer.")}
+finally{aiSending=false;$("aiSend").disabled=false;$("aiStart").disabled=false;input.focus()}
 }
 $("aiSend").onclick=sendAIMessage;
 $("aiInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendAIMessage()}});
 $("aiClear").onclick=()=>{
-if(!currentUser)return;
-if(!confirm("Effacer toute la conversation Chip AI de cet appareil ?"))return;
+if(!currentUser)return;if(!confirm("Effacer toute la conversation Chip AI de cet appareil ?"))return;
 aiHistory=[];saveAIHistory();renderAIHistory();$("aiStatus").textContent="Historique effacé.";
 };
 
 /* AUTHENTIFICATION */
 async function refresh(){
-const {data:{session}}=await db.auth.getSession();
-currentUser=session?.user||null;
+const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
 $("auth").hidden=!!currentUser;$("app").hidden=!currentUser;$("navigation").hidden=!currentUser;$("logout").hidden=!currentUser;
 if(currentUser){
-loadThemeMode();
-loadAIHistory();renderAIHistory();
+loadThemeMode();loadAIHistory();renderAIHistory();loadAvatar();
 await loadProfile();await loadConversations();showPage("messages");
 }else{
-currentProfile=null;acceptedFriends=[];activeConversation=null;
-aiHistory=[];renderAIHistory();loadThemeMode();
-stopCamera(false);stopMessageRefresh();setAuthMode("signup");
+currentProfile=null;acceptedFriends=[];activeConversation=null;aiHistory=[];renderAIHistory();
+loadThemeMode();stopCamera(false);stopMessageRefresh();setAuthMode("signup");loadAvatar();
 }
 icons();
 }
@@ -630,18 +689,15 @@ if(searchError){$("signup").disabled=false;$("status").textContent="Impossible d
 if(existing?.length){$("signup").disabled=false;$("status").textContent="Ce pseudo est déjà utilisé.";return}
 $("status").textContent="Création du compte...";
 const {error}=await db.auth.signUp({email,password,options:{data:{username}}});
-$("signup").disabled=false;
-if(error){$("status").textContent=error.message;return}
-$("status").textContent="Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";
-await refresh();
+$("signup").disabled=false;if(error){$("status").textContent=error.message;return}
+$("status").textContent="Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";await refresh();
 };
 $("login").onclick=async()=>{
 const email=$("email").value.trim(),password=$("password").value;
 if(!email||!password){$("status").textContent="Entre ton e-mail et ton mot de passe.";return}
 $("login").disabled=true;$("status").textContent="Connexion...";
 const {error}=await db.auth.signInWithPassword({email,password});
-$("login").disabled=false;$("status").textContent=error?error.message:"Connexion réussie !";
-if(!error)await refresh();
+$("login").disabled=false;$("status").textContent=error?error.message:"Connexion réussie !";if(!error)await refresh();
 };
 $("logout").onclick=async()=>{stopCamera(false);await db.auth.signOut();await refresh()};
 
@@ -654,10 +710,7 @@ if(state==="pending"){button.textContent="Demande déjà existante";return}
 if(state==="unknown"){button.disabled=false;button.textContent="Ajouter en ami";alert("Impossible de vérifier cette relation. Réessaie.");return}
 button.textContent="Envoi...";
 const {error}=await db.from("friend_requests").insert({sender_id:currentUser.id,receiver_id:userId,status:"pending"});
-if(error){
-if(error.code==="23505"){button.textContent="Demande déjà envoyée";return}
-button.disabled=false;button.textContent="Ajouter en ami";alert("Impossible d'envoyer la demande : "+error.message);return;
-}
+if(error){if(error.code==="23505"){button.textContent="Demande déjà envoyée";return}button.disabled=false;button.textContent="Ajouter en ami";alert("Impossible d'envoyer la demande : "+error.message);return}
 button.textContent="Demande envoyée ✓";
 }
 $("searchFriends").onclick=async()=>{
@@ -672,8 +725,7 @@ if(!people.length){$("friendResults").textContent="Aucun profil trouvé.";return
 for(const p of people){
 const box=document.createElement("div");box.className="result";
 const name=document.createElement("strong");name.textContent=profileName(p);
-const button=document.createElement("button");button.textContent="Ajouter en ami";
-button.onclick=()=>sendFriendRequest(p.id,button);
+const button=document.createElement("button");button.textContent="Ajouter en ami";button.onclick=()=>sendFriendRequest(p.id,button);
 box.append(name,document.createElement("br"),button);$("friendResults").append(box);
 }
 };
@@ -733,8 +785,7 @@ const video=$("cameraVideo");
 if(video.readyState>=video.HAVE_ENOUGH_DATA&&typeof jsQR==="function"&&video.videoWidth&&video.videoHeight){
 const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
 const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(video,0,0);
-const data=ctx.getImageData(0,0,canvas.width,canvas.height);
-const code=jsQR(data.data,data.width,data.height);
+const data=ctx.getImageData(0,0,canvas.width,canvas.height);const code=jsQR(data.data,data.width,data.height);
 if(code?.data&&code.data!==lastScannedValue){lastScannedValue=code.data;handleScannedQR(code.data)}
 }
 if(scanActive)scanAnimation=requestAnimationFrame(scanQRFrame);
@@ -760,8 +811,7 @@ if(!p){$("scannedProfile").textContent="Profil introuvable ou inaccessible.";ret
 $("scannedProfile").replaceChildren();
 const title=document.createElement("strong");title.textContent=profileName(p);
 const desc=document.createElement("p");desc.textContent="Profil ChipChat";
-const button=document.createElement("button");
-const state=await friendshipState(id);
+const button=document.createElement("button");const state=await friendshipState(id);
 if(state==="accepted"){button.textContent="Déjà amis — ouvrir la discussion";button.onclick=()=>openConversation(p)}
 else{button.textContent=state==="pending"?"Demande déjà existante":"Ajouter en ami";button.disabled=state==="pending";button.onclick=()=>sendFriendRequest(id,button)}
 $("scannedProfile").append(title,desc,button);lastScannedValue="";
@@ -777,8 +827,7 @@ $("galleryInput").onchange=e=>{
 const file=e.target.files?.[0];if(!file)return;
 if(!file.type.startsWith("image/")){$("cameraStatus").textContent="Choisis un fichier image.";return}
 const reader=new FileReader();reader.onload=()=>{photoData=reader.result;showPhotoPreview(photoData);$("cameraStatus").textContent="Photo sélectionnée dans ta galerie."};
-reader.onerror=()=>$("cameraStatus").textContent="Impossible de lire cette photo.";
-reader.readAsDataURL(file);e.target.value="";
+reader.onerror=()=>$("cameraStatus").textContent="Impossible de lire cette photo.";reader.readAsDataURL(file);e.target.value="";
 };
 function showPhotoPreview(src){$("photoPreview").src=src;$("photoPreview").hidden=false;$("photoActions").hidden=false}
 $("retakePhoto").onclick=()=>{$("photoPreview").hidden=true;$("photoActions").hidden=true;$("photoPreview").removeAttribute("src");photoData=null};
