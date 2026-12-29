@@ -10,1246 +10,570 @@
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
-:root {
-  --accent:#3985ff;
-  --bg:#071426;
-  --panel:#10233d;
-  --panel2:#142b49;
-  --text:#fff;
-  --muted:#a8bad2;
-  --border:#294361;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;min-height:100vh;background:var(--bg);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
-}
-header {
-  position:sticky;top:0;z-index:4;padding:16px 20px;
-  display:flex;justify-content:space-between;align-items:center;
-  background:var(--bg);border-bottom:1px solid var(--border);
-}
-.logo {font-size:26px;font-weight:800}
-.logo span {color:var(--accent)}
-main {max-width:720px;margin:auto;padding:16px 16px 110px}
-.panel {
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:22px;padding:20px;margin-bottom:15px;
-}
-h1 {font-size:26px}
-h2 {font-size:20px}
-p {color:var(--muted);line-height:1.5}
-input {
-  width:100%;padding:14px;margin:8px 0;background:var(--bg);
-  border:1px solid var(--border);color:var(--text);
-  border-radius:12px;font-size:16px;
-}
-input[type=color] {height:55px;padding:5px}
-button {
-  border:0;border-radius:14px;padding:13px 15px;
-  background:var(--accent);color:white;font-weight:650;cursor:pointer;
-}
-button:disabled {opacity:.5;cursor:not-allowed}
-.secondary {background:var(--panel2);color:var(--text)}
-.danger {background:#a83245}
-.actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions button {flex:1}
-.page {display:none}
-.page.active {display:block}
-nav {
-  position:fixed;bottom:0;left:0;right:0;z-index:5;
-  display:flex;justify-content:space-around;gap:3px;
-  padding:8px 3px max(8px,env(safe-area-inset-bottom));
-  background:var(--bg);border-top:1px solid var(--border);
-  overflow-x:auto;
-}
-nav button {
-  flex:1;min-width:0;padding:8px 2px;display:flex;
-  align-items:center;flex-direction:column;gap:5px;
-  background:transparent;color:var(--muted);font-size:10px;
-}
-nav button.active {color:var(--accent);background:var(--panel)}
-nav i {width:22px;height:22px}
-.status {color:var(--accent)}
-.result {
-  background:var(--panel2);border:1px solid var(--border);
-  padding:14px;border-radius:14px;margin-top:10px;
-}
-.result button {margin-top:9px}
-[hidden] {display:none!important}
-.camera-box {
-  position:relative;overflow:hidden;border-radius:22px;
-  background:#000;min-height:260px;
-}
-#cameraVideo {
-  display:block;width:100%;min-height:260px;
-  max-height:65vh;object-fit:cover;background:#000;
-}
-.camera-controls {
-  display:flex;justify-content:center;align-items:center;
-  gap:10px;flex-wrap:wrap;margin-top:14px;
-}
-.camera-controls button {
-  min-width:48px;min-height:46px;
-  display:flex;align-items:center;justify-content:center;gap:6px;
-}
-.qr-toast {
-  position:absolute;top:12px;left:12px;right:12px;
-  padding:13px;border-radius:16px;background:white;color:#17243a;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;z-index:2;
-}
-.qr-toast span {font-size:13px;font-weight:650}
-.qr-toast button {padding:9px 12px}
-#qrCode {
-  background:white;padding:12px;width:fit-content;
-  margin:15px auto;border-radius:12px;
-}
-#qrCode img,#qrCode canvas {display:block;max-width:100%}
-#photoPreview {
-  display:block;width:100%;max-height:55vh;
-  object-fit:contain;border-radius:16px;margin-top:14px;
-}
-.color-grid {
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:10px;margin:14px 0;
-}
-.color-dot {
-  height:42px;border-radius:14px;
-  border:2px solid rgba(255,255,255,.25);padding:0;
-}
-.request-actions {display:flex;gap:8px;margin-top:10px}
-.request-actions button {flex:1}
-.conversation-row {
-  display:flex;align-items:center;gap:12px;
-  background:var(--panel2);border:1px solid var(--border);
-  padding:14px;border-radius:15px;margin-top:10px;
-}
-.conversation-avatar {
-  width:44px;height:44px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:50%;background:var(--accent);color:white;
-  font-size:19px;font-weight:800;
-}
-.conversation-info {min-width:0;flex:1}
-.conversation-info strong {display:block;overflow-wrap:anywhere}
-.conversation-info p {margin:4px 0 0;font-size:13px}
-@media(max-width:480px) {
-  nav button {font-size:9px}
-  .color-grid {grid-template-columns:repeat(3,1fr)}
-}
+:root{--accent:#3985ff;--bg:#071426;--panel:#10233d;--panel2:#142b49;--text:#fff;--muted:#a8bad2;--border:#294361}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{position:sticky;top:0;z-index:4;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-bottom:1px solid var(--border)}
+.logo{font-size:26px;font-weight:800}.logo span{color:var(--accent)}
+main{max-width:720px;margin:auto;padding:16px 16px 110px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:20px;margin-bottom:15px}
+h1{font-size:26px}h2{font-size:20px}
+p{color:var(--muted);line-height:1.5}
+input,textarea{width:100%;padding:14px;margin:8px 0;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:12px;font-size:16px}
+textarea{resize:vertical;min-height:48px}
+input[type=color]{height:55px;padding:5px}
+button{border:0;border-radius:14px;padding:13px 15px;background:var(--accent);color:white;font-weight:650;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:var(--panel2);color:var(--text)}
+.danger{background:#a83245}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+.page{display:none}.page.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;gap:3px;padding:8px 3px max(8px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--border);overflow-x:auto}
+nav button{flex:1;min-width:0;padding:8px 2px;display:flex;align-items:center;flex-direction:column;gap:5px;background:transparent;color:var(--muted);font-size:10px}
+nav button.active{color:var(--accent);background:var(--panel)}
+nav i{width:22px;height:22px}
+.status{color:var(--accent)}
+.result{background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:14px;margin-top:10px}
+.result button{margin-top:9px}
+[hidden]{display:none!important}
+.camera-box{position:relative;overflow:hidden;border-radius:22px;background:#000;min-height:260px}
+#cameraVideo{display:block;width:100%;min-height:260px;max-height:65vh;object-fit:cover;background:#000}
+.camera-controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.camera-controls button{min-width:48px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px}
+.qr-toast{position:absolute;top:12px;left:12px;right:12px;padding:13px;border-radius:16px;background:white;color:#17243a;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:2}
+.qr-toast span{font-size:13px;font-weight:650}.qr-toast button{padding:9px 12px}
+#qrCode{background:white;padding:12px;width:fit-content;margin:15px auto;border-radius:12px}
+#qrCode img,#qrCode canvas{display:block;max-width:100%}
+#photoPreview{display:block;width:100%;max-height:55vh;object-fit:contain;border-radius:16px;margin-top:14px}
+.color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.color-dot{height:42px;border-radius:14px;border:2px solid rgba(255,255,255,.25);padding:0}
+.request-actions{display:flex;gap:8px;margin-top:10px}
+.request-actions button{flex:1}
+.conversation-row{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:15px;margin-top:10px;cursor:pointer}
+.conversation-avatar{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--accent);color:white;font-size:19px;font-weight:800}
+.conversation-info{min-width:0;flex:1}
+.conversation-info strong{display:block;overflow-wrap:anywhere}
+.conversation-info p{margin:4px 0 0;font-size:13px}
+.chat-header{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.chat-header button{padding:10px 12px}
+.chat-messages{display:flex;flex-direction:column;gap:9px;min-height:180px;max-height:52vh;overflow-y:auto;padding:8px 2px}
+.bubble{max-width:82%;padding:11px 14px;border-radius:16px;background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere}
+.bubble.mine{background:var(--accent);align-self:flex-end}
+.bubble small{display:block;font-size:11px;opacity:.75;margin-top:5px}
+.chat-compose{display:flex;gap:8px;align-items:center;margin-top:12px}
+.chat-compose textarea{flex:1;margin:0}
+.chat-compose button{min-height:48px}
+@media(max-width:480px){nav button{font-size:9px}.color-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">Chip<span>Chat</span></div>
-  <button id="logout" class="secondary" hidden aria-label="Déconnexion">
-    <i data-lucide="log-out"></i>
-  </button>
+<div class="logo">Chip<span>Chat</span></div>
+<button id="logout" class="secondary" hidden aria-label="Déconnexion"><i data-lucide="log-out"></i></button>
 </header>
-
 <main>
 <section id="auth" class="panel">
-  <h1>Bienvenue sur ChipChat 💙</h1>
-  <p>Discute, partage et retrouve tes amis.</p>
-  <div class="actions">
-    <button id="showSignup">Créer un compte</button>
-    <button id="showLogin" class="secondary">Connexion</button>
-  </div>
-
-  <div id="usernameField">
-    <h2>Choisis ton pseudo</h2>
-    <input id="username" placeholder="Ton pseudo" maxlength="24">
-  </div>
-
-  <h2 id="authTitle">Créer mon compte</h2>
-  <input id="email" type="email" placeholder="Adresse e-mail">
-  <input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)">
-
-  <div class="actions">
-    <button id="signup">Créer mon compte</button>
-    <button id="login" class="secondary" hidden>Me connecter</button>
-  </div>
-  <p id="status" class="status"></p>
+<h1>Bienvenue sur ChipChat 💙</h1>
+<p>Discute, partage et retrouve tes amis.</p>
+<div class="actions">
+<button id="showSignup">Créer un compte</button>
+<button id="showLogin" class="secondary">Connexion</button>
+</div>
+<div id="usernameField"><h2>Choisis ton pseudo</h2><input id="username" placeholder="Ton pseudo" maxlength="24"></div>
+<h2 id="authTitle">Créer mon compte</h2>
+<input id="email" type="email" placeholder="Adresse e-mail">
+<input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)">
+<div class="actions">
+<button id="signup">Créer mon compte</button>
+<button id="login" class="secondary" hidden>Me connecter</button>
+</div>
+<p id="status" class="status"></p>
 </section>
-
 <section id="app" hidden>
+<div id="messages" class="page active">
+<div class="panel"><h1>Messages 💬</h1><p>Bienvenue dans ton espace ChipChat.</p><h2 id="accountInfo"></h2></div>
+<div class="panel">
+<h2>Mes conversations</h2>
+<input id="conversationSearch" placeholder="Rechercher un ami ou un pseudo..." autocomplete="off">
+<div id="conversationList"><p>Tes amis acceptés apparaîtront ici.</p></div>
+</div>
+</div>
 
-  <div id="messages" class="page active">
-    <div class="panel">
-      <h1>Messages 💬</h1>
-      <p>Bienvenue dans ton espace ChipChat.</p>
-      <h2 id="accountInfo"></h2>
-    </div>
+<div id="chat" class="page">
+<div class="panel">
+<div class="chat-header">
+<button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button>
+<div><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div>
+</div>
+<div id="chatMessages" class="chat-messages"><p>Chargement des messages...</p></div>
+<div class="chat-compose">
+<textarea id="messageInput" rows="1" maxlength="4000" placeholder="Écris ton message..."></textarea>
+<button id="sendMessage" aria-label="Envoyer"><i data-lucide="send"></i></button>
+</div>
+<p id="chatStatus" class="status"></p>
+</div>
+</div>
 
-    <div class="panel">
-      <h2>Mes conversations</h2>
-      <input id="conversationSearch"
-        placeholder="Rechercher un ami ou un pseudo..."
-        autocomplete="off">
-      <div id="conversationList">
-        <p>Tes amis acceptés apparaîtront ici.</p>
-      </div>
-    </div>
-  </div>
+<div id="friends" class="page">
+<div class="panel">
+<h1>Amis 👥</h1><p>Retrouve tes amis grâce à leur pseudo.</p>
+<input id="friendSearch" placeholder="Rechercher un pseudo">
+<button id="searchFriends">Rechercher</button>
+<div id="friendResults"></div>
+</div>
+<div class="panel">
+<h2>Mon QR code personnel</h2>
+<p>Fais scanner ce code pour permettre à tes amis de retrouver ton profil.</p>
+<button id="generateQR">Afficher mon QR code</button>
+<div id="qrCode" hidden></div><p id="qrStatus" class="status"></p>
+</div>
+</div>
 
-  <div id="friends" class="page">
-    <div class="panel">
-      <h1>Amis 👥</h1>
-      <p>Retrouve tes amis grâce à leur pseudo.</p>
-      <input id="friendSearch" placeholder="Rechercher un pseudo">
-      <button id="searchFriends">Rechercher</button>
-      <div id="friendResults"></div>
-    </div>
+<div id="requests" class="page">
+<div class="panel">
+<h1>Demandes d'amis 🔔</h1><p>Retrouve ici les personnes qui souhaitent devenir tes amis.</p>
+<button id="refreshRequests" class="secondary">Actualiser</button>
+<div id="requestList"></div>
+</div>
+</div>
 
-    <div class="panel">
-      <h2>Mon QR code personnel</h2>
-      <p>Fais scanner ce code pour permettre à tes amis de retrouver ton profil.</p>
-      <button id="generateQR">Afficher mon QR code</button>
-      <div id="qrCode" hidden></div>
-      <p id="qrStatus" class="status"></p>
-    </div>
-  </div>
+<div id="camera" class="page">
+<div class="panel">
+<h1>Caméra 📸</h1>
+<div class="camera-box">
+<video id="cameraVideo" autoplay playsinline muted hidden></video>
+<div id="qrToast" class="qr-toast" hidden><span id="qrToastText">Profil détecté</span><button id="openScannedProfile">Voir le profil</button></div>
+</div>
+<div class="camera-controls">
+<button id="switchCamera" class="secondary" disabled aria-label="Changer de caméra"><i data-lucide="refresh-cw"></i></button>
+<button id="takePhoto" disabled><i data-lucide="camera"></i> Photo</button>
+<button id="choosePhoto" class="secondary"><i data-lucide="images"></i> Photos</button>
+<button id="stopCamera" class="secondary" aria-label="Fermer la caméra"><i data-lucide="x"></i></button>
+</div>
+<input id="galleryInput" type="file" accept="image/*" hidden>
+<p id="cameraHint">La caméra recherche automatiquement les QR codes ChipChat.</p>
+<p id="cameraStatus" class="status"></p>
+<img id="photoPreview" alt="Aperçu de ta photo" hidden>
+<div id="photoActions" class="actions" hidden><button id="retakePhoto" class="secondary">Reprendre</button><button id="downloadPhoto">Enregistrer la photo</button></div>
+<div id="scannedProfile" class="result" hidden></div>
+</div>
+</div>
 
-  <div id="requests" class="page">
-    <div class="panel">
-      <h1>Demandes d'amis 🔔</h1>
-      <p>Retrouve ici les personnes qui souhaitent devenir tes amis.</p>
-      <button id="refreshRequests" class="secondary">Actualiser</button>
-      <div id="requestList"></div>
-    </div>
-  </div>
+<div id="chipai" class="page"><div class="panel"><h1>Chip AI ✨</h1><p>Ton assistant intelligent intégré à ChipChat.</p><p>La connexion à l'intelligence artificielle sera ajoutée ensuite.</p></div></div>
 
-  <div id="camera" class="page">
-    <div class="panel">
-      <h1>Caméra 📸</h1>
-
-      <div class="camera-box">
-        <video id="cameraVideo" autoplay playsinline muted hidden></video>
-
-        <div id="qrToast" class="qr-toast" hidden>
-          <span id="qrToastText">Profil ChipChat détecté</span>
-          <button id="openScannedProfile">Voir le profil</button>
-        </div>
-      </div>
-
-      <div class="camera-controls">
-        <button id="switchCamera" class="secondary"
-          aria-label="Changer de caméra" disabled>
-          <i data-lucide="refresh-cw"></i>
-        </button>
-
-        <button id="takePhoto" aria-label="Prendre une photo" disabled>
-          <i data-lucide="camera"></i> Photo
-        </button>
-
-        <button id="choosePhoto" class="secondary">
-          <i data-lucide="images"></i> Photos
-        </button>
-
-        <button id="stopCamera" class="secondary" aria-label="Fermer la caméra">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-
-      <input id="galleryInput" type="file" accept="image/*" hidden>
-
-      <p id="cameraHint">La caméra recherche automatiquement les QR codes ChipChat.</p>
-      <p id="cameraStatus" class="status"></p>
-
-      <img id="photoPreview" alt="Aperçu de ta photo" hidden>
-
-      <div id="photoActions" class="actions" hidden>
-        <button id="retakePhoto" class="secondary">Reprendre</button>
-        <button id="downloadPhoto">Enregistrer la photo</button>
-      </div>
-
-      <div id="scannedProfile" class="result" hidden></div>
-    </div>
-  </div>
-
-  <div id="chipai" class="page">
-    <div class="panel">
-      <h1>Chip AI ✨</h1>
-      <p>Ton assistant intelligent intégré à ChipChat.</p>
-      <p>La connexion à l'intelligence artificielle sera ajoutée ensuite.</p>
-    </div>
-  </div>
-
-  <div id="profile" class="page">
-    <div class="panel">
-      <h1>Mon profil</h1>
-      <h2 id="profileUsername"></h2>
-      <p id="profileStatus" class="status"></p>
-
-      <h2>ChipStyle 🎨</h2>
-      <p>Choisis une couleur pour personnaliser ton application.</p>
-
-      <div class="color-grid">
-        <button class="color-dot" data-color="#3985ff" style="background:#3985ff" aria-label="Bleu"></button>
-        <button class="color-dot" data-color="#854dff" style="background:#854dff" aria-label="Violet"></button>
-        <button class="color-dot" data-color="#db4f91" style="background:#db4f91" aria-label="Rose"></button>
-        <button class="color-dot" data-color="#16a085" style="background:#16a085" aria-label="Turquoise"></button>
-        <button class="color-dot" data-color="#e67e22" style="background:#e67e22" aria-label="Orange"></button>
-        <button class="color-dot" data-color="#e74c3c" style="background:#e74c3c" aria-label="Rouge"></button>
-        <button class="color-dot" data-color="#2ecc71" style="background:#2ecc71" aria-label="Vert"></button>
-        <button class="color-dot" data-color="#d4ac0d" style="background:#d4ac0d" aria-label="Jaune"></button>
-        <button class="color-dot" data-color="#00a8cc" style="background:#00a8cc" aria-label="Cyan"></button>
-        <button class="color-dot" data-color="#64748b" style="background:#64748b" aria-label="Gris"></button>
-        <button class="color-dot" data-color="#a855f7" style="background:#a855f7" aria-label="Lavande"></button>
-        <button class="color-dot" data-color="#ffffff" style="background:#ffffff" aria-label="Blanc"></button>
-      </div>
-
-      <h3>Couleur personnalisée</h3>
-      <input id="customColor" type="color" value="#3985ff">
-      <button id="saveCustomColor">Appliquer ma couleur</button>
-      <p id="themeStatus" class="status"></p>
-    </div>
-  </div>
+<div id="profile" class="page">
+<div class="panel">
+<h1>Mon profil</h1><h2 id="profileUsername"></h2><p id="profileStatus" class="status"></p>
+<h2>ChipStyle 🎨</h2><p>Choisis une couleur pour personnaliser ton application.</p>
+<div class="color-grid">
+<button class="color-dot" data-color="#3985ff" style="background:#3985ff" aria-label="Bleu"></button>
+<button class="color-dot" data-color="#854dff" style="background:#854dff" aria-label="Violet"></button>
+<button class="color-dot" data-color="#db4f91" style="background:#db4f91" aria-label="Rose"></button>
+<button class="color-dot" data-color="#16a085" style="background:#16a085" aria-label="Turquoise"></button>
+<button class="color-dot" data-color="#e67e22" style="background:#e67e22" aria-label="Orange"></button>
+<button class="color-dot" data-color="#e74c3c" style="background:#e74c3c" aria-label="Rouge"></button>
+<button class="color-dot" data-color="#2ecc71" style="background:#2ecc71" aria-label="Vert"></button>
+<button class="color-dot" data-color="#d4ac0d" style="background:#d4ac0d" aria-label="Jaune"></button>
+<button class="color-dot" data-color="#00a8cc" style="background:#00a8cc" aria-label="Cyan"></button>
+<button class="color-dot" data-color="#64748b" style="background:#64748b" aria-label="Gris"></button>
+<button class="color-dot" data-color="#a855f7" style="background:#a855f7" aria-label="Lavande"></button>
+<button class="color-dot" data-color="#ffffff" style="background:#ffffff" aria-label="Blanc"></button>
+</div>
+<h3>Couleur personnalisée</h3>
+<input id="customColor" type="color" value="#3985ff">
+<button id="saveCustomColor">Appliquer ma couleur</button><p id="themeStatus" class="status"></p>
+</div>
+</div>
 </section>
 </main>
 
 <nav id="navigation" hidden>
-  <button class="active" data-page="messages">
-    <i data-lucide="message-circle"></i><span>Messages</span>
-  </button>
-  <button data-page="friends">
-    <i data-lucide="users"></i><span>Amis</span>
-  </button>
-  <button data-page="requests">
-    <i data-lucide="user-plus"></i><span>Demandes</span>
-  </button>
-  <button data-page="camera">
-    <i data-lucide="camera"></i><span>Caméra</span>
-  </button>
-  <button data-page="chipai">
-    <i data-lucide="sparkles"></i><span>Chip AI</span>
-  </button>
-  <button data-page="profile">
-    <i data-lucide="user-round"></i><span>Profil</span>
-  </button>
+<button class="active" data-page="messages"><i data-lucide="message-circle"></i><span>Messages</span></button>
+<button data-page="friends"><i data-lucide="users"></i><span>Amis</span></button>
+<button data-page="requests"><i data-lucide="user-plus"></i><span>Demandes</span></button>
+<button data-page="camera"><i data-lucide="camera"></i><span>Caméra</span></button>
+<button data-page="chipai"><i data-lucide="sparkles"></i><span>Chip AI</span></button>
+<button data-page="profile"><i data-lucide="user-round"></i><span>Profil</span></button>
 </nav>
 
 <script>
-const SUPABASE_URL = "https://kwmhmogusldfbxdnqend.supabase.co";
-const SUPABASE_KEY = "sb_publishable_WsLpQQJK2WFyek9lPEsbTw_KQe-qaSo";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL="https://kwmhmogusldfbxdnqend.supabase.co";
+const SUPABASE_KEY="sb_publishable_WsLpQQJK2WFyek9lPEsbTw_KQe-qaSo";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null,currentProfile=null,authMode="signup";
+let cameraStream=null,cameraFacingMode="environment",scanAnimation=null,scanActive=false,cameraStarting=false;
+let lastScannedValue="",scannedUser=null,photoData=null,acceptedFriends=[];
+let activeConversation=null,activeFriend=null,messageTimer=null;
 
-const $ = id => document.getElementById(id);
+function icons(){if(window.lucide)lucide.createIcons()}
 
-let currentUser = null;
-let currentProfile = null;
-let authMode = "signup";
-let cameraStream = null;
-let cameraFacingMode = "environment";
-let scanAnimation = null;
-let scanActive = false;
-let cameraStarting = false;
-let lastScannedValue = "";
-let scannedUser = null;
-let photoData = null;
-let acceptedFriends = [];
+function setAuthMode(mode){
+authMode=mode;const signupMode=mode==="signup";
+$("usernameField").hidden=!signupMode;$("signup").hidden=!signupMode;$("login").hidden=signupMode;
+$("authTitle").textContent=signupMode?"Créer mon compte":"Me connecter";
+$("showSignup").className=signupMode?"":"secondary";
+$("showLogin").className=signupMode?"secondary":"";
+$("status").textContent="";
+}
+$("showSignup").onclick=()=>setAuthMode("signup");
+$("showLogin").onclick=()=>setAuthMode("login");
 
-/* ICÔNES */
-function icons() {
-  if (window.lucide) lucide.createIcons();
+function applyColor(color){
+if(!/^#[0-9a-fA-F]{6}$/.test(color))return;
+const r=parseInt(color.slice(1,3),16),g=parseInt(color.slice(3,5),16),b=parseInt(color.slice(5,7),16);
+const mix=a=>`rgb(${Math.round(7+(r-7)*a)},${Math.round(20+(g-20)*a)},${Math.round(38+(b-38)*a)})`;
+document.documentElement.style.setProperty("--accent",color);
+document.documentElement.style.setProperty("--bg",mix(.19));
+document.documentElement.style.setProperty("--panel",mix(.30));
+document.documentElement.style.setProperty("--panel2",mix(.42));
+document.documentElement.style.setProperty("--border",mix(.62));
+$("customColor").value=color;
+}
+async function saveColor(color){
+applyColor(color);if(!currentUser)return;
+$("themeStatus").textContent="Enregistrement...";
+const {error}=await db.from("profiles").update({theme_color:color}).eq("id",currentUser.id);
+$("themeStatus").textContent=error?"Couleur appliquée, mais sauvegarde impossible : "+error.message:"Ta couleur a été enregistrée ! 💙";
+}
+document.querySelectorAll(".color-dot").forEach(b=>b.onclick=()=>saveColor(b.dataset.color));
+$("saveCustomColor").onclick=()=>saveColor($("customColor").value);
+
+async function loadProfile(){
+if(!currentUser)return;
+const {data,error}=await db.from("profiles").select("id,username,display_name,theme_color").eq("id",currentUser.id).maybeSingle();
+if(error){$("profileStatus").textContent="Erreur de chargement : "+error.message;return}
+currentProfile=data;
+const username=data?.username||currentUser.user_metadata?.username||"Pseudo indisponible";
+$("accountInfo").textContent="@"+username;
+$("profileUsername").textContent="@"+username;
+if(data?.theme_color)applyColor(data.theme_color);
+}
+async function getProfileById(id){
+const {data,error}=await db.rpc("get_chipchat_profile_by_id",{target_user_id:id});
+if(error)return null;
+return Array.isArray(data)?data[0]||null:data;
+}
+function profileName(p){return p?.username||p?.display_name||"Pseudo indisponible"}
+
+async function friendshipState(userId){
+if(!currentUser||!userId)return "none";
+const {data,error}=await db.from("friend_requests")
+.select("id,sender_id,receiver_id,status")
+.or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${userId}),and(sender_id.eq.${userId},receiver_id.eq.${currentUser.id})`)
+.in("status",["pending","accepted"])
+.limit(1);
+if(error)return "unknown";
+if(!data?.length)return "none";
+return data[0].status==="accepted"?"accepted":"pending";
 }
 
-/* CONNEXION ET INSCRIPTION */
-function setAuthMode(mode) {
-  authMode = mode;
-  const signupMode = mode === "signup";
-
-  $("usernameField").hidden = !signupMode;
-  $("signup").hidden = !signupMode;
-  $("login").hidden = signupMode;
-  $("authTitle").textContent = signupMode
-    ? "Créer mon compte"
-    : "Me connecter";
-
-  $("showSignup").className = signupMode ? "" : "secondary";
-  $("showLogin").className = signupMode ? "secondary" : "";
-  $("status").textContent = "";
+async function loadConversations(){
+if(!currentUser)return;
+const list=$("conversationList");list.textContent="Chargement...";
+const {data:requests,error}=await db.from("friend_requests")
+.select("sender_id,receiver_id").eq("status","accepted")
+.or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
+if(error){list.textContent="Impossible de charger tes amis : "+error.message;return}
+const ids=[...new Set((requests||[]).map(r=>r.sender_id===currentUser.id?r.receiver_id:r.sender_id))]
+.filter(id=>id&&id!==currentUser.id);
+acceptedFriends=[];
+for(const id of ids){
+let p=await getProfileById(id);
+if(!p){
+const {data}=await db.from("profiles").select("id,username,display_name").eq("id",id).maybeSingle();
+p=data;
 }
-
-$("showSignup").onclick = () => setAuthMode("signup");
-$("showLogin").onclick = () => setAuthMode("login");
-
-/* COULEURS */
-function applyColor(color) {
-  if (!/^#[0-9a-fA-F]{6}$/.test(color)) return;
-
-  const r = parseInt(color.slice(1,3),16);
-  const g = parseInt(color.slice(3,5),16);
-  const b = parseInt(color.slice(5,7),16);
-
-  const mix = amount => {
-    const rr = Math.round(7+(r-7)*amount);
-    const gg = Math.round(20+(g-20)*amount);
-    const bb = Math.round(38+(b-38)*amount);
-    return `rgb(${rr},${gg},${bb})`;
-  };
-
-  document.documentElement.style.setProperty("--accent",color);
-  document.documentElement.style.setProperty("--bg",mix(.19));
-  document.documentElement.style.setProperty("--panel",mix(.30));
-  document.documentElement.style.setProperty("--panel2",mix(.42));
-  document.documentElement.style.setProperty("--border",mix(.62));
-  $("customColor").value = color;
+if(p&&!acceptedFriends.some(x=>x.id===p.id))acceptedFriends.push(p);
 }
-
-async function saveColor(color) {
-  applyColor(color);
-
-  if (!currentUser) return;
-
-  $("themeStatus").textContent = "Enregistrement...";
-
-  const {error} = await db.from("profiles")
-    .update({theme_color:color})
-    .eq("id",currentUser.id);
-
-  $("themeStatus").textContent = error
-    ? "Couleur appliquée, mais sauvegarde impossible : "+error.message
-    : "Ta couleur a été enregistrée ! 💙";
+renderConversations();
 }
-
-document.querySelectorAll(".color-dot").forEach(button => {
-  button.onclick = () => saveColor(button.dataset.color);
+function renderConversations(){
+const list=$("conversationList");list.replaceChildren();
+const term=$("conversationSearch").value.trim().toLowerCase();
+const filtered=acceptedFriends.filter(p=>(profileName(p)+" "+(p.display_name||"")).toLowerCase().includes(term));
+if(!filtered.length){list.textContent=acceptedFriends.length?"Aucun ami ne correspond à cette recherche.":"Tes amis acceptés apparaîtront ici.";return}
+filtered.forEach(p=>{
+const row=document.createElement("div");row.className="conversation-row";row.setAttribute("role","button");row.tabIndex=0;
+const avatar=document.createElement("div");avatar.className="conversation-avatar";avatar.textContent=profileName(p).charAt(0).toUpperCase();
+const info=document.createElement("div");info.className="conversation-info";
+const name=document.createElement("strong");name.textContent="@"+profileName(p);
+const desc=document.createElement("p");desc.textContent="Appuie pour discuter";
+info.append(name,desc);row.append(avatar,info);
+row.onclick=()=>openConversation(p);
+row.onkeydown=e=>{if(e.key==="Enter")openConversation(p)};
+list.append(row);
 });
-
-$("saveCustomColor").onclick = () => saveColor($("customColor").value);
-
-/* PROFIL */
-async function loadProfile() {
-  if (!currentUser) return;
-
-  const {data,error} = await db.from("profiles")
-    .select("id,username,display_name,theme_color")
-    .eq("id",currentUser.id)
-    .maybeSingle();
-
-  if (error) {
-    $("profileStatus").textContent = "Erreur de chargement : "+error.message;
-    return;
-  }
-
-  currentProfile = data;
-
-  const username = data?.username ||
-    currentUser.user_metadata?.username ||
-    "Mon profil";
-
-  $("accountInfo").textContent = "@"+username;
-  $("profileUsername").textContent = "@"+username;
-
-  if (data?.theme_color) applyColor(data.theme_color);
 }
-
-/* RÉCUPÉRER UN PROFIL PAR SON IDENTIFIANT */
-async function getProfileById(userId) {
-  const {data,error} = await db.rpc("get_chipchat_profile_by_id",{
-    target_user_id:userId
-  });
-
-  if (error) return null;
-
-  return Array.isArray(data) ? data[0] : data;
-}
-
-/* CONVERSATIONS */
-async function loadConversations() {
-  if (!currentUser) return;
-
-  const list = $("conversationList");
-  list.replaceChildren();
-
-  const loading = document.createElement("p");
-  loading.textContent = "Chargement de tes amis...";
-  list.appendChild(loading);
-
-  const {data:requests,error} = await db.from("friend_requests")
-    .select("sender_id,receiver_id")
-    .eq("status","accepted")
-    .or(
-      `sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`
-    );
-
-  list.replaceChildren();
-
-  if (error) {
-    const message = document.createElement("p");
-    message.textContent =
-      "Impossible de charger tes amis : "+error.message;
-    list.appendChild(message);
-    return;
-  }
-
-  const friendIds = [...new Set((requests || []).map(request =>
-    request.sender_id === currentUser.id
-      ? request.receiver_id
-      : request.sender_id
-  ))].filter(id => id && id !== currentUser.id);
-
-  if (!friendIds.length) {
-    acceptedFriends = [];
-    renderConversations();
-    return;
-  }
-
-  const {data:profiles,error:profileError} = await db.from("profiles")
-    .select("id,username,display_name")
-    .in("id",friendIds);
-
-  if (profileError) {
-    list.textContent =
-      "Tes amis sont acceptés, mais leurs profils ne sont pas accessibles : "+
-      profileError.message;
-    return;
-  }
-
-  acceptedFriends = profiles || [];
-
-  /* Compléter les profils manquants avec la fonction RPC existante */
-  const foundIds = new Set(acceptedFriends.map(profile => profile.id));
-  const missingIds = friendIds.filter(id => !foundIds.has(id));
-
-  if (missingIds.length) {
-    const extraProfiles = await Promise.all(
-      missingIds.map(id => getProfileById(id))
-    );
-
-    acceptedFriends.push(
-      ...extraProfiles.filter(Boolean)
-    );
-  }
-
-  renderConversations();
-}
-
-function renderConversations() {
-  const list = $("conversationList");
-  list.replaceChildren();
-
-  if (!acceptedFriends.length) {
-    const empty = document.createElement("p");
-    empty.textContent =
-      "Tes amis acceptés apparaîtront ici. Accepte une demande d'ami pour commencer.";
-    list.appendChild(empty);
-    return;
-  }
-
-  const term = $("conversationSearch").value.trim().toLowerCase();
-
-  const filtered = acceptedFriends.filter(person => {
-    const username = (person.username || "").toLowerCase();
-    const displayName = (person.display_name || "").toLowerCase();
-
-    return username.includes(term) || displayName.includes(term);
-  });
-
-  if (!filtered.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "Aucun ami ne correspond à cette recherche.";
-    list.appendChild(empty);
-    return;
-  }
-
-  filtered.forEach(person => {
-    const username = person.username ||
-      person.display_name ||
-      "Utilisateur";
-
-    const row = document.createElement("div");
-    row.className = "conversation-row";
-
-    const avatar = document.createElement("div");
-    avatar.className = "conversation-avatar";
-    avatar.textContent = username.charAt(0).toUpperCase();
-
-    const info = document.createElement("div");
-    info.className = "conversation-info";
-
-    const name = document.createElement("strong");
-    name.textContent = "@"+username;
-
-    const description = document.createElement("p");
-    description.textContent = "Aucun message pour le moment";
-
-    info.append(name,description);
-    row.append(avatar,info);
-    list.appendChild(row);
-  });
-}
-
-$("conversationSearch").addEventListener("input",renderConversations);
-
-/* NAVIGATION */
-function showPage(name) {
-  if (name !== "camera") stopCamera(false);
-
-  document.querySelectorAll(".page")
-    .forEach(page => page.classList.remove("active"));
-
-  document.querySelectorAll("nav button")
-    .forEach(button => button.classList.remove("active"));
-
-  $(name).classList.add("active");
-
-  document.querySelector(
-    `nav button[data-page="${name}"]`
-  )?.classList.add("active");
-
-  if (name === "camera") startCamera();
-  if (name === "requests") loadFriendRequests();
-  if (name === "messages") loadConversations();
-
-  icons();
-}
-
-document.querySelectorAll("nav button").forEach(button => {
-  button.onclick = () => showPage(button.dataset.page);
-});
-
-/* SESSION */
-async function refresh() {
-  const {data:{session}} = await db.auth.getSession();
-
-  currentUser = session?.user || null;
-
-  $("auth").hidden = !!currentUser;
-  $("app").hidden = !currentUser;
-  $("navigation").hidden = !currentUser;
-  $("logout").hidden = !currentUser;
-
-  if (currentUser) {
-    await loadProfile();
-    await loadConversations();
-    showPage("messages");
-  } else {
-    currentProfile = null;
-    acceptedFriends = [];
-    stopCamera(false);
-    setAuthMode("signup");
-  }
-
-  icons();
-}
-
-/* INSCRIPTION */
-$("signup").onclick = async () => {
-  const username = $("username").value.trim();
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!username || !email || password.length < 8) {
-    $("status").textContent =
-      "Remplis tous les champs. Mot de passe : 8 caractères minimum.";
-    return;
-  }
-
-  if (!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)) {
-    $("status").textContent =
-      "Pseudo : 3 à 24 caractères, lettres, chiffres, point, tiret ou underscore.";
-    return;
-  }
-
-  $("signup").disabled = true;
-  $("status").textContent = "Vérification du pseudo...";
-
-  const {data:existing,error:searchError} = await db.from("profiles")
-    .select("id")
-    .ilike("username",username)
-    .limit(1);
-
-  if (searchError) {
-    $("signup").disabled = false;
-    $("status").textContent =
-      "Impossible de vérifier le pseudo : "+searchError.message;
-    return;
-  }
-
-  if (existing?.length) {
-    $("signup").disabled = false;
-    $("status").textContent = "Ce pseudo est déjà utilisé.";
-    return;
-  }
-
-  $("status").textContent = "Création du compte...";
-
-  const {error} = await db.auth.signUp({
-    email,
-    password,
-    options:{data:{username}}
-  });
-
-  $("signup").disabled = false;
-
-  if (error) {
-    $("status").textContent =
-      error.code === "23505"
-        ? "Ce pseudo est déjà utilisé."
-        : error.message;
-    return;
-  }
-
-  $("status").textContent =
-    "Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";
-
-  await refresh();
-};
-
-/* CONNEXION */
-$("login").onclick = async () => {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!email || !password) {
-    $("status").textContent = "Entre ton e-mail et ton mot de passe.";
-    return;
-  }
-
-  $("login").disabled = true;
-  $("status").textContent = "Connexion...";
-
-  const {error} = await db.auth.signInWithPassword({email,password});
-
-  $("login").disabled = false;
-  $("status").textContent = error
-    ? error.message
-    : "Connexion réussie !";
-
-  if (!error) await refresh();
-};
-
-$("logout").onclick = async () => {
-  stopCamera(false);
-  await db.auth.signOut();
-  await refresh();
-};
-
-/* RECHERCHE D'AMIS */
-$("searchFriends").onclick = async () => {
-  const term = $("friendSearch").value.trim();
-
-  $("friendResults").replaceChildren();
-
-  if (term.length < 2) {
-    $("friendResults").textContent = "Entre au moins deux caractères.";
-    return;
-  }
-
-  $("friendResults").textContent = "Recherche...";
-
-  const {data,error} = await db.from("profiles")
-    .select("id,username,display_name")
-    .eq("discoverable",true)
-    .ilike("username","%"+term+"%")
-    .limit(10);
-
-  $("friendResults").replaceChildren();
-
-  if (error) {
-    $("friendResults").textContent =
-      "Erreur de recherche : "+error.message;
-    return;
-  }
-
-  const people = (data || [])
-    .filter(person => person.id !== currentUser.id);
-
-  if (!people.length) {
-    $("friendResults").textContent = "Aucun profil trouvé.";
-    return;
-  }
-
-  people.forEach(person => {
-    const box = document.createElement("div");
-    box.className = "result";
-
-    const name = document.createElement("strong");
-    name.textContent =
-      "@"+(person.username || person.display_name || "Utilisateur");
-
-    const button = document.createElement("button");
-    button.textContent = "Ajouter en ami";
-    button.onclick = () => sendFriendRequest(person.id,button);
-
-    box.append(name,document.createElement("br"),button);
-    $("friendResults").appendChild(box);
-  });
-};
-
-/* DEMANDE D'AMI */
-async function sendFriendRequest(userId,button) {
-  button.disabled = true;
-  button.textContent = "Envoi...";
-
-  const {error} = await db.from("friend_requests").insert({
-    sender_id:currentUser.id,
-    receiver_id:userId,
-    status:"pending"
-  });
-
-  if (error) {
-    button.disabled = false;
-    button.textContent = "Ajouter en ami";
-
-    if (error.code === "23505") {
-      button.textContent = "Demande déjà envoyée";
-      button.disabled = true;
-    } else {
-      alert("Impossible d'envoyer la demande : "+error.message);
-    }
-    return;
-  }
-
-  button.textContent = "Demande envoyée ✓";
-  button.disabled = true;
-}
-
-/* DEMANDES D'AMIS REÇUES */
-async function loadFriendRequests() {
-  if (!currentUser) return;
-
-  const list = $("requestList");
-  list.replaceChildren();
-
-  const loading = document.createElement("p");
-  loading.textContent = "Chargement des demandes...";
-  list.appendChild(loading);
-
-  const {data:requests,error} = await db.from("friend_requests")
-    .select("id,sender_id")
-    .eq("receiver_id",currentUser.id)
-    .eq("status","pending");
-
-  list.replaceChildren();
-
-  if (error) {
-    list.textContent =
-      "Impossible de charger les demandes : "+error.message;
-    return;
-  }
-
-  if (!requests?.length) {
-    list.textContent = "Tu n'as pas encore de demande d'ami.";
-    return;
-  }
-
-  const senderIds = [...new Set(requests.map(request => request.sender_id))];
-
-  const {data:profiles,error:profileError} = await db.from("profiles")
-    .select("id,username,display_name")
-    .in("id",senderIds);
-
-  let profileList = profiles || [];
-
-  /* Si les profils ne sont pas visibles par la requête, utiliser le RPC */
-  if (profileError || profileList.length < senderIds.length) {
-    const foundIds = new Set(profileList.map(profile => profile.id));
-    const missingIds = senderIds.filter(id => !foundIds.has(id));
-
-    const extraProfiles = await Promise.all(
-      missingIds.map(id => getProfileById(id))
-    );
-
-    profileList = [
-      ...profileList,
-      ...extraProfiles.filter(Boolean)
-    ];
-  }
-
-  requests.forEach(request => {
-    const profile = profileList.find(
-      item => item.id === request.sender_id
-    );
-
-    const box = document.createElement("div");
-    box.className = "result";
-
-    const name = document.createElement("strong");
-    name.textContent = profile
-      ? "@"+(profile.username || profile.display_name || "Utilisateur")
-      : "Pseudo indisponible";
-
-    const description = document.createElement("p");
-    description.textContent = "Souhaite devenir ton ami.";
-
-    const actions = document.createElement("div");
-    actions.className = "request-actions";
-
-    const accept = document.createElement("button");
-    accept.textContent = "Accepter";
-    accept.onclick = () =>
-      updateFriendRequest(request.id,"accepted",accept,refuse);
-
-    const refuse = document.createElement("button");
-    refuse.textContent = "Refuser";
-    refuse.className = "danger";
-    refuse.onclick = () =>
-      updateFriendRequest(request.id,"rejected",accept,refuse);
-
-    actions.append(accept,refuse);
-    box.append(name,description,actions);
-    list.appendChild(box);
-  });
-}
-
-async function updateFriendRequest(requestId,newStatus,acceptButton,refuseButton) {
-  acceptButton.disabled = true;
-  refuseButton.disabled = true;
-
-  const {error} = await db.from("friend_requests")
-    .update({status:newStatus})
-    .eq("id",requestId)
-    .eq("receiver_id",currentUser.id)
-    .eq("status","pending");
-
-  if (error) {
-    acceptButton.disabled = false;
-    refuseButton.disabled = false;
-    alert("Impossible de mettre à jour la demande : "+error.message);
-    return;
-  }
-
-  await loadFriendRequests();
-
-  if (newStatus === "accepted") {
-    await loadConversations();
-  }
-}
-
-$("refreshRequests").onclick = loadFriendRequests;
-
-/* QR CODE PERSONNEL */
-$("generateQR").onclick = () => {
-  if (!currentUser) return;
-
-  const box = $("qrCode");
-  box.replaceChildren();
-
-  if (typeof QRCode !== "function") {
-    $("qrStatus").textContent =
-      "Le générateur QR Code n'a pas chargé. Recharge la page.";
-    return;
-  }
-
-  new QRCode(box,{
-    text:"chipchat://user/"+currentUser.id,
-    width:210,
-    height:210,
-    colorDark:"#10233d",
-    colorLight:"#ffffff",
-    correctLevel:QRCode.CorrectLevel.H
-  });
-
-  box.hidden = false;
-  $("qrStatus").textContent = "Ton QR code personnel est prêt !";
-};
-
-/* CAMÉRA : ACTIVATION ET DÉTECTION AUTOMATIQUE */
-async function startCamera() {
-  if (cameraStarting || cameraStream) return;
-
-  cameraStarting = true;
-  $("cameraStatus").textContent = "Activation de la caméra...";
-  $("scannedProfile").hidden = true;
-  $("qrToast").hidden = true;
-  lastScannedValue = "";
-
-  try {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      throw new Error("Caméra non disponible dans ce navigateur.");
-    }
-
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:{ideal:cameraFacingMode}},
-      audio:false
-    });
-
-    $("cameraVideo").srcObject = cameraStream;
-    $("cameraVideo").hidden = false;
-
-    await $("cameraVideo").play();
-
-    const settings = cameraStream.getVideoTracks()[0]?.getSettings?.();
-
-    $("cameraVideo").style.transform =
-      settings?.facingMode === "user" ? "scaleX(-1)" : "none";
-
-    $("switchCamera").disabled = false;
-    $("takePhoto").disabled = false;
-
-    $("cameraStatus").textContent =
-      "Caméra activée. Détection automatique des QR codes ChipChat.";
-
-    scanActive = true;
-    scanQRFrame();
-
-  } catch(error) {
-    cameraStream = null;
-    $("cameraStatus").textContent =
-      "Impossible d'activer la caméra. Vérifie son autorisation et réessaie.";
-  }
-
-  cameraStarting = false;
-}
-
-/* DÉTECTION AUTOMATIQUE DU QR CODE */
-function scanQRFrame() {
-  if (!scanActive || !cameraStream ||
-      !$("camera").classList.contains("active")) return;
-
-  const video = $("cameraVideo");
-
-  if (
-    video.readyState >= video.HAVE_ENOUGH_DATA &&
-    typeof jsQR === "function" &&
-    video.videoWidth &&
-    video.videoHeight
-  ) {
-    const canvas = document.createElement("canvas");
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-
-    const context = canvas.getContext("2d",{willReadFrequently:true});
-    context.drawImage(video,0,0,canvas.width,canvas.height);
-
-    const imageData = context.getImageData(
-      0,0,canvas.width,canvas.height
-    );
-
-    const code = jsQR(
-      imageData.data,
-      imageData.width,
-      imageData.height
-    );
-
-    if (code?.data && code.data !== lastScannedValue) {
-      lastScannedValue = code.data;
-      handleScannedQR(code.data);
-    }
-  }
-
-  if (scanActive) {
-    scanAnimation = requestAnimationFrame(scanQRFrame);
-  }
-}
-
-function stopScanner() {
-  scanActive = false;
-
-  if (scanAnimation) {
-    cancelAnimationFrame(scanAnimation);
-  }
-
-  scanAnimation = null;
-}
-
-/* TRAITEMENT DU QR CODE */
-async function handleScannedQR(value) {
-  const match = value.match(/^chipchat:\/\/user\/([0-9a-f-]{36})$/i);
-
-  if (!match) {
-    lastScannedValue = "";
-    return;
-  }
-
-  const userId = match[1];
-
-  if (userId === currentUser.id) {
-    $("cameraStatus").textContent = "C'est ton propre QR Code !";
-    lastScannedValue = "";
-    return;
-  }
-
-  stopScanner();
-
-  $("qrToast").hidden = true;
-  $("cameraStatus").textContent = "Recherche du profil ChipChat...";
-
-  const profile = await getProfileById(userId);
-
-  if (!profile) {
-    $("cameraStatus").textContent =
-      "Profil introuvable ou inaccessible.";
-    lastScannedValue = "";
-    return;
-  }
-
-  scannedUser = profile;
-
-  const username = profile.username ||
-    profile.display_name ||
-    "Utilisateur";
-
-  $("qrToastText").textContent =
-    "@"+username+" détecté !";
-
-  $("qrToast").hidden = false;
-  $("cameraStatus").textContent =
-    "Tu as détecté le profil de @"+username+".";
-
-  $("openScannedProfile").onclick = () =>
-    openScannedUser(userId);
-}
-
-/* OUVRIR LE PROFIL SCANNÉ */
-async function openScannedUser(userId) {
-  $("qrToast").hidden = true;
-  $("scannedProfile").hidden = false;
-  $("scannedProfile").textContent = "Recherche du profil...";
-
-  let profile = scannedUser?.id === userId
-    ? scannedUser
-    : await getProfileById(userId);
-
-  if (!profile) {
-    $("scannedProfile").textContent =
-      "Profil introuvable ou inaccessible. Vérifie que l'autre compte possède un profil ChipChat.";
-    lastScannedValue = "";
-    return;
-  }
-
-  scannedUser = profile;
-  $("scannedProfile").replaceChildren();
-
-  const title = document.createElement("strong");
-  title.textContent =
-    "@"+(profile.username || profile.display_name || "Utilisateur");
-
-  const description = document.createElement("p");
-  description.textContent = "Tu as trouvé ce profil sur ChipChat.";
-
-  const addButton = document.createElement("button");
-  addButton.textContent = "Ajouter en ami";
-  addButton.onclick = () => sendFriendRequest(profile.id,addButton);
-
-  $("scannedProfile").append(title,description,addButton);
-  lastScannedValue = "";
-}
-
-/* PRENDRE UNE PHOTO */
-$("takePhoto").onclick = () => {
-  const video = $("cameraVideo");
-
-  if (!cameraStream || !video.videoWidth) return;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = video.videoWidth;
-  canvas.height = video.videoHeight;
-
-  const context = canvas.getContext("2d");
-  context.drawImage(video,0,0,canvas.width,canvas.height);
-
-  photoData = canvas.toDataURL("image/jpeg",.92);
-
-  showPhotoPreview(photoData);
-  $("cameraStatus").textContent =
-    "Photo prise ! Tu peux la prévisualiser.";
-};
-
-/* CHOISIR UNE PHOTO DE LA GALERIE */
-$("choosePhoto").onclick = () => {
-  $("galleryInput").click();
-};
-
-$("galleryInput").onchange = event => {
-  const file = event.target.files?.[0];
-
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
-    $("cameraStatus").textContent = "Choisis un fichier image.";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    photoData = reader.result;
-    showPhotoPreview(photoData);
-    $("cameraStatus").textContent =
-      "Photo sélectionnée dans ta galerie.";
-  };
-
-  reader.onerror = () => {
-    $("cameraStatus").textContent =
-      "Impossible de lire cette photo.";
-  };
-
-  reader.readAsDataURL(file);
-  event.target.value = "";
-};
-
-/* APERÇU PHOTO */
-function showPhotoPreview(source) {
-  $("photoPreview").src = source;
-  $("photoPreview").hidden = false;
-  $("photoActions").hidden = false;
-}
-
-$("retakePhoto").onclick = () => {
-  $("photoPreview").hidden = true;
-  $("photoActions").hidden = true;
-  $("photoPreview").removeAttribute("src");
-  photoData = null;
-  $("cameraStatus").textContent =
-    "Tu peux reprendre une photo ou en choisir une autre.";
-};
-
-$("downloadPhoto").onclick = () => {
-  if (!photoData) return;
-
-  const link = document.createElement("a");
-  link.href = photoData;
-  link.download = "ChipChat-photo.jpg";
-  link.click();
-};
-
-/* CHANGER DE CAMÉRA */
-async function switchCamera() {
-  cameraFacingMode =
-    cameraFacingMode === "user" ? "environment" : "user";
-
-  stopCamera(false);
-  await startCamera();
-}
-
-/* FERMER LA CAMÉRA */
-function stopCamera(showMessage=true) {
-  stopScanner();
-
-  if (cameraStream) {
-    cameraStream.getTracks().forEach(track => track.stop());
-  }
-
-  cameraStream = null;
-  cameraStarting = false;
-
-  $("cameraVideo").srcObject = null;
-  $("cameraVideo").hidden = true;
-  $("switchCamera").disabled = true;
-  $("takePhoto").disabled = true;
-  $("qrToast").hidden = true;
-
-  if (showMessage) {
-    $("cameraStatus").textContent = "Caméra fermée.";
-  }
-}
-
-$("switchCamera").onclick = switchCamera;
-$("stopCamera").onclick = () => stopCamera(true);
-
-/* DÉMARRAGE */
-db.auth.onAuthStateChange(() => {
-  setTimeout(() => refresh(),0);
-});
-
-refresh();
+$("conversationSearch").oninput=renderConversations;
+
+function stopMessageRefresh(){if(messageTimer)clearInterval(messageTimer);messageTimer=null}
+function showPage(name){
+if(name!=="camera")stopCamera(false);
+if(name!=="chat")stopMessageRefresh();
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+$(name).classList.add("active");
+document.querySelector(`nav button[data-page="${name}"]`)?.classList.add("active");
+if(name==="camera")startCamera();
+if(name==="requests")loadFriendRequests();
+if(name==="messages")loadConversations();
 icons();
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+async function openConversation(friend){
+if(!currentUser||!friend?.id)return;
+if(await friendshipState(friend.id)!=="accepted"){
+alert("Vous devez être amis pour discuter.");
+return;
+}
+activeFriend=friend;
+$("chatTitle").textContent="@"+profileName(friend);
+$("chatSubtitle").textContent="Conversation ChipChat";
+$("chatMessages").textContent="Ouverture de la conversation...";
+$("chatStatus").textContent="";
+showPage("chat");
+const {data:rows,error}=await db.from("conversations").select("id,user_a_id,user_b_id")
+.or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`)
+.limit(1);
+if(error){$("chatMessages").textContent="Erreur : "+error.message;return}
+if(rows?.length){activeConversation=rows[0]}
+else{
+const {data:newConversation,error:createError}=await db.from("conversations")
+.insert({user_a_id:currentUser.id,user_b_id:friend.id})
+.select("id,user_a_id,user_b_id").single();
+if(createError){
+/* Une autre ouverture peut avoir créé la conversation entre-temps */
+const retry=await db.from("conversations").select("id,user_a_id,user_b_id")
+.or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`).limit(1);
+if(retry.data?.length)activeConversation=retry.data[0];
+else{$("chatMessages").textContent="Impossible de créer la conversation : "+createError.message;return}
+}else activeConversation=newConversation;
+}
+await loadMessages();
+stopMessageRefresh();
+messageTimer=setInterval(()=>{if($("chat").classList.contains("active"))loadMessages()},5000);
+}
+async function loadMessages(){
+if(!activeConversation)return;
+const {data,error}=await db.from("messages").select("id,sender_id,content,created_at")
+.eq("conversation_id",activeConversation.id).order("created_at",{ascending:true});
+if(error){$("chatStatus").textContent="Impossible de charger les messages : "+error.message;return}
+const box=$("chatMessages");box.replaceChildren();
+if(!data?.length){const empty=document.createElement("p");empty.textContent="Aucun message pour le moment. Envoie le premier !";box.append(empty);return}
+data.forEach(m=>{
+const bubble=document.createElement("div");bubble.className="bubble"+(m.sender_id===currentUser.id?" mine":"");
+const content=document.createElement("div");content.textContent=m.content;
+const time=document.createElement("small");time.textContent=new Date(m.created_at).toLocaleString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+bubble.append(content,time);box.append(bubble);
+});
+box.scrollTop=box.scrollHeight;
+}
+async function sendMessage(){
+const content=$("messageInput").value.trim();
+if(!content||!activeConversation||!currentUser)return;
+$("sendMessage").disabled=true;$("chatStatus").textContent="Envoi...";
+const {error}=await db.from("messages").insert({
+conversation_id:activeConversation.id,
+sender_id:currentUser.id,
+content
+});
+$("sendMessage").disabled=false;
+if(error){$("chatStatus").textContent="Message non envoyé : "+error.message;return}
+$("messageInput").value="";$("chatStatus").textContent="";
+await loadMessages();
+}
+$("sendMessage").onclick=sendMessage;
+$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+$("backToMessages").onclick=()=>showPage("messages");
+
+async function refresh(){
+const {data:{session}}=await db.auth.getSession();
+currentUser=session?.user||null;
+$("auth").hidden=!!currentUser;$("app").hidden=!currentUser;$("navigation").hidden=!currentUser;$("logout").hidden=!currentUser;
+if(currentUser){await loadProfile();await loadConversations();showPage("messages")}
+else{currentProfile=null;acceptedFriends=[];activeConversation=null;stopCamera(false);stopMessageRefresh();setAuthMode("signup")}
+icons();
+}
+$("signup").onclick=async()=>{
+const username=$("username").value.trim(),email=$("email").value.trim(),password=$("password").value;
+if(!username||!email||password.length<8){$("status").textContent="Remplis tous les champs. Mot de passe : 8 caractères minimum.";return}
+if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)){$("status").textContent="Pseudo : 3 à 24 caractères, lettres, chiffres, point, tiret ou underscore.";return}
+$("signup").disabled=true;$("status").textContent="Vérification du pseudo...";
+const {data:existing,error:searchError}=await db.from("profiles").select("id").ilike("username",username).limit(1);
+if(searchError){$("signup").disabled=false;$("status").textContent="Impossible de vérifier le pseudo : "+searchError.message;return}
+if(existing?.length){$("signup").disabled=false;$("status").textContent="Ce pseudo est déjà utilisé.";return}
+$("status").textContent="Création du compte...";
+const {error}=await db.auth.signUp({email,password,options:{data:{username}}});
+$("signup").disabled=false;
+if(error){$("status").textContent=error.message;return}
+$("status").textContent="Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";
+await refresh();
+};
+$("login").onclick=async()=>{
+const email=$("email").value.trim(),password=$("password").value;
+if(!email||!password){$("status").textContent="Entre ton e-mail et ton mot de passe.";return}
+$("login").disabled=true;$("status").textContent="Connexion...";
+const {error}=await db.auth.signInWithPassword({email,password});
+$("login").disabled=false;$("status").textContent=error?error.message:"Connexion réussie !";
+if(!error)await refresh();
+};
+$("logout").onclick=async()=>{stopCamera(false);await db.auth.signOut();await refresh()};
+
+async function sendFriendRequest(userId,button){
+if(!currentUser||!userId||userId===currentUser.id)return;
+button.disabled=true;button.textContent="Vérification...";
+const state=await friendshipState(userId);
+if(state==="accepted"){button.textContent="Déjà amis ✓";return}
+if(state==="pending"){button.textContent="Demande déjà existante";return}
+if(state==="unknown"){button.disabled=false;button.textContent="Ajouter en ami";alert("Impossible de vérifier cette relation. Réessaie.");return}
+button.textContent="Envoi...";
+const {error}=await db.from("friend_requests").insert({sender_id:currentUser.id,receiver_id:userId,status:"pending"});
+if(error){
+if(error.code==="23505"){button.textContent="Demande déjà envoyée";return}
+button.disabled=false;button.textContent="Ajouter en ami";alert("Impossible d'envoyer la demande : "+error.message);return;
+}
+button.textContent="Demande envoyée ✓";
+}
+$("searchFriends").onclick=async()=>{
+const term=$("friendSearch").value.trim();$("friendResults").replaceChildren();
+if(term.length<2){$("friendResults").textContent="Entre au moins deux caractères.";return}
+$("friendResults").textContent="Recherche...";
+const {data,error}=await db.from("profiles").select("id,username,display_name").eq("discoverable",true).ilike("username","%"+term+"%").limit(10);
+$("friendResults").replaceChildren();
+if(error){$("friendResults").textContent="Erreur de recherche : "+error.message;return}
+const people=(data||[]).filter(p=>p.id!==currentUser.id);
+if(!people.length){$("friendResults").textContent="Aucun profil trouvé.";return}
+for(const p of people){
+const box=document.createElement("div");box.className="result";
+const name=document.createElement("strong");name.textContent="@"+profileName(p);
+const button=document.createElement("button");button.textContent="Ajouter en ami";
+button.onclick=()=>sendFriendRequest(p.id,button);
+box.append(name,document.createElement("br"),button);$("friendResults").append(box);
+}
+};
+async function loadFriendRequests(){
+if(!currentUser)return;
+const list=$("requestList");list.textContent="Chargement des demandes...";
+const {data:requests,error}=await db.from("friend_requests").select("id,sender_id").eq("receiver_id",currentUser.id).eq("status","pending");
+list.replaceChildren();
+if(error){list.textContent="Impossible de charger les demandes : "+error.message;return}
+if(!requests?.length){list.textContent="Tu n'as pas encore de demande d'ami.";return}
+for(const request of requests){
+const p=await getProfileById(request.sender_id);
+const box=document.createElement("div");box.className="result";
+const name=document.createElement("strong");name.textContent="@"+profileName(p);
+const desc=document.createElement("p");desc.textContent="Souhaite devenir ton ami.";
+const actions=document.createElement("div");actions.className="request-actions";
+const accept=document.createElement("button");accept.textContent="Accepter";
+const refuse=document.createElement("button");refuse.textContent="Refuser";refuse.className="danger";
+accept.onclick=()=>updateFriendRequest(request.id,"accepted",accept,refuse);
+refuse.onclick=()=>updateFriendRequest(request.id,"rejected",accept,refuse);
+actions.append(accept,refuse);box.append(name,desc,actions);list.append(box);
+}
+}
+async function updateFriendRequest(id,status,a,r){
+a.disabled=true;r.disabled=true;
+const {error}=await db.from("friend_requests").update({status}).eq("id",id).eq("receiver_id",currentUser.id).eq("status","pending");
+if(error){a.disabled=false;r.disabled=false;alert("Impossible de mettre à jour : "+error.message);return}
+await loadFriendRequests();if(status==="accepted")await loadConversations();
+}
+$("refreshRequests").onclick=loadFriendRequests;
+
+$("generateQR").onclick=()=>{
+if(!currentUser)return;const box=$("qrCode");box.replaceChildren();
+if(typeof QRCode!=="function"){$("qrStatus").textContent="Le générateur QR Code n'a pas chargé. Recharge la page.";return}
+new QRCode(box,{text:"chipchat://user/"+currentUser.id,width:210,height:210,colorDark:"#10233d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+box.hidden=false;$("qrStatus").textContent="Ton QR code personnel est prêt !";
+};
+
+async function startCamera(){
+if(cameraStarting||cameraStream)return;
+cameraStarting=true;$("cameraStatus").textContent="Activation de la caméra...";$("scannedProfile").hidden=true;$("qrToast").hidden=true;lastScannedValue="";
+try{
+if(!navigator.mediaDevices?.getUserMedia)throw new Error("Caméra indisponible");
+cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cameraFacingMode}},audio:false});
+$("cameraVideo").srcObject=cameraStream;$("cameraVideo").hidden=false;await $("cameraVideo").play();
+const settings=cameraStream.getVideoTracks()[0]?.getSettings?.();
+$("cameraVideo").style.transform=settings?.facingMode==="user"?"scaleX(-1)":"none";
+$("switchCamera").disabled=false;$("takePhoto").disabled=false;
+$("cameraStatus").textContent="Caméra activée. Détection automatique des QR codes ChipChat.";
+scanActive=true;scanQRFrame();
+}catch(e){cameraStream=null;$("cameraStatus").textContent="Impossible d'activer la caméra. Vérifie son autorisation et réessaie."}
+cameraStarting=false;
+}
+function scanQRFrame(){
+if(!scanActive||!cameraStream||!$("camera").classList.contains("active"))return;
+const video=$("cameraVideo");
+if(video.readyState>=video.HAVE_ENOUGH_DATA&&typeof jsQR==="function"&&video.videoWidth&&video.videoHeight){
+const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(video,0,0);
+const data=ctx.getImageData(0,0,canvas.width,canvas.height);
+const code=jsQR(data.data,data.width,data.height);
+if(code?.data&&code.data!==lastScannedValue){lastScannedValue=code.data;handleScannedQR(code.data)}
+}
+if(scanActive)scanAnimation=requestAnimationFrame(scanQRFrame);
+}
+function stopScanner(){scanActive=false;if(scanAnimation)cancelAnimationFrame(scanAnimation);scanAnimation=null}
+async function handleScannedQR(value){
+const match=value.match(/^chipchat:\/\/user\/([0-9a-f-]{36})$/i);
+if(!match){lastScannedValue="";return}
+const id=match[1];
+if(id===currentUser.id){$("cameraStatus").textContent="C'est ton propre QR code !";lastScannedValue="";return}
+stopScanner();$("qrToast").hidden=true;$("cameraStatus").textContent="Recherche du profil...";
+const p=await getProfileById(id);
+if(!p){$("cameraStatus").textContent="Profil introuvable ou inaccessible.";lastScannedValue="";return}
+scannedUser=p;
+const state=await friendshipState(id);
+$("qrToastText").textContent=state==="accepted"?"@"+profileName(p)+" est déjà ton ami !":"@"+profileName(p)+" détecté !";
+$("qrToast").hidden=false;
+$("cameraStatus").textContent="Profil de @"+profileName(p)+" détecté.";
+$("openScannedProfile").onclick=()=>openScannedUser(id);
+}
+async function openScannedUser(id){
+$("qrToast").hidden=true;$("scannedProfile").hidden=false;$("scannedProfile").textContent="Recherche du profil...";
+const p=scannedUser?.id===id?scannedUser:await getProfileById(id);
+if(!p){$("scannedProfile").textContent="Profil introuvable ou inaccessible.";return}
+$("scannedProfile").replaceChildren();
+const title=document.createElement("strong");title.textContent="@"+profileName(p);
+const desc=document.createElement("p");desc.textContent="Profil ChipChat";
+const button=document.createElement("button");
+const state=await friendshipState(id);
+if(state==="accepted"){button.textContent="Déjà amis — ouvrir la discussion";button.onclick=()=>openConversation(p)}
+else{button.textContent=state==="pending"?"Demande déjà existante":"Ajouter en ami";button.disabled=state==="pending";button.onclick=()=>sendFriendRequest(id,button)}
+$("scannedProfile").append(title,desc,button);lastScannedValue="";
+}
+
+$("takePhoto").onclick=()=>{
+const video=$("cameraVideo");if(!cameraStream||!video.videoWidth)return;
+const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+canvas.getContext("2d").drawImage(video,0,0);
+photoData=canvas.toDataURL("image/jpeg",.92);showPhotoPreview(photoData);$("cameraStatus").textContent="Photo prise !";
+};
+$("choosePhoto").onclick=()=>$("galleryInput").click();
+$("galleryInput").onchange=e=>{
+const file=e.target.files?.[0];if(!file)return;
+if(!file.type.startsWith("image/")){$("cameraStatus").textContent="Choisis un fichier image.";return}
+const reader=new FileReader();reader.onload=()=>{photoData=reader.result;showPhotoPreview(photoData);$("cameraStatus").textContent="Photo sélectionnée dans ta galerie."};
+reader.onerror=()=>$("cameraStatus").textContent="Impossible de lire cette photo.";
+reader.readAsDataURL(file);e.target.value="";
+};
+function showPhotoPreview(src){$("photoPreview").src=src;$("photoPreview").hidden=false;$("photoActions").hidden=false}
+$("retakePhoto").onclick=()=>{$("photoPreview").hidden=true;$("photoActions").hidden=true;$("photoPreview").removeAttribute("src");photoData=null};
+$("downloadPhoto").onclick=()=>{if(!photoData)return;const a=document.createElement("a");a.href=photoData;a.download="ChipChat-photo.jpg";a.click()};
+async function switchCamera(){cameraFacingMode=cameraFacingMode==="user"?"environment":"user";stopCamera(false);await startCamera()}
+function stopCamera(show=true){
+stopScanner();if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
+cameraStream=null;cameraStarting=false;$("cameraVideo").srcObject=null;$("cameraVideo").hidden=true;
+$("switchCamera").disabled=true;$("takePhoto").disabled=true;$("qrToast").hidden=true;
+if(show)$("cameraStatus").textContent="Caméra fermée.";
+}
+$("switchCamera").onclick=switchCamera;$("stopCamera").onclick=()=>stopCamera(true);
+
+db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+refresh();icons();
 </script>
 </body>
 </html>
