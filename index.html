@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -74,6 +73,10 @@ nav i{width:22px;height:22px}
 .ai-compose textarea{flex:1;margin:0;min-height:48px;max-height:130px}
 .ai-compose button{min-width:50px;min-height:48px}
 .ai-welcome{padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--panel2);margin-bottom:8px}
+.ai-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ai-tools button{flex:1}
+.ai-progress{height:7px;background:var(--bg);border-radius:10px;overflow:hidden;margin-top:10px}
+.ai-progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
 @media(max-width:480px){nav button{font-size:9px}.color-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -109,7 +112,6 @@ nav i{width:22px;height:22px}
 <div id="conversationList"><p>Tes amis acceptés apparaîtront ici.</p></div>
 </div>
 </div>
-
 <div id="chat" class="page">
 <div class="panel">
 <div class="chat-header">
@@ -124,7 +126,6 @@ nav i{width:22px;height:22px}
 <p id="chatStatus" class="status"></p>
 </div>
 </div>
-
 <div id="friends" class="page">
 <div class="panel">
 <h1>Amis 👥</h1><p>Retrouve tes amis grâce à leur pseudo.</p>
@@ -139,7 +140,6 @@ nav i{width:22px;height:22px}
 <div id="qrCode" hidden></div><p id="qrStatus" class="status"></p>
 </div>
 </div>
-
 <div id="requests" class="page">
 <div class="panel">
 <h1>Demandes d'amis 🔔</h1><p>Retrouve ici les personnes qui souhaitent devenir tes amis.</p>
@@ -147,7 +147,6 @@ nav i{width:22px;height:22px}
 <div id="requestList"></div>
 </div>
 </div>
-
 <div id="camera" class="page">
 <div class="panel">
 <h1>Caméra 📸</h1>
@@ -169,8 +168,6 @@ nav i{width:22px;height:22px}
 <div id="scannedProfile" class="result" hidden></div>
 </div>
 </div>
-
-<!-- PAGE CHIP AI -->
 <div id="chipai" class="page">
 <div class="panel">
 <div class="ai-heading">
@@ -180,21 +177,25 @@ nav i{width:22px;height:22px}
 <p style="margin:5px 0 0">Ton assistant intelligent</p>
 </div>
 </div>
-<p>Bienvenue ! Pose-moi une question ou raconte-moi ce que tu souhaites faire. 💙</p>
+<p>Discute avec Chip AI. La conversation est traitée directement sur ton appareil. 💙</p>
+<div class="ai-tools">
+<button id="aiStart" class="secondary">Charger Chip AI</button>
+<button id="aiClear" class="secondary">Effacer l'historique</button>
+</div>
+<p id="aiStatus" class="status">Chip AI n'est pas encore chargé.</p>
+<div id="aiProgress" class="ai-progress" hidden><div id="aiProgressBar"></div></div>
 <div id="aiMessages" class="ai-messages">
 <div class="ai-welcome">
 <strong>✨ Bonjour !</strong>
-<p style="margin-bottom:0">Je suis Chip AI, ton assistant dans ChipChat. Comment puis-je t'aider ?</p>
+<p style="margin-bottom:0">Je suis Chip AI. Charge-moi pour commencer à discuter.</p>
 </div>
 </div>
 <div class="ai-compose">
 <textarea id="aiInput" rows="1" maxlength="2000" placeholder="Écris ton message à Chip AI..."></textarea>
 <button id="aiSend" aria-label="Envoyer à Chip AI"><i data-lucide="send"></i></button>
 </div>
-<p id="aiStatus" class="status"></p>
 </div>
 </div>
-
 <div id="profile" class="page">
 <div class="panel">
 <h1>Mon profil</h1><h2 id="profileUsername"></h2><p id="profileStatus" class="status"></p>
@@ -220,7 +221,6 @@ nav i{width:22px;height:22px}
 </div>
 </section>
 </main>
-
 <nav id="navigation" hidden>
 <button class="active" data-page="messages"><i data-lucide="message-circle"></i><span>Messages</span></button>
 <button data-page="friends"><i data-lucide="users"></i><span>Amis</span></button>
@@ -229,7 +229,6 @@ nav i{width:22px;height:22px}
 <button data-page="chipai"><i data-lucide="sparkles"></i><span>Chip AI</span></button>
 <button data-page="profile"><i data-lucide="user-round"></i><span>Profil</span></button>
 </nav>
-
 <script>
 const SUPABASE_URL="https://kwmhmogusldfbxdnqend.supabase.co";
 const SUPABASE_KEY="sb_publishable_WsLpQQJK2WFyek9lPEsbTw_KQe-qaSo";
@@ -239,10 +238,8 @@ let currentUser=null,currentProfile=null,authMode="signup";
 let cameraStream=null,cameraFacingMode="environment",scanAnimation=null,scanActive=false,cameraStarting=false;
 let lastScannedValue="",scannedUser=null,photoData=null,acceptedFriends=[];
 let activeConversation=null,activeFriend=null,messageTimer=null;
-let aiSending=false;
-
+let aiSending=false,aiEngine=null,aiLoading=false,aiHistory=[];
 function icons(){if(window.lucide)lucide.createIcons()}
-
 function setAuthMode(mode){
 authMode=mode;const signupMode=mode==="signup";
 $("usernameField").hidden=!signupMode;$("signup").hidden=!signupMode;$("login").hidden=signupMode;
@@ -253,7 +250,6 @@ $("status").textContent="";
 }
 $("showSignup").onclick=()=>setAuthMode("signup");
 $("showLogin").onclick=()=>setAuthMode("login");
-
 function applyColor(color){
 if(!/^#[0-9a-fA-F]{6}$/.test(color))return;
 const r=parseInt(color.slice(1,3),16),g=parseInt(color.slice(3,5),16),b=parseInt(color.slice(5,7),16);
@@ -273,7 +269,6 @@ $("themeStatus").textContent=error?"Couleur appliquée, mais sauvegarde impossib
 }
 document.querySelectorAll(".color-dot").forEach(b=>b.onclick=()=>saveColor(b.dataset.color));
 $("saveCustomColor").onclick=()=>saveColor($("customColor").value);
-
 async function loadProfile(){
 if(!currentUser)return;
 const {data,error}=await db.from("profiles").select("id,username,display_name,theme_color").eq("id",currentUser.id).maybeSingle();
@@ -290,7 +285,6 @@ if(error)return null;
 return Array.isArray(data)?data[0]||null:data;
 }
 function profileName(p){return p?.username||p?.display_name||"Pseudo indisponible"}
-
 async function friendshipState(userId){
 if(!currentUser||!userId)return "none";
 const {data,error}=await db.from("friend_requests")
@@ -301,7 +295,6 @@ if(error)return "unknown";
 if(!data?.length)return "none";
 return data[0].status==="accepted"?"accepted":"pending";
 }
-
 async function loadConversations(){
 if(!currentUser)return;
 const list=$("conversationList");list.textContent="Chargement...";
@@ -340,7 +333,6 @@ list.append(row);
 });
 }
 $("conversationSearch").oninput=renderConversations;
-
 function stopMessageRefresh(){if(messageTimer)clearInterval(messageTimer);messageTimer=null}
 function showPage(name){
 if(name!=="camera")stopCamera(false);
@@ -352,10 +344,10 @@ document.querySelector(`nav button[data-page="${name}"]`)?.classList.add("active
 if(name==="camera")startCamera();
 if(name==="requests")loadFriendRequests();
 if(name==="messages")loadConversations();
+if(name==="chipai")renderAIHistory();
 icons();
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-
 async function openConversation(friend){
 if(!currentUser||!friend?.id)return;
 if(await friendshipState(friend.id)!=="accepted"){
@@ -414,67 +406,131 @@ await loadMessages();
 $("sendMessage").onclick=sendMessage;
 $("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
 $("backToMessages").onclick=()=>showPage("messages");
-
-/* CHIP AI */
-function addAIMessage(content,mine=false){
-const box=$("aiMessages");
+/* CHIP AI : IA LOCALE WEBLLM */
+const AI_MODEL="Llama-3.2-1B-Instruct-q4f32_1-MLC";
+const AI_SYSTEM_PROMPT="Tu es Chip AI, l'assistant intégré à ChipChat. Tu réponds en français par défaut, de façon claire, utile, bienveillante et concise. Tu peux discuter de nombreux sujets, expliquer, aider à apprendre et proposer des idées. Tu ne prétends pas connaître des informations que tu n'as pas. Tu signales tes limites quand c'est nécessaire.";
+function aiStorageKey(){
+return currentUser?"chipchat_ai_history_"+currentUser.id:null;
+}
+function saveAIHistory(){
+const key=aiStorageKey();
+if(!key)return;
+try{localStorage.setItem(key,JSON.stringify(aiHistory.slice(-40)))}
+catch(e){$("aiStatus").textContent="Impossible de sauvegarder l'historique sur cet appareil."}
+}
+function loadAIHistory(){
+const key=aiStorageKey();
+aiHistory=[];
+if(!key)return;
+try{
+const saved=JSON.parse(localStorage.getItem(key)||"[]");
+if(Array.isArray(saved))aiHistory=saved.filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.content==="string").slice(-40);
+}catch(e){aiHistory=[]}
+}
+function renderAIHistory(){
+const box=$("aiMessages");box.replaceChildren();
+if(!aiHistory.length){
+const welcome=document.createElement("div");welcome.className="ai-welcome";
+const title=document.createElement("strong");title.textContent="✨ Bonjour !";
+const desc=document.createElement("p");desc.style.marginBottom="0";desc.textContent="Je suis Chip AI. Charge-moi pour commencer à discuter.";
+welcome.append(title,desc);box.append(welcome);return;
+}
+aiHistory.forEach(m=>{
 const bubble=document.createElement("div");
-bubble.className="ai-bubble"+(mine?" mine":"");
-const text=document.createElement("div");
-text.textContent=content;
-bubble.append(text);
-box.append(bubble);
+bubble.className="ai-bubble"+(m.role==="user"?" mine":"");
+const content=document.createElement("div");content.textContent=m.content;
+bubble.append(content);box.append(bubble);
+});
 box.scrollTop=box.scrollHeight;
 }
-
+function addAIMessage(content,mine=false){
+aiHistory.push({role:mine?"user":"assistant",content});
+aiHistory=aiHistory.slice(-40);
+saveAIHistory();
+renderAIHistory();
+}
+async function loadAIEngine(){
+if(aiEngine)return true;
+if(aiLoading)return false;
+if(!navigator.gpu){
+$("aiStatus").textContent="Ce navigateur ne prend pas en charge WebGPU. Chip AI ne peut pas démarrer ici.";
+return false;
+}
+aiLoading=true;
+$("aiStart").disabled=true;
+$("aiSend").disabled=true;
+$("aiProgress").hidden=false;
+$("aiStatus").textContent="Préparation du moteur Chip AI...";
+try{
+const webllm=await import("https://esm.run/@mlc-ai/web-llm");
+$("aiStatus").textContent="Téléchargement du modèle Chip AI. Cela peut prendre du temps la première fois...";
+const engine=await webllm.CreateMLCEngine(AI_MODEL,{
+initProgressCallback:(progress)=>{
+const text=progress?.text||"Chargement du modèle...";
+$("aiStatus").textContent=text;
+const match=text.match(/(\d+(?:\.\d+)?)\s*%/);
+if(match)$("aiProgressBar").style.width=Math.min(100,Number(match[1]))+"%";
+}
+});
+aiEngine=engine;
+$("aiProgressBar").style.width="100%";
+$("aiStatus").textContent="Chip AI est prêt ! Tu peux lui parler. 💙";
+return true;
+}catch(error){
+console.error("Erreur WebLLM :",error);
+const message=error?.message||String(error);
+$("aiStatus").textContent="Impossible de charger Chip AI : "+message;
+return false;
+}finally{
+aiLoading=false;
+$("aiStart").disabled=false;
+$("aiSend").disabled=false;
+}
+}
+$("aiStart").onclick=loadAIEngine;
 async function sendAIMessage(){
 const input=$("aiInput");
 const message=input.value.trim();
-
 if(!message||aiSending)return;
 if(!currentUser){
 $("aiStatus").textContent="Connecte-toi pour utiliser Chip AI.";
 return;
 }
-
+if(!aiEngine){
+const ready=await loadAIEngine();
+if(!ready)return;
+}
 aiSending=true;
 $("aiSend").disabled=true;
-$("aiStatus").textContent="Chip AI réfléchit...";
+$("aiStart").disabled=true;
 addAIMessage(message,true);
 input.value="";
-
+$("aiStatus").textContent="Chip AI réfléchit...";
 try{
-const {data,error}=await db.functions.invoke("chip-ai",{
-body:{message}
+const messages=[
+{role:"system",content:AI_SYSTEM_PROMPT},
+...aiHistory.slice(-20).map(m=>({role:m.role,content:m.content}))
+];
+const response=await aiEngine.chat.completions.create({
+messages,
+temperature:0.7,
+max_tokens:450
 });
-
-if(error){
-throw error;
-}
-
-if(data?.error){
-throw new Error(data.error);
-}
-
-if(data?.reply){
-addAIMessage(data.reply);
-}else{
-addAIMessage("Je n'ai pas reçu de réponse. Réessaie.");
-}
-
-$("aiStatus").textContent="";
-
+const reply=response?.choices?.[0]?.message?.content?.trim();
+if(reply)addAIMessage(reply,false);
+else addAIMessage("Je n'ai pas réussi à formuler une réponse. Réessaie.");
+$("aiStatus").textContent="Chip AI est prêt. 💙";
 }catch(error){
-console.error("Chip AI :",error);
-addAIMessage("Je n'arrive pas à répondre pour le moment. Vérifie la fonction chip-ai dans Supabase et réessaie.");
-$("aiStatus").textContent="Erreur de connexion à Chip AI.";
+console.error("Erreur de réponse Chip AI :",error);
+$("aiStatus").textContent="La réponse a échoué. Réessaie.";
+addAIMessage("Désolé, une erreur est survenue pendant ma réponse. Tu peux réessayer.");
 }finally{
 aiSending=false;
 $("aiSend").disabled=false;
+$("aiStart").disabled=false;
 input.focus();
 }
 }
-
 $("aiSend").onclick=sendAIMessage;
 $("aiInput").addEventListener("keydown",e=>{
 if(e.key==="Enter"&&!e.shiftKey){
@@ -482,13 +538,30 @@ e.preventDefault();
 sendAIMessage();
 }
 });
-
+$("aiClear").onclick=()=>{
+if(!currentUser)return;
+if(!confirm("Effacer toute la conversation Chip AI de cet appareil ?"))return;
+aiHistory=[];
+saveAIHistory();
+renderAIHistory();
+$("aiStatus").textContent="Historique effacé.";
+};
+/* AUTHENTIFICATION */
 async function refresh(){
 const {data:{session}}=await db.auth.getSession();
 currentUser=session?.user||null;
 $("auth").hidden=!!currentUser;$("app").hidden=!currentUser;$("navigation").hidden=!currentUser;$("logout").hidden=!currentUser;
-if(currentUser){await loadProfile();await loadConversations();showPage("messages")}
-else{currentProfile=null;acceptedFriends=[];activeConversation=null;stopCamera(false);stopMessageRefresh();setAuthMode("signup")}
+if(currentUser){
+loadAIHistory();
+renderAIHistory();
+await loadProfile();
+await loadConversations();
+showPage("messages");
+}else{
+currentProfile=null;acceptedFriends=[];activeConversation=null;
+aiHistory=[];renderAIHistory();
+stopCamera(false);stopMessageRefresh();setAuthMode("signup");
+}
 icons();
 }
 $("signup").onclick=async()=>{
@@ -515,7 +588,6 @@ $("login").disabled=false;$("status").textContent=error?error.message:"Connexion
 if(!error)await refresh();
 };
 $("logout").onclick=async()=>{stopCamera(false);await db.auth.signOut();await refresh()};
-
 async function sendFriendRequest(userId,button){
 if(!currentUser||!userId||userId===currentUser.id)return;
 button.disabled=true;button.textContent="Vérification...";
@@ -575,14 +647,12 @@ if(error){a.disabled=false;r.disabled=false;alert("Impossible de mettre à jour 
 await loadFriendRequests();if(status==="accepted")await loadConversations();
 }
 $("refreshRequests").onclick=loadFriendRequests;
-
 $("generateQR").onclick=()=>{
 if(!currentUser)return;const box=$("qrCode");box.replaceChildren();
 if(typeof QRCode!=="function"){$("qrStatus").textContent="Le générateur QR Code n'a pas chargé. Recharge la page.";return}
 new QRCode(box,{text:"chipchat://user/"+currentUser.id,width:210,height:210,colorDark:"#10233d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
 box.hidden=false;$("qrStatus").textContent="Ton QR code personnel est prêt !";
 };
-
 async function startCamera(){
 if(cameraStarting||cameraStream)return;
 cameraStarting=true;$("cameraStatus").textContent="Activation de la caméra...";$("scannedProfile").hidden=true;$("qrToast").hidden=true;lastScannedValue="";
@@ -639,7 +709,6 @@ if(state==="accepted"){button.textContent="Déjà amis — ouvrir la discussion"
 else{button.textContent=state==="pending"?"Demande déjà existante":"Ajouter en ami";button.disabled=state==="pending";button.onclick=()=>sendFriendRequest(id,button)}
 $("scannedProfile").append(title,desc,button);lastScannedValue="";
 }
-
 $("takePhoto").onclick=()=>{
 const video=$("cameraVideo");if(!cameraStream||!video.videoWidth)return;
 const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
@@ -665,7 +734,6 @@ $("switchCamera").disabled=true;$("takePhoto").disabled=true;$("qrToast").hidden
 if(show)$("cameraStatus").textContent="Caméra fermée.";
 }
 $("switchCamera").onclick=switchCamera;$("stopCamera").onclick=()=>stopCamera(true);
-
 db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
 refresh();icons();
 </script>
