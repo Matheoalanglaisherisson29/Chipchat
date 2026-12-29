@@ -7,7 +7,7 @@
 <title>ChipChat</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
@@ -22,7 +22,6 @@
 }
 
 * {box-sizing:border-box}
-
 [hidden] {display:none!important}
 
 body {
@@ -57,7 +56,6 @@ main {
   border-radius:22px;
   padding:20px;
   margin-bottom:15px;
-  transition:background .25s,border .25s;
 }
 
 h1 {font-size:25px}
@@ -124,8 +122,6 @@ nav button.active {
 }
 
 nav i {width:23px;height:23px}
-
-.hidden {display:none!important}
 .status {color:var(--accent);font-size:14px}
 
 .palette {
@@ -158,6 +154,7 @@ nav i {width:23px;height:23px}
   border:2px solid var(--border);
   position:relative;
   justify-self:center;
+  display:block;
   background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);
 }
 
@@ -173,14 +170,21 @@ nav i {width:23px;height:23px}
 }
 
 #qrCode {
+  width:234px;
+  min-height:234px;
+  margin:18px auto;
+  padding:12px;
+  background:white;
+  border-radius:14px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#qrCode img,#qrCode canvas {
   display:block;
-  width:210px;
   max-width:100%;
   height:auto;
-  margin:18px auto;
-  background:white;
-  padding:12px;
-  border-radius:14px;
 }
 
 #cameraVideo {
@@ -188,7 +192,6 @@ nav i {width:23px;height:23px}
   border-radius:16px;
   background:black;
 }
-
 </style>
 </head>
 
@@ -201,7 +204,6 @@ nav i {width:23px;height:23px}
 
 <main>
 
-<!-- CONNEXION -->
 <section id="auth" class="panel">
   <h1>Bienvenue sur ChipChat 💙</h1>
   <p>DISCUTER · PARTAGER · SE RETROUVER</p>
@@ -228,7 +230,6 @@ nav i {width:23px;height:23px}
   <p id="status" class="status"></p>
 </section>
 
-<!-- APPLICATION -->
 <section id="app" hidden>
 
   <div id="messages" class="page active">
@@ -255,7 +256,7 @@ nav i {width:23px;height:23px}
     <div class="panel">
       <h2>Mon QR code</h2>
       <p>Partage ton QR code pour être retrouvé sur ChipChat.</p>
-      <canvas id="qrCode" hidden></canvas>
+      <div id="qrCode" hidden></div>
       <p id="qrStatus" class="status">Préparation du QR code...</p>
     </div>
   </div>
@@ -284,13 +285,11 @@ nav i {width:23px;height:23px}
     <div class="panel">
       <h1>Mon profil</h1>
       <h2 id="profileUsername"></h2>
-
       <h2>ChipStyle 🎨</h2>
       <p>Choisis la couleur de toute ton application.</p>
       <div id="palette" class="palette"></div>
-
       <p>Tu ne trouves pas ta couleur ?</p>
-      <label class="customColor" title="Couleur personnalisée">
+      <label class="customColor">
         <input id="customColor" type="color" value="#3985ff">
       </label>
       <p id="themeStatus" class="status"></p>
@@ -339,7 +338,7 @@ function icons() {
 }
 
 function hexRgb(hex) {
-  const value = hex.replace("#","");
+  const value=hex.replace("#","");
   return {
     r:parseInt(value.slice(0,2),16),
     g:parseInt(value.slice(2,4),16),
@@ -349,8 +348,8 @@ function hexRgb(hex) {
 
 function shade(hex,amount) {
   const {r,g,b}=hexRgb(hex);
-  const mix = n => Math.round(n*(1-amount));
-  return "#" + [mix(r),mix(g),mix(b)]
+  const mix=n=>Math.round(n*(1-amount));
+  return "#"+[mix(r),mix(g),mix(b)]
     .map(n=>n.toString(16).padStart(2,"0")).join("");
 }
 
@@ -363,6 +362,7 @@ function applyTheme(color) {
 
   const rgb=hexRgb(color);
   const brightness=(rgb.r*299+rgb.g*587+rgb.b*114)/1000;
+
   document.documentElement.style.setProperty(
     "--text",brightness>175?"#101522":"#f7f9ff"
   );
@@ -371,12 +371,14 @@ function applyTheme(color) {
   );
 
   document.querySelectorAll(".swatch").forEach(button=>{
-    button.classList.toggle("selected",button.dataset.color.toLowerCase()===color.toLowerCase());
+    button.classList.toggle(
+      "selected",
+      button.dataset.color.toLowerCase()===color.toLowerCase()
+    );
   });
 }
 
 function makePalette() {
-  const palette=$("palette");
   colors.forEach(color=>{
     const button=document.createElement("button");
     button.className="swatch";
@@ -384,7 +386,7 @@ function makePalette() {
     button.dataset.color=color;
     button.title=color;
     button.onclick=()=>saveTheme(color);
-    palette.appendChild(button);
+    $("palette").appendChild(button);
   });
 }
 
@@ -409,8 +411,39 @@ function showPage(name) {
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
   $(name).classList.add("active");
-  document.querySelector('nav button[data-page="'+name+'"]')?.classList.add("active");
+  document.querySelector('nav button[data-page="'+name+'"]')
+    ?.classList.add("active");
   icons();
+}
+
+/* QR CODE */
+async function generateQR(userId) {
+  const box=$("qrCode");
+  box.hidden=true;
+  box.innerHTML="";
+  $("qrStatus").textContent="Génération du QR code...";
+
+  if(typeof QRCode!=="function") {
+    $("qrStatus").textContent=
+      "La bibliothèque QR code n'a pas chargé. Vérifie ta connexion internet.";
+    return;
+  }
+
+  try {
+    new QRCode(box,{
+      text:"chipchat://user/"+userId,
+      width:210,
+      height:210,
+      colorDark:"#10233d",
+      colorLight:"#ffffff",
+      correctLevel:QRCode.CorrectLevel.H
+    });
+
+    box.hidden=false;
+    $("qrStatus").textContent="Ton QR code personnel est prêt !";
+  } catch(error) {
+    $("qrStatus").textContent="Erreur pendant la création du QR code.";
+  }
 }
 
 $("showSignup").onclick=()=>{
@@ -425,29 +458,6 @@ $("showLogin").onclick=()=>{
   $("status").textContent="";
 };
 
-async function generateQR(userId) {
-  $("qrCode").hidden=true;
-  $("qrStatus").textContent="Génération du QR code...";
-
-  if(!window.QRCode || !QRCode.toCanvas) {
-    $("qrStatus").textContent="Le générateur QR code n'a pas chargé. Recharge la page.";
-    return;
-  }
-
-  try {
-    await QRCode.toCanvas($("qrCode"),"chipchat://user/"+userId,{
-      width:210,
-      margin:2,
-      errorCorrectionLevel:"H",
-      color:{dark:"#10233d",light:"#ffffff"}
-    });
-    $("qrCode").hidden=false;
-    $("qrStatus").textContent="Ton QR code personnel est prêt !";
-  } catch(error) {
-    $("qrStatus").textContent="Impossible de générer le QR code.";
-  }
-}
-
 async function loadProfile(user) {
   const {data,error}=await db.from("profiles")
     .select("id,username,theme_color")
@@ -460,12 +470,12 @@ async function loadProfile(user) {
   }
 
   currentProfile=data;
-  const username=data?.username || user.user_metadata?.username || "Mon profil";
+  const username=data?.username||user.user_metadata?.username||"Mon profil";
 
   $("accountInfo").textContent="Bonjour "+username+" !";
   $("profileUsername").textContent=username;
 
-  const color=data?.theme_color || "#3985ff";
+  const color=data?.theme_color||"#3985ff";
   applyTheme(color);
   $("customColor").value=color;
 
@@ -501,7 +511,8 @@ $("signup").onclick=async()=>{
   const password=$("signupPassword").value;
 
   if(!username||!email||password.length<8) {
-    $("status").textContent="Remplis les champs. Mot de passe : 8 caractères minimum.";
+    $("status").textContent=
+      "Remplis les champs. Mot de passe : 8 caractères minimum.";
     return;
   }
 
@@ -524,7 +535,8 @@ $("signup").onclick=async()=>{
     return;
   }
 
-  $("status").textContent="Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";
+  $("status").textContent=
+    "Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";
   await refresh();
 };
 
@@ -640,12 +652,15 @@ async function startCamera() {
     $("cameraVideo").hidden=false;
     $("cameraStatus").textContent="Caméra activée.";
   } catch(error) {
-    $("cameraStatus").textContent="Caméra indisponible ou autorisation refusée.";
+    $("cameraStatus").textContent=
+      "Caméra indisponible ou autorisation refusée.";
   }
 }
 
 function stopCamera() {
-  if(cameraStream) cameraStream.getTracks().forEach(track=>track.stop());
+  if(cameraStream) {
+    cameraStream.getTracks().forEach(track=>track.stop());
+  }
   cameraStream=null;
   $("cameraVideo").srcObject=null;
   $("cameraVideo").hidden=true;
@@ -659,5 +674,6 @@ db.auth.onAuthStateChange(()=>refresh());
 refresh();
 icons();
 </script>
+
 </body>
 </html>
