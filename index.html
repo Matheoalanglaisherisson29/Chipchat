@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -119,6 +120,20 @@ nav i {width:22px;height:22px}
 }
 .request-actions {display:flex;gap:8px;margin-top:10px}
 .request-actions button {flex:1}
+.conversation-row {
+  display:flex;align-items:center;gap:12px;
+  background:var(--panel2);border:1px solid var(--border);
+  padding:14px;border-radius:15px;margin-top:10px;
+}
+.conversation-avatar {
+  width:44px;height:44px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--accent);color:white;
+  font-size:19px;font-weight:800;
+}
+.conversation-info {min-width:0;flex:1}
+.conversation-info strong {display:block;overflow-wrap:anywhere}
+.conversation-info p {margin:4px 0 0;font-size:13px}
 @media(max-width:480px) {
   nav button {font-size:9px}
   .color-grid {grid-template-columns:repeat(3,1fr)}
@@ -167,10 +182,14 @@ nav i {width:22px;height:22px}
       <p>Bienvenue dans ton espace ChipChat.</p>
       <h2 id="accountInfo"></h2>
     </div>
+
     <div class="panel">
       <h2>Mes conversations</h2>
+      <input id="conversationSearch"
+        placeholder="Rechercher un ami ou un pseudo..."
+        autocomplete="off">
       <div id="conversationList">
-        <p>Tes conversations apparaîtront ici.</p>
+        <p>Tes amis acceptés apparaîtront ici.</p>
       </div>
     </div>
   </div>
@@ -211,7 +230,7 @@ nav i {width:22px;height:22px}
 
         <div id="qrToast" class="qr-toast" hidden>
           <span id="qrToastText">Profil ChipChat détecté</span>
-          <button id="openScannedProfile">Ouvrir</button>
+          <button id="openScannedProfile">Voir le profil</button>
         </div>
       </div>
 
@@ -330,6 +349,7 @@ let cameraStarting = false;
 let lastScannedValue = "";
 let scannedUser = null;
 let photoData = null;
+let acceptedFriends = [];
 
 /* ICÔNES */
 function icons() {
@@ -427,6 +447,144 @@ async function loadProfile() {
   if (data?.theme_color) applyColor(data.theme_color);
 }
 
+/* RÉCUPÉRER UN PROFIL PAR SON IDENTIFIANT */
+async function getProfileById(userId) {
+  const {data,error} = await db.rpc("get_chipchat_profile_by_id",{
+    target_user_id:userId
+  });
+
+  if (error) return null;
+
+  return Array.isArray(data) ? data[0] : data;
+}
+
+/* CONVERSATIONS */
+async function loadConversations() {
+  if (!currentUser) return;
+
+  const list = $("conversationList");
+  list.replaceChildren();
+
+  const loading = document.createElement("p");
+  loading.textContent = "Chargement de tes amis...";
+  list.appendChild(loading);
+
+  const {data:requests,error} = await db.from("friend_requests")
+    .select("sender_id,receiver_id")
+    .eq("status","accepted")
+    .or(
+      `sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`
+    );
+
+  list.replaceChildren();
+
+  if (error) {
+    const message = document.createElement("p");
+    message.textContent =
+      "Impossible de charger tes amis : "+error.message;
+    list.appendChild(message);
+    return;
+  }
+
+  const friendIds = [...new Set((requests || []).map(request =>
+    request.sender_id === currentUser.id
+      ? request.receiver_id
+      : request.sender_id
+  ))].filter(id => id && id !== currentUser.id);
+
+  if (!friendIds.length) {
+    acceptedFriends = [];
+    renderConversations();
+    return;
+  }
+
+  const {data:profiles,error:profileError} = await db.from("profiles")
+    .select("id,username,display_name")
+    .in("id",friendIds);
+
+  if (profileError) {
+    list.textContent =
+      "Tes amis sont acceptés, mais leurs profils ne sont pas accessibles : "+
+      profileError.message;
+    return;
+  }
+
+  acceptedFriends = profiles || [];
+
+  /* Compléter les profils manquants avec la fonction RPC existante */
+  const foundIds = new Set(acceptedFriends.map(profile => profile.id));
+  const missingIds = friendIds.filter(id => !foundIds.has(id));
+
+  if (missingIds.length) {
+    const extraProfiles = await Promise.all(
+      missingIds.map(id => getProfileById(id))
+    );
+
+    acceptedFriends.push(
+      ...extraProfiles.filter(Boolean)
+    );
+  }
+
+  renderConversations();
+}
+
+function renderConversations() {
+  const list = $("conversationList");
+  list.replaceChildren();
+
+  if (!acceptedFriends.length) {
+    const empty = document.createElement("p");
+    empty.textContent =
+      "Tes amis acceptés apparaîtront ici. Accepte une demande d'ami pour commencer.";
+    list.appendChild(empty);
+    return;
+  }
+
+  const term = $("conversationSearch").value.trim().toLowerCase();
+
+  const filtered = acceptedFriends.filter(person => {
+    const username = (person.username || "").toLowerCase();
+    const displayName = (person.display_name || "").toLowerCase();
+
+    return username.includes(term) || displayName.includes(term);
+  });
+
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Aucun ami ne correspond à cette recherche.";
+    list.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(person => {
+    const username = person.username ||
+      person.display_name ||
+      "Utilisateur";
+
+    const row = document.createElement("div");
+    row.className = "conversation-row";
+
+    const avatar = document.createElement("div");
+    avatar.className = "conversation-avatar";
+    avatar.textContent = username.charAt(0).toUpperCase();
+
+    const info = document.createElement("div");
+    info.className = "conversation-info";
+
+    const name = document.createElement("strong");
+    name.textContent = "@"+username;
+
+    const description = document.createElement("p");
+    description.textContent = "Aucun message pour le moment";
+
+    info.append(name,description);
+    row.append(avatar,info);
+    list.appendChild(row);
+  });
+}
+
+$("conversationSearch").addEventListener("input",renderConversations);
+
 /* NAVIGATION */
 function showPage(name) {
   if (name !== "camera") stopCamera(false);
@@ -445,6 +603,7 @@ function showPage(name) {
 
   if (name === "camera") startCamera();
   if (name === "requests") loadFriendRequests();
+  if (name === "messages") loadConversations();
 
   icons();
 }
@@ -466,9 +625,11 @@ async function refresh() {
 
   if (currentUser) {
     await loadProfile();
+    await loadConversations();
     showPage("messages");
   } else {
     currentProfile = null;
+    acceptedFriends = [];
     stopCamera(false);
     setAuthMode("signup");
   }
@@ -683,14 +844,25 @@ async function loadFriendRequests() {
     .select("id,username,display_name")
     .in("id",senderIds);
 
-  if (profileError) {
-    list.textContent =
-      "Les demandes sont trouvées, mais les profils ne sont pas accessibles.";
-    return;
+  let profileList = profiles || [];
+
+  /* Si les profils ne sont pas visibles par la requête, utiliser le RPC */
+  if (profileError || profileList.length < senderIds.length) {
+    const foundIds = new Set(profileList.map(profile => profile.id));
+    const missingIds = senderIds.filter(id => !foundIds.has(id));
+
+    const extraProfiles = await Promise.all(
+      missingIds.map(id => getProfileById(id))
+    );
+
+    profileList = [
+      ...profileList,
+      ...extraProfiles.filter(Boolean)
+    ];
   }
 
   requests.forEach(request => {
-    const profile = (profiles || []).find(
+    const profile = profileList.find(
       item => item.id === request.sender_id
     );
 
@@ -700,7 +872,7 @@ async function loadFriendRequests() {
     const name = document.createElement("strong");
     name.textContent = profile
       ? "@"+(profile.username || profile.display_name || "Utilisateur")
-      : "Utilisateur ChipChat";
+      : "Pseudo indisponible";
 
     const description = document.createElement("p");
     description.textContent = "Souhaite devenir ton ami.";
@@ -710,12 +882,14 @@ async function loadFriendRequests() {
 
     const accept = document.createElement("button");
     accept.textContent = "Accepter";
-    accept.onclick = () => updateFriendRequest(request.id,"accepted",accept,refuse);
+    accept.onclick = () =>
+      updateFriendRequest(request.id,"accepted",accept,refuse);
 
     const refuse = document.createElement("button");
     refuse.textContent = "Refuser";
     refuse.className = "danger";
-    refuse.onclick = () => updateFriendRequest(request.id,"rejected",accept,refuse);
+    refuse.onclick = () =>
+      updateFriendRequest(request.id,"rejected",accept,refuse);
 
     actions.append(accept,refuse);
     box.append(name,description,actions);
@@ -741,6 +915,10 @@ async function updateFriendRequest(requestId,newStatus,acceptButton,refuseButton
   }
 
   await loadFriendRequests();
+
+  if (newStatus === "accepted") {
+    await loadConversations();
+  }
 }
 
 $("refreshRequests").onclick = loadFriendRequests;
@@ -889,11 +1067,33 @@ async function handleScannedQR(value) {
 
   stopScanner();
 
-  $("qrToastText").textContent = "Profil ChipChat détecté !";
-  $("qrToast").hidden = false;
-  $("cameraStatus").textContent = "QR Code détecté.";
+  $("qrToast").hidden = true;
+  $("cameraStatus").textContent = "Recherche du profil ChipChat...";
 
-  $("openScannedProfile").onclick = () => openScannedUser(userId);
+  const profile = await getProfileById(userId);
+
+  if (!profile) {
+    $("cameraStatus").textContent =
+      "Profil introuvable ou inaccessible.";
+    lastScannedValue = "";
+    return;
+  }
+
+  scannedUser = profile;
+
+  const username = profile.username ||
+    profile.display_name ||
+    "Utilisateur";
+
+  $("qrToastText").textContent =
+    "@"+username+" détecté !";
+
+  $("qrToast").hidden = false;
+  $("cameraStatus").textContent =
+    "Tu as détecté le profil de @"+username+".";
+
+  $("openScannedProfile").onclick = () =>
+    openScannedUser(userId);
 }
 
 /* OUVRIR LE PROFIL SCANNÉ */
@@ -902,13 +1102,11 @@ async function openScannedUser(userId) {
   $("scannedProfile").hidden = false;
   $("scannedProfile").textContent = "Recherche du profil...";
 
-  const {data,error} = await db.rpc("get_chipchat_profile_by_id",{
-    target_user_id:userId
-  });
+  let profile = scannedUser?.id === userId
+    ? scannedUser
+    : await getProfileById(userId);
 
-  const profile = Array.isArray(data) ? data[0] : data;
-
-  if (error || !profile) {
+  if (!profile) {
     $("scannedProfile").textContent =
       "Profil introuvable ou inaccessible. Vérifie que l'autre compte possède un profil ChipChat.";
     lastScannedValue = "";
