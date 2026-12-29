@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -246,8 +245,8 @@ const {data,error}=await db.from("profiles").select("id,username,display_name,th
 if(error){$("profileStatus").textContent="Erreur de chargement : "+error.message;return}
 currentProfile=data;
 const username=data?.username||currentUser.user_metadata?.username||"Pseudo indisponible";
-$("accountInfo").textContent="@"+username;
-$("profileUsername").textContent="@"+username;
+$("accountInfo").textContent=username;
+$("profileUsername").textContent=username;
 if(data?.theme_color)applyColor(data.theme_color);
 }
 async function getProfileById(id){
@@ -298,7 +297,7 @@ filtered.forEach(p=>{
 const row=document.createElement("div");row.className="conversation-row";row.setAttribute("role","button");row.tabIndex=0;
 const avatar=document.createElement("div");avatar.className="conversation-avatar";avatar.textContent=profileName(p).charAt(0).toUpperCase();
 const info=document.createElement("div");info.className="conversation-info";
-const name=document.createElement("strong");name.textContent="@"+profileName(p);
+const name=document.createElement("strong");name.textContent=profileName(p);
 const desc=document.createElement("p");desc.textContent="Appuie pour discuter";
 info.append(name,desc);row.append(avatar,info);
 row.onclick=()=>openConversation(p);
@@ -330,7 +329,7 @@ alert("Vous devez être amis pour discuter.");
 return;
 }
 activeFriend=friend;
-$("chatTitle").textContent="@"+profileName(friend);
+$("chatTitle").textContent=profileName(friend);
 $("chatSubtitle").textContent="Conversation ChipChat";
 $("chatMessages").textContent="Ouverture de la conversation...";
 $("chatStatus").textContent="";
@@ -345,7 +344,6 @@ const {data:newConversation,error:createError}=await db.from("conversations")
 .insert({user_a_id:currentUser.id,user_b_id:friend.id})
 .select("id,user_a_id,user_b_id").single();
 if(createError){
-/* Une autre ouverture peut avoir créé la conversation entre-temps */
 const retry=await db.from("conversations").select("id,user_a_id,user_b_id")
 .or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`).limit(1);
 if(retry.data?.length)activeConversation=retry.data[0];
@@ -448,7 +446,7 @@ const people=(data||[]).filter(p=>p.id!==currentUser.id);
 if(!people.length){$("friendResults").textContent="Aucun profil trouvé.";return}
 for(const p of people){
 const box=document.createElement("div");box.className="result";
-const name=document.createElement("strong");name.textContent="@"+profileName(p);
+const name=document.createElement("strong");name.textContent=profileName(p);
 const button=document.createElement("button");button.textContent="Ajouter en ami";
 button.onclick=()=>sendFriendRequest(p.id,button);
 box.append(name,document.createElement("br"),button);$("friendResults").append(box);
@@ -464,7 +462,7 @@ if(!requests?.length){list.textContent="Tu n'as pas encore de demande d'ami.";re
 for(const request of requests){
 const p=await getProfileById(request.sender_id);
 const box=document.createElement("div");box.className="result";
-const name=document.createElement("strong");name.textContent="@"+profileName(p);
+const name=document.createElement("strong");name.textContent=profileName(p);
 const desc=document.createElement("p");desc.textContent="Souhaite devenir ton ami.";
 const actions=document.createElement("div");actions.className="request-actions";
 const accept=document.createElement("button");accept.textContent="Accepter";
@@ -527,9 +525,9 @@ const p=await getProfileById(id);
 if(!p){$("cameraStatus").textContent="Profil introuvable ou inaccessible.";lastScannedValue="";return}
 scannedUser=p;
 const state=await friendshipState(id);
-$("qrToastText").textContent=state==="accepted"?"@"+profileName(p)+" est déjà ton ami !":"@"+profileName(p)+" détecté !";
+$("qrToastText").textContent=state==="accepted"?profileName(p)+" est déjà ton ami !":profileName(p)+" détecté !";
 $("qrToast").hidden=false;
-$("cameraStatus").textContent="Profil de @"+profileName(p)+" détecté.";
+$("cameraStatus").textContent="Profil de "+profileName(p)+" détecté.";
 $("openScannedProfile").onclick=()=>openScannedUser(id);
 }
 async function openScannedUser(id){
@@ -537,7 +535,7 @@ $("qrToast").hidden=true;$("scannedProfile").hidden=false;$("scannedProfile").te
 const p=scannedUser?.id===id?scannedUser:await getProfileById(id);
 if(!p){$("scannedProfile").textContent="Profil introuvable ou inaccessible.";return}
 $("scannedProfile").replaceChildren();
-const title=document.createElement("strong");title.textContent="@"+profileName(p);
+const title=document.createElement("strong");title.textContent=profileName(p);
 const desc=document.createElement("p");desc.textContent="Profil ChipChat";
 const button=document.createElement("button");
 const state=await friendshipState(id);
