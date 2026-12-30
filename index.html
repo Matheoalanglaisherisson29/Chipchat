@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -236,6 +237,29 @@ nav button span{white-space:nowrap}
 .avatar-option.selected{border:2px solid var(--accent)}
 .avatar-option span{display:block;font-size:22px;margin-bottom:5px}
 .avatar-note{font-size:12px;text-align:center}
+
+/* GROUPES ET FONDS DE CONVERSATION */
+.group-friend-choice{
+display:flex;align-items:center;gap:10px;padding:10px;
+border:1px solid var(--border);border-radius:13px;margin-top:8px;
+background:var(--panel2);cursor:pointer;
+}
+.group-friend-choice input{width:19px;height:19px;margin:0;flex-shrink:0}
+.group-friend-choice span{font-weight:650}
+.group-wallpapers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.wallpaper-choice{
+min-height:70px;border:2px solid var(--border);border-radius:14px;
+color:#172b45;text-shadow:0 1px 2px white;font-weight:800;
+}
+.wallpaper-choice.selected{outline:3px solid var(--accent);outline-offset:2px}
+.wallpaper-blue{background:linear-gradient(135deg,#d9edff,#68b5ff)}
+.wallpaper-purple{background:linear-gradient(135deg,#eadcff,#a987f4)}
+.wallpaper-pink{background:linear-gradient(135deg,#ffe0ed,#ff9fc5)}
+.wallpaper-green{background:linear-gradient(135deg,#d5f8e8,#80d9b2)}
+.wallpaper-orange{background:linear-gradient(135deg,#ffe9ce,#ffbd80)}
+.wallpaper-night{background:linear-gradient(135deg,#172b55,#536fba);color:white;text-shadow:none}
+.chat-wallpaper-panel{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+#chatMessages{background-size:cover;background-position:center;background-repeat:no-repeat;transition:background .2s}
 @media(max-width:480px){
 nav{width:calc(100% - 18px);padding:6px}
 nav button{font-size:9px}
@@ -244,6 +268,7 @@ nav button i{width:20px;height:20px}
 .theme-options{gap:6px}
 .avatar-stage{height:275px}
 .header-avatar{width:54px;height:54px}
+.group-wallpapers{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -267,12 +292,10 @@ nav button i{width:20px;height:20px}
 <section id="auth" class="panel">
 <h1>Bienvenue sur ChipChat 💙</h1>
 <p>Discute, partage et retrouve tes amis.</p>
-
 <div class="actions">
 <button id="showSignup">Créer un compte</button>
 <button id="showLogin" class="secondary">Connexion</button>
 </div>
-
 <div id="signupView">
 <h2 id="authTitle">Créer mon compte</h2>
 <div id="usernameField">
@@ -281,28 +304,38 @@ nav button i{width:20px;height:20px}
 </div>
 <input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email">
 <input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password">
-<div class="actions">
-<button id="signup">Créer mon compte</button>
+<div class="actions"><button id="signup">Créer mon compte</button></div>
 </div>
-</div>
-
 <div id="loginView" hidden>
 <h2>Connexion</h2>
 <p>Ravi de te retrouver sur ChipChat 💙</p>
 <input id="emailLogin" type="email" placeholder="Adresse e-mail" autocomplete="email">
 <input id="passwordLogin" type="password" placeholder="Mot de passe" autocomplete="current-password">
-<div class="actions">
-<button id="login">Me connecter</button>
+<div class="actions"><button id="login">Me connecter</button></div>
 </div>
-</div>
-
 <p id="status" class="status"></p>
 </section>
 
 <section id="app" hidden>
 <div id="messages" class="page active">
 <div class="panel"><h1>Messages 💬</h1><p>Bienvenue dans ton espace ChipChat.</p><h2 id="accountInfo"></h2></div>
-<div class="panel"><h2>Mes conversations</h2><input id="conversationSearch" placeholder="Rechercher un ami ou un pseudo..." autocomplete="off"><div id="conversationList"><p>Tes amis acceptés apparaîtront ici.</p></div></div>
+<div class="panel">
+<h2>Mes conversations</h2>
+<input id="conversationSearch" placeholder="Rechercher un ami ou un pseudo..." autocomplete="off">
+<div id="conversationList"><p>Tes amis acceptés apparaîtront ici.</p></div>
+</div>
+
+<div class="panel" id="groupsPanel">
+<h2>Mes groupes 👥</h2>
+<p>Crée une conversation avec plusieurs amis.</p>
+<input id="groupName" maxlength="40" placeholder="Nom de ton groupe">
+<h3>Choisir les amis</h3>
+<div id="groupFriendChoices"><p>Chargement de tes amis...</p></div>
+<div class="actions"><button id="createGroup">Créer mon groupe</button></div>
+<p id="groupStatus" class="status"></p>
+<h3>Mes conversations de groupe</h3>
+<div id="groupList"><p>Tu n'as pas encore de groupe.</p></div>
+</div>
 </div>
 
 <div id="avatar" class="page">
@@ -330,6 +363,26 @@ nav button i{width:20px;height:20px}
 <div id="chatMessages" class="chat-messages"><p>Chargement des messages...</p></div>
 <div class="chat-compose"><textarea id="messageInput" rows="1" maxlength="4000" placeholder="Écris ton message..."></textarea><button id="sendMessage" aria-label="Envoyer"><i data-lucide="send"></i></button></div>
 <p id="chatStatus" class="status"></p>
+
+<div class="chat-wallpaper-panel">
+<h3>Fond de conversation 🎨</h3>
+<p>Choisis un fond pour personnaliser cette discussion.</p>
+<div class="group-wallpapers">
+<button class="wallpaper-choice wallpaper-blue" data-wallpaper="linear-gradient(135deg,#d9edff,#68b5ff)">Bleu</button>
+<button class="wallpaper-choice wallpaper-purple" data-wallpaper="linear-gradient(135deg,#eadcff,#a987f4)">Violet</button>
+<button class="wallpaper-choice wallpaper-pink" data-wallpaper="linear-gradient(135deg,#ffe0ed,#ff9fc5)">Rose</button>
+<button class="wallpaper-choice wallpaper-green" data-wallpaper="linear-gradient(135deg,#d5f8e8,#80d9b2)">Vert</button>
+<button class="wallpaper-choice wallpaper-orange" data-wallpaper="linear-gradient(135deg,#ffe9ce,#ffbd80)">Orange</button>
+<button class="wallpaper-choice wallpaper-night" data-wallpaper="linear-gradient(135deg,#172b55,#536fba)">Nuit</button>
+</div>
+<label for="wallpaperFile">Ou choisir une photo dans ta galerie :</label>
+<input id="wallpaperFile" type="file" accept="image/*">
+<div class="actions">
+<button id="saveWallpaper">Appliquer le fond</button>
+<button id="resetWallpaper" class="secondary">Retirer le fond</button>
+</div>
+<p id="wallpaperStatus" class="status"></p>
+</div>
 </div>
 </div>
 
@@ -424,6 +477,7 @@ let currentUser=null,currentProfile=null,authMode="signup";
 let cameraStream=null,cameraFacingMode="environment",scanAnimation=null,scanActive=false,cameraStarting=false;
 let lastScannedValue="",scannedUser=null,photoData=null,acceptedFriends=[];
 let activeConversation=null,activeFriend=null,messageTimer=null;
+let activeGroup=false,chipGroups=[],selectedWallpaper="";
 let aiSending=false,aiEngine=null,aiLoading=false,aiHistory=[];
 let themeMode="system";
 const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
@@ -500,6 +554,227 @@ if(error)return "unknown";
 if(!data?.length)return "none";
 return data[0].status==="accepted"?"accepted":"pending";
 }
+
+/* GROUPES */
+function wallpaperStorageKey(conversationId=activeConversation?.id){
+return currentUser&&conversationId?"chipchat_wallpaper_"+currentUser.id+"_"+conversationId:null;
+}
+function groupStatus(message){$("groupStatus").textContent=message}
+function renderGroupFriendChoices(){
+const box=$("groupFriendChoices");
+box.replaceChildren();
+if(!acceptedFriends.length){
+const p=document.createElement("p");p.textContent="Ajoute des amis avant de créer un groupe.";
+box.append(p);return;
+}
+acceptedFriends.forEach(friend=>{
+const label=document.createElement("label");
+label.className="group-friend-choice";
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";checkbox.value=friend.id;
+const name=document.createElement("span");
+name.textContent=profileName(friend);
+label.append(checkbox,name);
+box.append(label);
+});
+}
+async function loadChipGroups(){
+if(!currentUser)return;
+const list=$("groupList");
+list.textContent="Chargement des groupes...";
+const {data:members,error}=await db.from("conversation_members")
+.select("conversation_id").eq("user_id",currentUser.id);
+if(error){
+list.textContent="Impossible de charger les groupes : "+error.message;
+return;
+}
+const ids=[...new Set((members||[]).map(m=>m.conversation_id).filter(Boolean))];
+chipGroups=[];
+if(ids.length){
+const {data,error:groupError}=await db.from("conversations")
+.select("id,name,wallpaper,type").eq("type","group").in("id",ids);
+if(groupError){
+list.textContent="Erreur de chargement des groupes : "+groupError.message;
+return;
+}
+chipGroups=data||[];
+}
+renderChipGroups();
+}
+function renderChipGroups(){
+const list=$("groupList");
+list.replaceChildren();
+if(!chipGroups.length){
+const p=document.createElement("p");
+p.textContent="Tu n'as pas encore de groupe.";
+list.append(p);return;
+}
+chipGroups.forEach(group=>{
+const row=document.createElement("div");
+row.className="conversation-row";
+row.tabIndex=0;
+row.setAttribute("role","button");
+const avatar=document.createElement("div");
+avatar.className="conversation-avatar";avatar.textContent="👥";
+const info=document.createElement("div");
+info.className="conversation-info";
+const title=document.createElement("strong");
+title.textContent=group.name||"Groupe ChipChat";
+const desc=document.createElement("p");
+desc.textContent="Conversation de groupe";
+info.append(title,desc);row.append(avatar,info);
+row.onclick=()=>openChipGroup(group);
+row.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openChipGroup(group)}};
+list.append(row);
+});
+}
+async function createChipGroup(){
+if(!currentUser)return;
+const name=$("groupName").value.trim();
+const selected=[...$("groupFriendChoices").querySelectorAll("input:checked")].map(x=>x.value);
+if(!name){groupStatus("Choisis un nom pour ton groupe.");return}
+if(selected.length<2){groupStatus("Sélectionne au moins deux amis pour créer un groupe.");return}
+$("createGroup").disabled=true;
+groupStatus("Création du groupe...");
+try{
+const {data:group,error}=await db.from("conversations").insert({
+type:"group",name,user_a_id:currentUser.id,user_b_id:selected[0]
+}).select("id,name,wallpaper,type").single();
+if(error)throw error;
+const members=[currentUser.id,...selected].map(user_id=>({
+conversation_id:group.id,user_id,
+role:user_id===currentUser.id?"admin":"member"
+}));
+const {error:memberError}=await db.from("conversation_members").insert(members);
+if(memberError)throw memberError;
+$("groupName").value="";
+$("groupFriendChoices").querySelectorAll("input").forEach(input=>input.checked=false);
+groupStatus("Ton groupe a été créé ! 💙");
+await loadChipGroups();
+}catch(error){
+groupStatus("Impossible de créer le groupe : "+(error.message||error));
+}finally{$("createGroup").disabled=false}
+}
+$("createGroup").onclick=createChipGroup;
+
+async function openChipGroup(group){
+activeGroup=true;activeFriend=null;activeConversation=group;
+$("chatTitle").textContent=group.name||"Groupe ChipChat";
+$("chatSubtitle").textContent="Conversation de groupe 👥";
+$("chatMessages").textContent="Ouverture du groupe...";
+$("chatStatus").textContent="";
+showPage("chat");
+await loadChatWallpaper();
+await loadMessages();
+stopMessageRefresh();
+messageTimer=setInterval(()=>{
+if($("chat").classList.contains("active"))loadMessages();
+},5000);
+}
+
+/* FONDS DE CONVERSATION */
+function applyChatWallpaper(value){
+const box=$("chatMessages");
+box.style.background=value||"";
+box.style.backgroundSize="cover";
+box.style.backgroundPosition="center";
+box.style.backgroundRepeat="no-repeat";
+}
+function updateWallpaperSelection(value){
+selectedWallpaper=value||"";
+document.querySelectorAll(".wallpaper-choice").forEach(button=>{
+button.classList.toggle("selected",button.dataset.wallpaper===selectedWallpaper);
+});
+}
+async function loadChatWallpaper(){
+if(!activeConversation||!currentUser)return;
+let wallpaper=activeConversation.wallpaper||"";
+try{
+const local=localStorage.getItem(wallpaperStorageKey());
+if(local)wallpaper=local;
+}catch(e){}
+applyChatWallpaper(wallpaper);
+updateWallpaperSelection(wallpaper);
+}
+async function saveWallpaper(){
+if(!activeConversation||!currentUser){
+$("wallpaperStatus").textContent="Ouvre une conversation avant de choisir un fond.";
+return;
+}
+const file=$("wallpaperFile").files?.[0];
+let wallpaper=selectedWallpaper;
+if(file){
+if(!file.type.startsWith("image/")){
+$("wallpaperStatus").textContent="Choisis un fichier image valide.";
+return;
+}
+if(file.size>5*1024*1024){
+$("wallpaperStatus").textContent="Cette image dépasse 5 Mo. Choisis une image plus légère.";
+return;
+}
+$("wallpaperStatus").textContent="Préparation de ton image...";
+try{
+wallpaper=await new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=()=>reject(new Error("Lecture de l'image impossible."));
+reader.readAsDataURL(file);
+});
+}catch(error){
+$("wallpaperStatus").textContent=error.message;return;
+}
+}
+if(!wallpaper){
+$("wallpaperStatus").textContent="Choisis un fond avant de l'appliquer.";
+return;
+}
+try{
+localStorage.setItem(wallpaperStorageKey(),wallpaper);
+}catch(error){
+$("wallpaperStatus").textContent="L'image est trop volumineuse pour être enregistrée sur cet appareil.";
+return;
+}
+if(activeGroup&&!file){
+const {error}=await db.from("conversations")
+.update({wallpaper}).eq("id",activeConversation.id);
+if(error){
+$("wallpaperStatus").textContent="Fond enregistré sur cet appareil, mais synchronisation impossible : "+error.message;
+}else{
+activeConversation.wallpaper=wallpaper;
+const group=chipGroups.find(g=>g.id===activeConversation.id);
+if(group)group.wallpaper=wallpaper;
+}
+}
+applyChatWallpaper(wallpaper);
+updateWallpaperSelection(wallpaper);
+$("wallpaperStatus").textContent=file
+?"Photo appliquée sur cet appareil ! 💙"
+:"Fond de conversation appliqué ! 💙";
+}
+async function resetChatWallpaper(){
+if(!activeConversation||!currentUser)return;
+try{localStorage.removeItem(wallpaperStorageKey())}catch(e){}
+if(activeGroup){
+const {error}=await db.from("conversations").update({wallpaper:null}).eq("id",activeConversation.id);
+if(error){
+$("wallpaperStatus").textContent="Impossible de retirer le fond : "+error.message;
+return;
+}
+activeConversation.wallpaper=null;
+const group=chipGroups.find(g=>g.id===activeConversation.id);
+if(group)group.wallpaper=null;
+}
+applyChatWallpaper("");
+updateWallpaperSelection("");
+$("wallpaperFile").value="";
+$("wallpaperStatus").textContent="Fond par défaut rétabli.";
+}
+document.querySelectorAll(".wallpaper-choice").forEach(button=>{
+button.onclick=()=>updateWallpaperSelection(button.dataset.wallpaper);
+});
+$("saveWallpaper").onclick=saveWallpaper;
+$("resetWallpaper").onclick=resetChatWallpaper;
+
 async function loadConversations(){
 if(!currentUser)return;
 const list=$("conversationList");
@@ -518,6 +793,8 @@ p=data;
 if(p&&!acceptedFriends.some(x=>x.id===p.id))acceptedFriends.push(p);
 }
 renderConversations();
+renderGroupFriendChoices();
+await loadChipGroups();
 }
 function renderConversations(){
 const list=$("conversationList");
@@ -619,7 +896,6 @@ scene.add(group);
 const parts={skin:[],hair:[],outfit:[],glasses:[],cap:[],eyes:[],mouth:[],group,renderer,scene,camera};
 const skinMat=makeMaterial(avatarSettings.skin),hairMat=makeMaterial(avatarSettings.hair),outfitMat=makeMaterial(avatarSettings.outfit);
 const darkMat=makeMaterial("#263548");
-const whiteMat=new THREE.MeshStandardMaterial({color:"#ffffff",roughness:.4});
 const mouthMat=new THREE.MeshStandardMaterial({color:"#8b4d48",roughness:.8});
 const torso=addAvatarMesh(group,new THREE.CapsuleGeometry(.69,.7,6,12),outfitMat,0,-.8,0,parts,"outfit");
 torso.scale.set(1.05,1,.65);
@@ -779,51 +1055,63 @@ function stopAvatarDrag(){draggingAvatar=false}
 $("avatarStage").addEventListener("pointerup",stopAvatarDrag);
 $("avatarStage").addEventListener("pointercancel",stopAvatarDrag);
 initAvatarEditor();init3DAvatar();
-window.addEventListener("resize",resize3DAvatar);
 
 /* CONVERSATIONS */
 async function openConversation(friend){
 if(!currentUser||!friend?.id)return;
 if(await friendshipState(friend.id)!=="accepted"){alert("Vous devez être amis pour discuter.");return}
+activeGroup=false;
 activeFriend=friend;
 $("chatTitle").textContent=profileName(friend);
 $("chatSubtitle").textContent="Conversation ChipChat";
 $("chatMessages").textContent="Ouverture de la conversation...";
 $("chatStatus").textContent="";
 showPage("chat");
-const {data:rows,error}=await db.from("conversations").select("id,user_a_id,user_b_id")
+const {data:rows,error}=await db.from("conversations").select("id,user_a_id,user_b_id,type,wallpaper")
+.eq("type","direct")
 .or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`).limit(1);
 if(error){$("chatMessages").textContent="Erreur : "+error.message;return}
 if(rows?.length)activeConversation=rows[0];
 else{
-const {data:newConversation,error:createError}=await db.from("conversations").insert({user_a_id:currentUser.id,user_b_id:friend.id}).select("id,user_a_id,user_b_id").single();
+const {data:newConversation,error:createError}=await db.from("conversations").insert({user_a_id:currentUser.id,user_b_id:friend.id,type:"direct"}).select("id,user_a_id,user_b_id,type,wallpaper").single();
 if(createError){
-const retry=await db.from("conversations").select("id,user_a_id,user_b_id")
+const retry=await db.from("conversations").select("id,user_a_id,user_b_id,type,wallpaper").eq("type","direct")
 .or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`).limit(1);
 if(retry.data?.length)activeConversation=retry.data[0];
 else{$("chatMessages").textContent="Impossible de créer la conversation : "+createError.message;return}
 }else activeConversation=newConversation;
 }
+await loadChatWallpaper();
 await loadMessages();
 stopMessageRefresh();
 messageTimer=setInterval(()=>{if($("chat").classList.contains("active"))loadMessages()},5000);
 }
 async function loadMessages(){
 if(!activeConversation)return;
-const {data,error}=await db.from("messages").select("id,sender_id,content,created_at").eq("conversation_id",activeConversation.id).order("created_at",{ascending:true});
+const conversationId=activeConversation.id;
+const {data,error}=await db.from("messages").select("id,sender_id,content,created_at").eq("conversation_id",conversationId).order("created_at",{ascending:true});
 if(error){$("chatStatus").textContent="Impossible de charger les messages : "+error.message;return}
+if(!activeConversation||activeConversation.id!==conversationId)return;
 const box=$("chatMessages");box.replaceChildren();
 if(!data?.length){
 const empty=document.createElement("p");empty.textContent="Aucun message pour le moment. Envoie le premier !";box.append(empty);return;
 }
-data.forEach(m=>{
+const profileCache={};
+for(const m of data){
 const bubble=document.createElement("div");
 bubble.className="bubble"+(m.sender_id===currentUser.id?" mine":"");
+if(activeGroup&&m.sender_id!==currentUser.id){
+if(!profileCache[m.sender_id])profileCache[m.sender_id]=await getProfileById(m.sender_id);
+const sender=document.createElement("strong");
+sender.textContent=profileName(profileCache[m.sender_id]);
+sender.style.display="block";sender.style.fontSize="12px";sender.style.marginBottom="5px";
+bubble.append(sender);
+}
 const content=document.createElement("div");content.textContent=m.content;
 const time=document.createElement("small");
 time.textContent=new Date(m.created_at).toLocaleString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 bubble.append(content,time);box.append(bubble);
-});
+}
 box.scrollTop=box.scrollHeight;
 }
 async function sendMessage(){
@@ -938,7 +1226,6 @@ $("showSignup").classList.toggle("secondary",authMode!=="signup");
 $("showLogin").classList.toggle("secondary",authMode!=="login");
 $("status").textContent="";
 }
-
 $("showSignup").onclick=()=>setAuthMode("signup");
 $("showLogin").onclick=()=>setAuthMode("login");
 
@@ -951,7 +1238,7 @@ if(currentUser){
 loadThemeMode();loadAIHistory();renderAIHistory();loadAvatar();
 await loadProfile();await loadConversations();showPage("messages");
 }else{
-currentProfile=null;acceptedFriends=[];activeConversation=null;aiHistory=[];
+currentProfile=null;acceptedFriends=[];activeConversation=null;activeFriend=null;activeGroup=false;chipGroups=[];aiHistory=[];
 renderAIHistory();loadThemeMode();stopCamera(false);stopMessageRefresh();
 setAuthMode("signup");loadAvatar();
 }
