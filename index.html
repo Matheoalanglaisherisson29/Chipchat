@@ -69,6 +69,9 @@ nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}na
 .chat-header{display:flex;align-items:center;gap:10px;margin-bottom:15px}.chat-header button{padding:10px 12px}
 .chat-header-avatar{width:48px;height:48px;padding:0;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:20px}
 .chat-header-avatar img{width:100%;height:100%;object-fit:cover}.chat-header-title{min-width:0;flex:1}.chat-header-title p{margin:4px 0 0}
+.chat-call-actions{display:flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0}
+.chat-call-actions button{width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center}
+.chat-call-actions i{width:19px;height:19px}
 .chat-messages{display:flex;flex-direction:column;gap:9px;min-height:180px;max-height:52vh;overflow-y:auto;padding:8px 2px}
 .bubble{max-width:82%;padding:11px 14px;border-radius:17px;background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere;border:1px solid var(--border)}
 .bubble.mine{background:var(--accent);color:#102a46;border-color:rgba(255,255,255,.35);align-self:flex-end}
@@ -108,8 +111,6 @@ nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}na
 .group-photo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px;border-radius:16px;background:var(--panel2);border:1px solid var(--border)}
 .group-photo-actions button{flex:1}
 #chatMessages{background-size:cover;background-position:center;background-repeat:no-repeat;transition:background .2s}
-#chatAppearancePanel{display:none}
-#chatAppearancePanel.open{display:block;animation:pageAppear .2s ease}
 .crop-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px}
 .crop-card{width:min(440px,100%);background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:24px;padding:18px;backdrop-filter:blur(25px)}
 .crop-stage{height:300px;position:relative;overflow:hidden;border-radius:18px;background:#101820;touch-action:none;margin:12px 0}
@@ -117,7 +118,7 @@ nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}na
 .crop-circle{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 0 49%,rgba(0,0,0,.55) 50% 100%)}
 .crop-circle::after{content:"";position:absolute;width:min(75vw,260px);height:min(75vw,260px);max-height:260px;max-width:260px;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
 .crop-actions{display:flex;gap:8px}.crop-actions button{flex:1}
-@media(max-width:480px){nav{width:calc(100% - 18px);padding:6px}nav button{font-size:9px}nav button i{width:20px;height:20px}.color-grid{grid-template-columns:repeat(3,1fr)}.theme-options{gap:6px}.avatar-stage{height:275px}.header-avatar{width:54px;height:54px}.group-wallpapers{gap:6px}}
+@media(max-width:480px){nav{width:calc(100% - 18px);padding:6px}nav button{font-size:9px}nav button i{width:20px;height:20px}.color-grid{grid-template-columns:repeat(3,1fr)}.theme-options{gap:6px}.avatar-stage{height:275px}.header-avatar{width:54px;height:54px}.group-wallpapers{gap:6px}.chat-header{gap:6px}.chat-call-actions{gap:4px}.chat-call-actions button{width:37px;height:40px;padding:0}.chat-header-avatar{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -151,17 +152,35 @@ nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}na
 <div class="avatar-controls"><button id="dressAvatar"><i data-lucide="shirt"></i> Habiller mon avatar</button><button id="resetAvatar" class="secondary"><i data-lucide="rotate-ccw"></i> Réinitialiser</button></div>
 <div id="avatarEditor" hidden><h2>Personnalisation 🎨</h2><p>Choisis l'apparence de ton ChipAvatar.</p><h3>Teint</h3><div class="avatar-options" id="skinOptions"></div><h3>Cheveux</h3><div class="avatar-options" id="hairOptions"></div><h3>Tenue</h3><div class="avatar-options" id="outfitOptions"></div><h3>Accessoires</h3><div class="avatar-options" id="accessoryOptions"></div><p id="avatarStatus" class="status"></p></div>
 </div></div>
+
 <div id="chat" class="page"><div class="panel">
-<div class="chat-header"><button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button><button id="chatHeaderAvatar" class="chat-header-avatar" aria-label="Ouvrir les paramètres de la conversation" aria-expanded="false">C</button><div class="chat-header-title"><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div></div>
+<div class="chat-header">
+<button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button>
+<button id="chatHeaderAvatar" class="chat-header-avatar" aria-label="Personnaliser le fond de la conversation">C</button>
+<div class="chat-header-title"><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div>
+<div class="chat-call-actions">
+<button id="audioCallButton" class="secondary" aria-label="Appel audio" title="Appel audio"><i data-lucide="phone"></i></button>
+<button id="videoCallButton" class="secondary" aria-label="Appel vidéo" title="Appel vidéo"><i data-lucide="video"></i></button>
+</div>
+</div>
 <div id="chatMessages" class="chat-messages"><p>Chargement des messages...</p></div>
 <div class="chat-compose"><textarea id="messageInput" rows="1" maxlength="4000" placeholder="Écris ton message..."></textarea><button id="sendMessage" aria-label="Envoyer"><i data-lucide="send"></i></button></div><p id="chatStatus" class="status"></p>
+</div></div>
+
+<div id="wallpaper" class="page"><div class="panel">
+<div class="chat-header">
+<button id="backFromWallpaper" class="secondary" aria-label="Retour à la conversation"><i data-lucide="arrow-left"></i></button>
+<div><h1 style="margin:0">Fond d’écran 🎨</h1><p style="margin:4px 0">Personnalise cette conversation.</p></div>
+</div>
 <div class="chat-wallpaper-panel" id="chatAppearancePanel">
-<h3>Personnaliser la conversation 🎨</h3><p>Change le fond de discussion ou la photo du groupe.</p>
+<p>Change le fond de discussion ou la photo du groupe.</p>
 <div id="groupPhotoActions" class="group-photo-actions" hidden><strong>Photo du groupe</strong><button id="chooseGroupAvatar" class="secondary">Choisir une photo</button><button id="removeGroupAvatar" class="secondary">Retirer</button><input id="groupAvatarFile" type="file" accept="image/*" hidden></div>
 <h3>Fond de conversation</h3><div class="group-wallpapers">
 <button class="wallpaper-choice wallpaper-blue" data-wallpaper="linear-gradient(135deg,#d9edff,#68b5ff)">Bleu</button><button class="wallpaper-choice wallpaper-purple" data-wallpaper="linear-gradient(135deg,#eadcff,#a987f4)">Violet</button><button class="wallpaper-choice wallpaper-pink" data-wallpaper="linear-gradient(135deg,#ffe0ed,#ff9fc5)">Rose</button><button class="wallpaper-choice wallpaper-green" data-wallpaper="linear-gradient(135deg,#d5f8e8,#80d9b2)">Vert</button><button class="wallpaper-choice wallpaper-orange" data-wallpaper="linear-gradient(135deg,#ffe9ce,#ffbd80)">Orange</button><button class="wallpaper-choice wallpaper-night" data-wallpaper="linear-gradient(135deg,#172b55,#536fba)">Nuit</button></div>
 <label for="wallpaperFile">Ou choisir une photo dans ta galerie :</label><input id="wallpaperFile" type="file" accept="image/*"><div class="actions"><button id="saveWallpaper">Appliquer le fond</button><button id="resetWallpaper" class="secondary">Retirer le fond</button></div><p id="wallpaperStatus" class="status"></p>
-</div></div></div>
+</div>
+</div></div>
+
 <div id="friends" class="page"><div class="panel"><h1>Amis 👥</h1><p>Retrouve tes amis grâce à leur pseudo.</p><input id="friendSearch" placeholder="Rechercher un pseudo"><button id="searchFriends">Rechercher</button><div id="friendResults"></div></div><div class="panel"><h2>Mon QR code personnel</h2><p>Fais scanner ce code pour permettre à tes amis de retrouver ton profil.</p><button id="generateQR">Afficher mon QR code</button><div id="qrCode" hidden></div><p id="qrStatus" class="status"></p></div></div>
 <div id="requests" class="page"><div class="panel"><h1>Demandes d'amis 🔔</h1><p>Retrouve ici les personnes qui souhaitent devenir tes amis.</p><button id="refreshRequests" class="secondary">Actualiser</button><div id="requestList"></div></div></div>
 <div id="camera" class="page"><div class="panel"><h1>Caméra 📸</h1><div class="camera-box"><video id="cameraVideo" autoplay playsinline muted hidden></video><div id="qrToast" class="qr-toast" hidden><span id="qrToastText">Profil détecté</span><button id="openScannedProfile">Voir le profil</button></div></div>
@@ -177,7 +196,6 @@ nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}na
 </main>
 <nav id="navigation" hidden aria-label="Navigation principale"><div id="navIndicator"></div><button class="active" data-page="messages"><i data-lucide="message-circle"></i><span>Messages</span></button><button data-page="friends"><i data-lucide="users"></i><span>Amis</span></button><button data-page="requests"><i data-lucide="user-plus"></i><span>Demandes</span></button><button data-page="camera"><i data-lucide="camera"></i><span>Caméra</span></button><button data-page="chipai"><i data-lucide="sparkles"></i><span>Chip AI</span></button><button data-page="profile"><i data-lucide="user-round"></i><span>Profil</span></button></nav>
 
-<!-- Interface de recadrage de la photo du groupe -->
 <div id="cropOverlay" class="crop-overlay" hidden>
 <div class="crop-card">
 <h2>Recadrer la photo du groupe</h2>
@@ -330,11 +348,28 @@ if(imageUrl){const img=document.createElement("img");img.src=imageUrl;img.alt="P
 else button.textContent=(name||"C").trim().charAt(0).toUpperCase();
 $("groupPhotoActions").hidden=!activeGroup;
 }
-$("chatHeaderAvatar").onclick=()=>{
-const panel=$("chatAppearancePanel"),opening=!panel.classList.contains("open");
-panel.classList.toggle("open",opening);
-$("chatHeaderAvatar").setAttribute("aria-expanded",String(opening));
-if(opening)panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+$("chatHeaderAvatar").onclick=async()=>{
+$("wallpaperStatus").textContent="";
+$("wallpaperFile").value="";
+showPage("wallpaper");
+await loadChatWallpaper();
+};
+
+function startMessageRefresh(){
+stopMessageRefresh();
+messageTimer=setInterval(()=>{if($("chat").classList.contains("active"))loadMessages()},5000);
+}
+$("backFromWallpaper").onclick=async()=>{
+showPage("chat");
+await loadMessages();
+startMessageRefresh();
+};
+
+$("audioCallButton").onclick=()=>{
+$("chatStatus").textContent="Les appels audio ne sont pas encore activés dans ChipChat.";
+};
+$("videoCallButton").onclick=()=>{
+$("chatStatus").textContent="Les appels vidéo ne sont pas encore activés dans ChipChat.";
 };
 
 async function openChipGroup(group){
@@ -342,9 +377,7 @@ activeGroup=true;activeFriend=null;activeConversation=group;
 $("chatTitle").textContent=group.name||"Groupe ChipChat";$("chatSubtitle").textContent="Conversation de groupe 👥";
 setChatHeaderAvatar(group.name,group.avatar_url);
 $("chatMessages").textContent="Ouverture du groupe...";$("chatStatus").textContent="";
-$("chatAppearancePanel").classList.remove("open");$("chatHeaderAvatar").setAttribute("aria-expanded","false");
-showPage("chat");await loadChatWallpaper();await loadMessages();stopMessageRefresh();
-messageTimer=setInterval(()=>{if($("chat").classList.contains("active"))loadMessages()},5000);
+showPage("chat");await loadChatWallpaper();await loadMessages();startMessageRefresh();
 }
 
 /* RECADRAGE PHOTO GROUPE */
@@ -386,7 +419,6 @@ if(!cropState)return;
 const stage=$("cropStage"),size=Math.min(260,stage.clientWidth*.75),canvas=document.createElement("canvas");
 canvas.width=512;canvas.height=512;
 const ctx=canvas.getContext("2d");
-const scaleOut=512/size;
 const sx=(stage.clientWidth/2-size/2-cropState.x)/cropState.scale;
 const sy=(stage.clientHeight/2-size/2-cropState.y)/cropState.scale;
 const sw=size/cropState.scale,sh=size/cropState.scale;
@@ -607,7 +639,6 @@ if(!currentUser||!friend?.id)return;
 if(await friendshipState(friend.id)!=="accepted"){alert("Vous devez être amis pour discuter.");return}
 activeGroup=false;activeFriend=friend;$("chatTitle").textContent=profileName(friend);$("chatSubtitle").textContent="Conversation ChipChat";
 setChatHeaderAvatar(profileName(friend),null);$("chatMessages").textContent="Ouverture de la conversation...";$("chatStatus").textContent="";
-$("chatAppearancePanel").classList.remove("open");$("chatHeaderAvatar").setAttribute("aria-expanded","false");
 showPage("chat");
 const query=`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`;
 const {data:rows,error}=await db.from("conversations").select("id,user_a_id,user_b_id,type,wallpaper").eq("type","direct").or(query).limit(1);
@@ -621,8 +652,7 @@ if(retry.data?.length)activeConversation=retry.data[0];
 else{$("chatMessages").textContent="Impossible de créer la conversation : "+createError.message;return}
 }else activeConversation=newConversation;
 }
-await loadChatWallpaper();await loadMessages();stopMessageRefresh();
-messageTimer=setInterval(()=>{if($("chat").classList.contains("active"))loadMessages()},5000);
+await loadChatWallpaper();await loadMessages();startMessageRefresh();
 }
 async function loadMessages(){
 if(!activeConversation)return;
