@@ -176,7 +176,22 @@ nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}na
 </section>
 </main>
 <nav id="navigation" hidden aria-label="Navigation principale"><div id="navIndicator"></div><button class="active" data-page="messages"><i data-lucide="message-circle"></i><span>Messages</span></button><button data-page="friends"><i data-lucide="users"></i><span>Amis</span></button><button data-page="requests"><i data-lucide="user-plus"></i><span>Demandes</span></button><button data-page="camera"><i data-lucide="camera"></i><span>Caméra</span></button><button data-page="chipai"><i data-lucide="sparkles"></i><span>Chip AI</span></button><button data-page="profile"><i data-lucide="user-round"></i><span>Profil</span></button></nav>
+
+<!-- Interface de recadrage de la photo du groupe -->
+<div id="cropOverlay" class="crop-overlay" hidden>
+<div class="crop-card">
+<h2>Recadrer la photo du groupe</h2>
+<p>Déplace la photo pour choisir la partie qui apparaîtra dans le cercle.</p>
+<div id="cropStage" class="crop-stage">
+<img id="cropImage" alt="Photo à recadrer">
+<div class="crop-circle"></div>
+</div>
+<div class="crop-actions"><button id="cropCancel" class="secondary">Annuler</button><button id="cropApply">Utiliser cette photo</button></div>
+</div>
+</div>
+
 <script>
+document.addEventListener("DOMContentLoaded",()=>{
 const SUPABASE_URL="https://kwmhmogusldfbxdnqend.supabase.co";
 const SUPABASE_KEY="sb_publishable_WsLpQQJK2WFyek9lPEsbTw_KQe-qaSo";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -852,19 +867,7 @@ $("switchCamera").onclick=switchCamera;$("stopCamera").onclick=()=>stopCamera(tr
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
 refresh();icons();
+});
 </script>
-
-<!-- Interface de recadrage de la photo du groupe -->
-<div id="cropOverlay" class="crop-overlay" hidden>
-<div class="crop-card">
-<h2>Recadrer la photo du groupe</h2>
-<p>Déplace la photo pour choisir la partie qui apparaîtra dans le cercle.</p>
-<div id="cropStage" class="crop-stage">
-<img id="cropImage" alt="Photo à recadrer">
-<div class="crop-circle"></div>
-</div>
-<div class="crop-actions"><button id="cropCancel" class="secondary">Annuler</button><button id="cropApply">Utiliser cette photo</button></div>
-</div>
-</div>
 </body>
 </html>
