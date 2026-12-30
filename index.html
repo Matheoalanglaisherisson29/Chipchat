@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -115,6 +116,10 @@ input[type=file]{padding:10px}
 .wallpaper-choice{height:65px;border-radius:13px;border:2px solid #ffffff;background-size:cover;background-position:center;box-shadow:none}
 .group-avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.12);font-size:22px;flex-shrink:0}
 .note{padding:12px 14px;border-radius:14px;background:rgba(var(--accent-rgb),.08);font-size:13px;color:var(--muted);margin:10px 0}
+.auth-choice{text-align:center;padding:25px 12px}
+.auth-choice .auth-logo{font-size:55px;margin:10px}
+.auth-choice button{width:100%;margin:7px 0;padding:15px}
+.auth-back{margin-bottom:12px}
 @media(min-width:700px){.wrap{padding-top:25px}.panel{padding:24px}.tabs{max-width:950px;left:50%;transform:translateX(-50%);border-radius:20px 20px 0 0}}
 </style>
 </head>
@@ -130,16 +135,41 @@ input[type=file]{padding:10px}
 
 <main class="wrap">
 <section id="auth" class="panel">
- <h1 id="authTitle">Bienvenue sur ChipChat</h1>
- <p>Retrouve tes amis et partage tes moments.</p>
- <input id="username" placeholder="Nom d'utilisateur" maxlength="24">
- <input id="email" type="email" placeholder="Adresse e-mail">
- <input id="password" type="password" placeholder="Mot de passe">
- <div class="row">
-  <button id="signup">Créer mon compte</button>
-  <button id="login" class="secondary">Me connecter</button>
+
+ <div id="authChoice" class="auth-choice">
+  <div class="auth-logo">💙</div>
+  <h1>Bienvenue sur ChipChat</h1>
+  <p>Retrouve tes amis et partage tes moments.</p>
+  <button id="showSignup">Créer un compte</button>
+  <button id="showLogin" class="secondary">Connexion</button>
  </div>
- <p id="authStatus" class="muted"></p>
+
+ <div id="signupPanel" class="hidden">
+  <button type="button" class="secondary auth-back" id="backFromSignup">← Retour</button>
+  <h1>Créer ton compte</h1>
+  <p class="muted">Rejoins la communauté ChipChat 💙</p>
+  <label>Nom d'utilisateur</label>
+  <input id="username" placeholder="Choisis ton nom d'utilisateur" maxlength="24" autocomplete="username">
+  <label>Adresse e-mail</label>
+  <input id="signupEmail" type="email" placeholder="Ton adresse e-mail" autocomplete="email">
+  <label>Mot de passe</label>
+  <input id="signupPassword" type="password" placeholder="Choisis ton mot de passe" autocomplete="new-password">
+  <button id="signup" style="width:100%">Créer mon compte</button>
+  <p id="signupStatus" class="muted"></p>
+ </div>
+
+ <div id="loginPanel" class="hidden">
+  <button type="button" class="secondary auth-back" id="backFromLogin">← Retour</button>
+  <h1>Connexion</h1>
+  <p class="muted">Content de te retrouver sur ChipChat 💙</p>
+  <label>Adresse e-mail</label>
+  <input id="loginEmail" type="email" placeholder="Ton adresse e-mail" autocomplete="email">
+  <label>Mot de passe</label>
+  <input id="loginPassword" type="password" placeholder="Ton mot de passe" autocomplete="current-password">
+  <button id="login" style="width:100%">Me connecter</button>
+  <p id="loginStatus" class="muted"></p>
+ </div>
+
 </section>
 
 <section id="app" class="hidden">
@@ -365,38 +395,116 @@ setTheme(localStorage.getItem("chipchat_theme")||"#1677ff");
 $("saveTheme").onclick=()=>setTheme($("themeColor").value);
 
 /* AUTHENTIFICATION */
+function showAuthPage(page){
+ $("authChoice").classList.toggle("hidden",page!=="choice");
+ $("signupPanel").classList.toggle("hidden",page!=="signup");
+ $("loginPanel").classList.toggle("hidden",page!=="login");
+}
+$("showSignup").onclick=()=>{showAuthPage("signup");say("signupStatus","")};
+$("showLogin").onclick=()=>{showAuthPage("login");say("loginStatus","")};
+$("backFromSignup").onclick=()=>showAuthPage("choice");
+$("backFromLogin").onclick=()=>showAuthPage("choice");
+
 function authScreen(show){
  $("auth").classList.toggle("hidden",!show);
  $("app").classList.toggle("hidden",show);
  $("tabs").classList.toggle("hidden",show);
  $("logout").classList.toggle("hidden",show);
+ if(show)showAuthPage("choice");
 }
+
 $("signup").onclick=async()=>{
- const username=$("username").value.trim(),email=$("email").value.trim(),password=$("password").value;
- if(!username||!email||!password){say("authStatus","Complète tous les champs.");return}
- if(password.length<6){say("authStatus","Choisis un mot de passe d'au moins 6 caractères.");return}
- const {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});
- if(error){say("authStatus",error.message);return}
- if(data.session){
-  await db.from("profiles").upsert({id:data.session.user.id,username,display_name:username});
+ const username=$("username").value.trim();
+ const email=$("signupEmail").value.trim();
+ const password=$("signupPassword").value;
+
+ if(!username||!email||!password){
+  say("signupStatus","Complète les trois champs.");
+  return;
+ }
+ if(password.length<6){
+  say("signupStatus","Le mot de passe doit contenir au moins 6 caractères.");
+  return;
+ }
+
+ $("signup").disabled=true;
+ say("signupStatus","Création de ton compte...");
+
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{data:{username}}
+ });
+
+ $("signup").disabled=false;
+
+ if(error){
+  say("signupStatus",error.message);
+  return;
+ }
+
+ if(data.session&&data.user){
+  const {error:profileError}=await db.from("profiles").upsert({
+   id:data.user.id,
+   username,
+   display_name:username
+  });
+  if(profileError){
+   say("signupStatus","Compte créé, mais profil à finaliser : "+profileError.message);
+   return;
+  }
   await refresh();
- }else say("authStatus","Vérifie ta boîte mail pour confirmer ton compte.");
+ }else{
+  say("signupStatus","Ton compte a été créé. Pour entrer directement dans ChipChat, la confirmation par e-mail doit être désactivée dans Supabase. Sinon, confirme ton adresse e-mail puis connecte-toi.");
+ }
 };
+
 $("login").onclick=async()=>{
- const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- if(error)say("authStatus",error.message);else await refresh();
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
+
+ if(!email||!password){
+  say("loginStatus","Entre ton adresse e-mail et ton mot de passe.");
+  return;
+ }
+
+ $("login").disabled=true;
+ say("loginStatus","Connexion...");
+ const {error}=await db.auth.signInWithPassword({email,password});
+ $("login").disabled=false;
+
+ if(error){
+  say("loginStatus",error.message);
+ }else{
+  await refresh();
+ }
 };
+
 $("logout").onclick=async()=>{
- clearInterval(messageTimer);clearInterval(groupTimer);stopCamera();
- await db.auth.signOut();user=null;$("who").textContent="";authScreen(true);
+ clearInterval(messageTimer);
+ clearInterval(groupTimer);
+ stopCamera();
+ await db.auth.signOut();
+ user=null;
+ $("who").textContent="";
+ authScreen(true);
 };
+
 async function refresh(){
- const {data}=await db.auth.getSession();user=data.session?.user||null;
- if(!user){authScreen(true);return}
+ const {data}=await db.auth.getSession();
+ user=data.session?.user||null;
+
+ if(!user){
+  authScreen(true);
+  return;
+ }
+
  authScreen(false);
  $("who").textContent=user.user_metadata?.username||user.email||"";
  $("profileInfo").textContent="Compte : "+(user.email||"");
- await loadFriends();await loadConversations();await loadGroups();
+ await loadFriends();
+ await loadConversations();
+ await loadGroups();
+ go("home");
 }
 
 /* AMIS */
@@ -518,7 +626,7 @@ $("sendForm").onsubmit=async e=>{
  if(error)say("chatStatus",error.message);else{$("messageInput").value="";await loadMessages()}
 };
 
-/* FONDS PRIVÉS : ENREGISTRÉS PAR CONVERSATION SUR CET APPAREIL */
+/* FONDS PRIVÉS */
 function directWallKey(){return "chipchat_wall_"+activeConversation}
 function applyDirectWallpaper(){
  const value=localStorage.getItem(directWallKey())||"#f4f7fc";
