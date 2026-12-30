@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -13,13 +12,23 @@
 
 <style>
 :root{
---accent:#69b7ff;--bg:#edf6ff;--panel:rgba(255,255,255,.72);
---panel2:rgba(224,241,255,.68);--text:#172b45;--muted:#70849d;
---border:rgba(132,190,235,.38);color-scheme:light;
+--accent:#69b7ff;
+--accent-rgb:105,183,255;
+--bg:#edf6ff;
+--panel:rgba(255,255,255,.72);
+--panel2:rgba(224,241,255,.68);
+--text:#172b45;
+--muted:#70849d;
+--border:rgba(132,190,235,.38);
+color-scheme:light;
 }
 :root[data-theme="dark"]{
---bg:#071426;--panel:rgba(18,36,58,.76);--panel2:rgba(35,62,91,.68);
---text:#f4f8ff;--muted:#a9bdd5;--border:rgba(105,183,255,.23);
+--bg:#071426;
+--panel:rgba(18,36,58,.76);
+--panel2:rgba(35,62,91,.68);
+--text:#f4f8ff;
+--muted:#a9bdd5;
+--border:rgba(var(--accent-rgb),.23);
 color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -27,20 +36,21 @@ body{
 margin:0;min-height:100vh;color:var(--text);
 font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
 background:
-radial-gradient(ellipse at 10% 0%,rgba(105,183,255,.27),transparent 40%),
-radial-gradient(ellipse at 90% 30%,rgba(90,160,255,.18),transparent 42%),
-radial-gradient(ellipse at 50% 100%,rgba(130,195,255,.12),transparent 45%),var(--bg);
-transition:background .25s,color .25s;
+radial-gradient(ellipse at 10% 0%,rgba(var(--accent-rgb),.28),transparent 40%),
+radial-gradient(ellipse at 90% 30%,rgba(var(--accent-rgb),.19),transparent 42%),
+radial-gradient(ellipse at 50% 100%,rgba(var(--accent-rgb),.13),transparent 45%),var(--bg);
+transition:background .3s,color .3s;
 }
 header{
 position:sticky;top:0;z-index:4;padding:13px 18px;
 display:flex;justify-content:space-between;align-items:center;
-background:rgba(240,248,255,.58);border-bottom:1px solid rgba(255,255,255,.65);
+background:rgba(var(--accent-rgb),.12);
+border-bottom:1px solid rgba(255,255,255,.65);
 backdrop-filter:blur(30px) saturate(180%);
 -webkit-backdrop-filter:blur(30px) saturate(180%);
-box-shadow:0 5px 25px rgba(40,120,190,.08);
+box-shadow:0 5px 25px rgba(var(--accent-rgb),.12);
 }
-:root[data-theme="dark"] header{background:rgba(8,24,43,.62);border-color:rgba(105,183,255,.15)}
+:root[data-theme="dark"] header{background:rgba(var(--accent-rgb),.09);border-color:var(--border)}
 .logo{font-size:26px;font-weight:850;letter-spacing:-1px}
 .logo span{color:var(--accent)}
 .header-actions{display:flex;align-items:center;gap:9px}
@@ -48,9 +58,9 @@ box-shadow:0 5px 25px rgba(40,120,190,.08);
 --mini-skin:#e9b995;--mini-hair:#38271f;--mini-outfit:#3985ff;
 position:relative;width:58px;height:58px;flex-shrink:0;padding:0;
 border-radius:50%;overflow:hidden;isolation:isolate;
-background:radial-gradient(circle at 30% 15%,rgba(255,255,255,.98),transparent 32%),linear-gradient(145deg,rgba(210,240,255,.95),rgba(92,174,255,.78) 55%,rgba(44,119,215,.9));
+background:radial-gradient(circle at 30% 15%,rgba(255,255,255,.98),transparent 32%),linear-gradient(145deg,rgba(210,240,255,.95),var(--accent) 55%,rgba(var(--accent-rgb),.8));
 border:1px solid rgba(255,255,255,.95);
-box-shadow:0 7px 22px rgba(50,140,230,.3),inset 0 2px 5px rgba(255,255,255,.95),inset 0 -5px 12px rgba(30,100,190,.18);
+box-shadow:0 7px 22px rgba(var(--accent-rgb),.3),inset 0 2px 5px rgba(255,255,255,.95),inset 0 -5px 12px rgba(30,100,190,.18);
 cursor:pointer;animation:headerFloat 3s ease-in-out infinite;
 }
 .header-avatar::before{
@@ -63,76 +73,55 @@ content:"";position:absolute;z-index:5;right:7px;bottom:8px;width:7px;height:7px
 border-radius:50%;background:#fff;box-shadow:0 0 9px white;opacity:.8;pointer-events:none;
 }
 .header-avatar-person{position:absolute;inset:0;display:block;animation:miniPersonFloat 2.8s ease-in-out infinite;transform-origin:50% 80%}
-.header-avatar-body{
-position:absolute;z-index:1;width:43px;height:28px;left:7px;bottom:-5px;
-border-radius:20px 20px 0 0;background:var(--mini-outfit);
-border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 3px 7px rgba(255,255,255,.3);
-}
+.header-avatar-body{position:absolute;z-index:1;width:43px;height:28px;left:7px;bottom:-5px;border-radius:20px 20px 0 0;background:var(--mini-outfit);border:1px solid rgba(255,255,255,.4)}
 .header-avatar-neck{position:absolute;z-index:2;width:11px;height:11px;left:23px;top:34px;background:var(--mini-skin)}
-.header-avatar-head{
-position:absolute;z-index:3;width:27px;height:29px;left:15px;top:10px;
-border-radius:47% 47% 44% 44%;background:var(--mini-skin);
-border:1px solid rgba(120,75,45,.12);box-shadow:inset 0 2px 4px rgba(255,255,255,.3);
-}
-.header-avatar-hair{
-position:absolute;z-index:4;width:29px;height:16px;left:14px;top:7px;
-border-radius:55% 55% 35% 30%;background:var(--mini-hair);
-box-shadow:inset 0 2px 3px rgba(255,255,255,.13);
-}
-.header-avatar-hair::after{
-content:"";position:absolute;width:12px;height:9px;left:1px;bottom:-4px;
-border-radius:0 0 70% 40%;background:var(--mini-hair);transform:rotate(12deg);
-}
-.header-avatar-eyes{
-position:absolute;z-index:5;left:5px;top:12px;width:4px;height:4px;
-border-radius:50%;background:#263548;box-shadow:12px 0 0 #263548;
-transform-origin:center;animation:miniBlink 4s infinite;
-}
-.header-avatar-smile{
-position:absolute;z-index:5;left:10px;top:20px;width:8px;height:4px;
-border-bottom:1.5px solid #8b4d48;border-radius:0 0 10px 10px;
-}
-.header-avatar.is-touched .header-avatar-person{animation:miniReact .55s ease}
-.header-avatar.is-touched{box-shadow:0 0 0 5px rgba(105,183,255,.2),0 8px 26px rgba(50,140,230,.4),inset 0 2px 5px white}
+.header-avatar-head{position:absolute;z-index:3;width:27px;height:29px;left:15px;top:10px;border-radius:47% 47% 44% 44%;background:var(--mini-skin)}
+.header-avatar-hair{position:absolute;z-index:4;width:29px;height:16px;left:14px;top:7px;border-radius:55% 55% 35% 30%;background:var(--mini-hair)}
+.header-avatar-hair::after{content:"";position:absolute;width:12px;height:9px;left:1px;bottom:-4px;border-radius:0 0 70% 40%;background:var(--mini-hair)}
+.header-avatar-eyes{position:absolute;z-index:5;left:5px;top:12px;width:4px;height:4px;border-radius:50%;background:#263548;box-shadow:12px 0 0 #263548;animation:miniBlink 4s infinite}
+.header-avatar-smile{position:absolute;z-index:5;left:10px;top:20px;width:8px;height:4px;border-bottom:1.5px solid #8b4d48;border-radius:0 0 10px 10px}
 @keyframes headerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes miniPersonFloat{0%,100%{transform:translateY(1px) rotate(0)}50%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes miniPersonFloat{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
 @keyframes miniBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
-@keyframes miniReact{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.13) rotate(-7deg)}70%{transform:scale(1.08) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
-:root[data-theme="dark"] .header-avatar{border-color:rgba(170,220,255,.7)}
-#logout{display:flex;align-items:center;justify-content:center}
-#logout i{width:19px;height:19px}
 main{max-width:720px;margin:auto;padding:16px 16px 125px}
 .panel{
-position:relative;background:var(--panel);border:1px solid var(--border);
+position:relative;
+background:linear-gradient(145deg,rgba(var(--accent-rgb),.10),var(--panel));
+border:1px solid var(--border);
 border-radius:26px;padding:20px;margin-bottom:16px;
-box-shadow:0 12px 35px rgba(50,120,190,.09),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.12);
-backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);overflow:hidden;
+box-shadow:0 12px 35px rgba(var(--accent-rgb),.12),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.12);
+backdrop-filter:blur(26px) saturate(165%);
+-webkit-backdrop-filter:blur(26px) saturate(165%);
+overflow:hidden;
 }
 .panel::before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);pointer-events:none}
 h1{font-size:26px}h2{font-size:20px}
 p{color:var(--muted);line-height:1.5}
 input,textarea,select{
-width:100%;padding:14px;margin:8px 0;background:rgba(255,255,255,.52);
-border:1px solid var(--border);color:var(--text);border-radius:16px;font-size:16px;
+width:100%;padding:14px;margin:8px 0;
+background:rgba(var(--accent-rgb),.09);
+border:1px solid var(--border);color:var(--text);
+border-radius:16px;font-size:16px;
 backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
-:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:rgba(10,25,45,.55)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:rgba(var(--accent-rgb),.10)}
 textarea{resize:vertical;min-height:48px}
 input[type=color]{height:55px;padding:5px}
 button{
-border:1px solid rgba(255,255,255,.55);border-radius:17px;padding:13px 15px;
-background:linear-gradient(135deg,#a8dcff,#58aaff);color:#102a46;font-weight:750;cursor:pointer;
-box-shadow:0 5px 15px rgba(60,145,225,.16),inset 0 1px 1px rgba(255,255,255,.8);
+border:1px solid rgba(255,255,255,.65);border-radius:17px;padding:13px 15px;
+background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));
+color:#102a46;font-weight:750;cursor:pointer;
+box-shadow:0 5px 15px rgba(var(--accent-rgb),.2),inset 0 1px 1px rgba(255,255,255,.8);
 transition:transform .2s,opacity .2s,box-shadow .2s,background .2s;
 }
 button:active{transform:scale(.96)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{
-background:rgba(255,255,255,.38);color:var(--text);border:1px solid var(--border);
+background:rgba(var(--accent-rgb),.10);color:var(--text);
+border:1px solid var(--border);
 box-shadow:inset 0 1px 1px rgba(255,255,255,.55);
 backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 }
-:root[data-theme="dark"] .secondary{background:rgba(30,55,80,.48)}
 .danger{background:#a83245;color:white}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions button{flex:1}
@@ -143,33 +132,32 @@ nav{
 position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
 z-index:10;width:min(690px,calc(100% - 24px));display:flex;align-items:center;
 justify-content:space-around;gap:2px;padding:7px;border-radius:27px;
-background:rgba(240,248,255,.64);border:1px solid rgba(255,255,255,.82);
-box-shadow:0 12px 38px rgba(35,100,165,.2),0 2px 8px rgba(30,100,180,.08),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(100,160,220,.12);
-backdrop-filter:blur(32px) saturate(190%);-webkit-backdrop-filter:blur(32px) saturate(190%);overflow:hidden;
+background:rgba(var(--accent-rgb),.14);
+border:1px solid rgba(255,255,255,.82);
+box-shadow:0 12px 38px rgba(var(--accent-rgb),.2),inset 0 1px 1px rgba(255,255,255,.95);
+backdrop-filter:blur(32px) saturate(190%);
+-webkit-backdrop-filter:blur(32px) saturate(190%);overflow:hidden;
 }
-:root[data-theme="dark"] nav{background:rgba(13,31,53,.76);border-color:rgba(130,190,245,.25);box-shadow:0 12px 38px rgba(0,0,0,.32),inset 0 1px 1px rgba(255,255,255,.13)}
+:root[data-theme="dark"] nav{background:rgba(var(--accent-rgb),.12);border-color:var(--border)}
 nav::after{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);pointer-events:none}
 #navIndicator{
 position:absolute;top:6px;bottom:6px;left:7px;width:0;border-radius:21px;
-background:linear-gradient(145deg,rgba(185,225,255,.83),rgba(100,180,255,.37));
+background:linear-gradient(145deg,rgba(var(--accent-rgb),.55),rgba(var(--accent-rgb),.25));
 border:1px solid rgba(255,255,255,.78);
-box-shadow:0 3px 12px rgba(55,145,230,.15),inset 0 1px 2px rgba(255,255,255,.85);
+box-shadow:0 3px 12px rgba(var(--accent-rgb),.2),inset 0 1px 2px rgba(255,255,255,.85);
 transition:transform .38s cubic-bezier(.22,.8,.25,1),width .25s ease;pointer-events:none;z-index:0;
 }
-:root[data-theme="dark"] #navIndicator{background:linear-gradient(145deg,rgba(64,130,195,.48),rgba(35,90,150,.36));border-color:rgba(130,195,255,.3)}
 nav button{
 position:relative;z-index:1;flex:1;min-width:0;padding:9px 2px;
 display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;
 background:transparent;color:var(--muted);border:1px solid transparent;
 border-radius:20px;font-size:10px;font-weight:650;box-shadow:none;
 }
-nav button.active{color:#167bd5;background:transparent;border-color:transparent}
-:root[data-theme="dark"] nav button.active{color:#a6d8ff}
+nav button.active{color:var(--accent);background:transparent;border-color:transparent}
 nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}
 nav button.active i{transform:translateY(-2px) scale(1.08)}
 nav button span{white-space:nowrap}
-.status{color:#2385e8}
-:root[data-theme="dark"] .status{color:var(--accent)}
+.status{color:var(--accent)}
 .result{background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:17px;margin-top:10px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .result button{margin-top:9px}
 [hidden]{display:none!important}
@@ -188,12 +176,17 @@ nav button span{white-space:nowrap}
 .request-actions{display:flex;gap:8px;margin-top:10px}
 .request-actions button{flex:1}
 .conversation-row{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:17px;margin-top:10px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.conversation-avatar{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(145deg,#b6e2ff,var(--accent));color:#102a46;font-size:19px;font-weight:800;box-shadow:inset 0 1px 2px white,0 4px 12px rgba(50,130,220,.15)}
+.conversation-avatar{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));color:#102a46;font-size:19px;font-weight:800;box-shadow:inset 0 1px 2px white,0 4px 12px rgba(var(--accent-rgb),.2);overflow:hidden}
+.conversation-avatar img{width:100%;height:100%;object-fit:cover}
 .conversation-info{min-width:0;flex:1}
 .conversation-info strong{display:block;overflow-wrap:anywhere}
 .conversation-info p{margin:4px 0 0;font-size:13px}
 .chat-header{display:flex;align-items:center;gap:10px;margin-bottom:15px}
 .chat-header button{padding:10px 12px}
+.chat-header-avatar{width:48px;height:48px;padding:0;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:20px}
+.chat-header-avatar img{width:100%;height:100%;object-fit:cover}
+.chat-header-title{min-width:0;flex:1}
+.chat-header-title p{margin:4px 0 0}
 .chat-messages{display:flex;flex-direction:column;gap:9px;min-height:180px;max-height:52vh;overflow-y:auto;padding:8px 2px}
 .bubble{max-width:82%;padding:11px 14px;border-radius:17px;background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere;border:1px solid var(--border)}
 .bubble.mine{background:var(--accent);color:#102a46;border-color:rgba(255,255,255,.35)}
@@ -202,7 +195,7 @@ nav button span{white-space:nowrap}
 .chat-compose textarea{flex:1;margin:0}
 .chat-compose button{min-height:48px}
 .ai-heading{display:flex;align-items:center;gap:12px}
-.ai-avatar{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:17px;background:linear-gradient(145deg,#b6e2ff,var(--accent));font-size:24px;flex-shrink:0;box-shadow:inset 0 1px 2px white,0 5px 16px rgba(50,130,220,.2)}
+.ai-avatar{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:17px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));font-size:24px;flex-shrink:0;box-shadow:inset 0 1px 2px white,0 5px 16px rgba(var(--accent-rgb),.2)}
 .ai-messages{display:flex;flex-direction:column;gap:12px;min-height:250px;max-height:55vh;overflow-y:auto;padding:12px 2px}
 .ai-bubble{max-width:88%;padding:13px 15px;border-radius:18px;background:var(--panel2);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;border:1px solid var(--border)}
 .ai-bubble.mine{background:var(--accent);color:#102a46;align-self:flex-end}
@@ -218,18 +211,14 @@ nav button span{white-space:nowrap}
 .theme-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
 .theme-choice{background:var(--panel2);color:var(--text);border:2px solid var(--border);padding:13px 5px;border-radius:17px;display:flex;align-items:center;flex-direction:column;gap:8px;font-size:13px}
 .theme-choice i{width:23px;height:23px}
-.theme-choice.selected{border-color:var(--accent);color:#2385e8}
-:root[data-theme="dark"] .theme-choice.selected{color:var(--accent)}
+.theme-choice.selected{border-color:var(--accent);color:var(--accent)}
 .theme-preview{display:flex;gap:8px;align-items:center;margin-top:8px}
 .theme-preview span{width:18px;height:18px;border-radius:50%;background:var(--accent)}
-.avatar-card{background:linear-gradient(145deg,rgba(190,225,255,.8),rgba(244,250,255,.65));border:1px solid rgba(255,255,255,.85);border-radius:25px;padding:18px;text-align:center;overflow:hidden;box-shadow:inset 0 1px 2px white,0 10px 30px rgba(50,130,210,.12)}
-:root[data-theme="dark"] .avatar-card{background:linear-gradient(145deg,rgba(23,59,96,.9),rgba(18,36,58,.85));border-color:rgba(105,183,255,.25)}
-.avatar-stage{height:310px;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 70%,rgba(85,170,255,.23),transparent 48%),radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.6),transparent 65%)}
-:root[data-theme="dark"] .avatar-stage{background:radial-gradient(ellipse at 50% 70%,rgba(55,135,220,.2),transparent 55%)}
+.avatar-card{background:linear-gradient(145deg,rgba(var(--accent-rgb),.25),var(--panel));border:1px solid rgba(255,255,255,.85);border-radius:25px;padding:18px;text-align:center;overflow:hidden;box-shadow:inset 0 1px 2px white,0 10px 30px rgba(var(--accent-rgb),.15)}
+.avatar-stage{height:310px;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 70%,rgba(var(--accent-rgb),.23),transparent 48%),radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.6),transparent 65%)}
 .avatar-stage:active{cursor:grabbing}
 #avatarCanvas{display:block;width:100%;height:100%;outline:none}
-.avatar-glass-label{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:8px 13px;border-radius:30px;white-space:nowrap;font-size:11px;color:var(--text);background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none}
-:root[data-theme="dark"] .avatar-glass-label{background:rgba(10,25,45,.55);border-color:rgba(105,183,255,.25)}
+.avatar-glass-label{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:8px 13px;border-radius:30px;white-space:nowrap;font-size:11px;color:var(--text);background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(12px);pointer-events:none}
 .avatar-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
 .avatar-controls button{width:100%}
 .avatar-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
@@ -238,19 +227,19 @@ nav button span{white-space:nowrap}
 .avatar-option span{display:block;font-size:22px;margin-bottom:5px}
 .avatar-note{font-size:12px;text-align:center}
 
-/* GROUPES ET FONDS DE CONVERSATION */
-.group-friend-choice{
-display:flex;align-items:center;gap:10px;padding:10px;
-border:1px solid var(--border);border-radius:13px;margin-top:8px;
-background:var(--panel2);cursor:pointer;
-}
+/* GROUPES COMPACTS */
+#groupsPanel{padding:14px 16px}
+.group-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.group-panel-heading h2{margin:0;font-size:17px}
+#openCreateGroup{width:38px;height:38px;padding:0;border-radius:13px;font-size:23px;display:flex;align-items:center;justify-content:center}
+#groupCreateBox{margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:17px;background:rgba(var(--accent-rgb),.07)}
+#groupCreateBox h3{margin:10px 0 5px;font-size:15px}
+#groupList{margin-top:5px}
+.group-friend-choice{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:13px;margin-top:8px;background:var(--panel2);cursor:pointer}
 .group-friend-choice input{width:19px;height:19px;margin:0;flex-shrink:0}
 .group-friend-choice span{font-weight:650}
 .group-wallpapers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
-.wallpaper-choice{
-min-height:70px;border:2px solid var(--border);border-radius:14px;
-color:#172b45;text-shadow:0 1px 2px white;font-weight:800;
-}
+.wallpaper-choice{min-height:70px;border:2px solid var(--border);border-radius:14px;color:#172b45;text-shadow:0 1px 2px white;font-weight:800}
 .wallpaper-choice.selected{outline:3px solid var(--accent);outline-offset:2px}
 .wallpaper-blue{background:linear-gradient(135deg,#d9edff,#68b5ff)}
 .wallpaper-purple{background:linear-gradient(135deg,#eadcff,#a987f4)}
@@ -259,6 +248,8 @@ color:#172b45;text-shadow:0 1px 2px white;font-weight:800;
 .wallpaper-orange{background:linear-gradient(135deg,#ffe9ce,#ffbd80)}
 .wallpaper-night{background:linear-gradient(135deg,#172b55,#536fba);color:white;text-shadow:none}
 .chat-wallpaper-panel{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.group-photo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px;border-radius:16px;background:var(--panel2);border:1px solid var(--border)}
+.group-photo-actions button{flex:1}
 #chatMessages{background-size:cover;background-position:center;background-repeat:no-repeat;transition:background .2s}
 @media(max-width:480px){
 nav{width:calc(100% - 18px);padding:6px}
@@ -318,22 +309,24 @@ nav button i{width:20px;height:20px}
 
 <section id="app" hidden>
 <div id="messages" class="page active">
-<div class="panel"><h1>Messages 💬</h1><p>Bienvenue dans ton espace ChipChat.</p><h2 id="accountInfo"></h2></div>
 <div class="panel">
-<h2>Mes conversations</h2>
+<h2 style="margin-top:0">Mes conversations</h2>
 <input id="conversationSearch" placeholder="Rechercher un ami ou un pseudo..." autocomplete="off">
 <div id="conversationList"><p>Tes amis acceptés apparaîtront ici.</p></div>
 </div>
 
 <div class="panel" id="groupsPanel">
+<div class="group-panel-heading">
 <h2>Mes groupes 👥</h2>
-<p>Crée une conversation avec plusieurs amis.</p>
+<button id="openCreateGroup" aria-label="Créer un groupe" title="Créer un groupe">+</button>
+</div>
+<div id="groupCreateBox" hidden>
 <input id="groupName" maxlength="40" placeholder="Nom de ton groupe">
 <h3>Choisir les amis</h3>
 <div id="groupFriendChoices"><p>Chargement de tes amis...</p></div>
-<div class="actions"><button id="createGroup">Créer mon groupe</button></div>
+<div class="actions"><button id="createGroup">Créer mon groupe</button><button id="cancelCreateGroup" class="secondary">Annuler</button></div>
 <p id="groupStatus" class="status"></p>
-<h3>Mes conversations de groupe</h3>
+</div>
 <div id="groupList"><p>Tu n'as pas encore de groupe.</p></div>
 </div>
 </div>
@@ -359,14 +352,25 @@ nav button i{width:20px;height:20px}
 
 <div id="chat" class="page">
 <div class="panel">
-<div class="chat-header"><button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button><div><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div></div>
+<div class="chat-header">
+<button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button>
+<button id="chatHeaderAvatar" class="chat-header-avatar" aria-label="Paramètres de la conversation">C</button>
+<div class="chat-header-title"><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div>
+</div>
 <div id="chatMessages" class="chat-messages"><p>Chargement des messages...</p></div>
 <div class="chat-compose"><textarea id="messageInput" rows="1" maxlength="4000" placeholder="Écris ton message..."></textarea><button id="sendMessage" aria-label="Envoyer"><i data-lucide="send"></i></button></div>
 <p id="chatStatus" class="status"></p>
 
-<div class="chat-wallpaper-panel">
-<h3>Fond de conversation 🎨</h3>
-<p>Choisis un fond pour personnaliser cette discussion.</p>
+<div class="chat-wallpaper-panel" id="chatAppearancePanel">
+<h3>Personnaliser la conversation 🎨</h3>
+<p>Change le fond de discussion ou la photo du groupe.</p>
+<div id="groupPhotoActions" class="group-photo-actions" hidden>
+<strong>Photo du groupe</strong>
+<button id="chooseGroupAvatar" class="secondary">Choisir une photo</button>
+<button id="removeGroupAvatar" class="secondary">Retirer</button>
+<input id="groupAvatarFile" type="file" accept="image/*" hidden>
+</div>
+<h3>Fond de conversation</h3>
 <div class="group-wallpapers">
 <button class="wallpaper-choice wallpaper-blue" data-wallpaper="linear-gradient(135deg,#d9edff,#68b5ff)">Bleu</button>
 <button class="wallpaper-choice wallpaper-purple" data-wallpaper="linear-gradient(135deg,#eadcff,#a987f4)">Violet</button>
@@ -437,7 +441,7 @@ nav button i{width:20px;height:20px}
 <button class="theme-choice" data-theme-mode="system"><i data-lucide="smartphone"></i><span>Système</span></button>
 </div>
 <p id="themeModeStatus" class="status">Mode système</p>
-<h2>ChipStyle 🎨</h2><p>Choisis une couleur pour personnaliser ton application.</p>
+<h2>ChipStyle 🎨</h2><p>Choisis une couleur pour personnaliser toute ton application.</p>
 <div class="color-grid">
 <button class="color-dot" data-color="#69b7ff" style="background:#69b7ff" aria-label="Bleu clair"></button>
 <button class="color-dot" data-color="#3985ff" style="background:#3985ff" aria-label="Bleu"></button>
@@ -483,7 +487,7 @@ let themeMode="system";
 const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
 function icons(){if(window.lucide)lucide.createIcons()}
 
-/* NAVIGATION ANIMÉE */
+/* NAVIGATION */
 function moveNavIndicator(){
 const nav=$("navigation"),indicator=$("navIndicator"),active=nav?.querySelector("button.active");
 if(!nav||!indicator||!active||nav.hidden)return;
@@ -514,9 +518,15 @@ applyThemeMode(saved,false);
 }
 document.querySelectorAll(".theme-choice").forEach(button=>button.onclick=()=>applyThemeMode(button.dataset.themeMode,true));
 systemTheme.addEventListener?.("change",()=>{if(themeMode==="system")applyThemeMode("system",false)});
+
+/* CHIPSTYLE */
 function applyColor(color){
 if(!/^#[0-9a-fA-F]{6}$/.test(color))return;
+const r=parseInt(color.slice(1,3),16);
+const g=parseInt(color.slice(3,5),16);
+const b=parseInt(color.slice(5,7),16);
 document.documentElement.style.setProperty("--accent",color);
+document.documentElement.style.setProperty("--accent-rgb",`${r},${g},${b}`);
 $("customColor").value=color;
 }
 async function saveColor(color){
@@ -535,7 +545,6 @@ const {data,error}=await db.from("profiles").select("id,username,display_name,th
 if(error){$("profileStatus").textContent="Erreur de chargement : "+error.message;return}
 currentProfile=data;
 const username=data?.username||currentUser.user_metadata?.username||"Pseudo indisponible";
-$("accountInfo").textContent=username;
 $("profileUsername").textContent=username;
 if(data?.theme_color)applyColor(data.theme_color);
 }
@@ -582,21 +591,14 @@ async function loadChipGroups(){
 if(!currentUser)return;
 const list=$("groupList");
 list.textContent="Chargement des groupes...";
-const {data:members,error}=await db.from("conversation_members")
-.select("conversation_id").eq("user_id",currentUser.id);
-if(error){
-list.textContent="Impossible de charger les groupes : "+error.message;
-return;
-}
+const {data:members,error}=await db.from("conversation_members").select("conversation_id").eq("user_id",currentUser.id);
+if(error){list.textContent="Impossible de charger les groupes : "+error.message;return}
 const ids=[...new Set((members||[]).map(m=>m.conversation_id).filter(Boolean))];
 chipGroups=[];
 if(ids.length){
 const {data,error:groupError}=await db.from("conversations")
-.select("id,name,wallpaper,type").eq("type","group").in("id",ids);
-if(groupError){
-list.textContent="Erreur de chargement des groupes : "+groupError.message;
-return;
-}
+.select("id,name,wallpaper,avatar_url,type").eq("type","group").in("id",ids);
+if(groupError){list.textContent="Erreur de chargement des groupes : "+groupError.message;return}
 chipGroups=data||[];
 }
 renderChipGroups();
@@ -615,7 +617,12 @@ row.className="conversation-row";
 row.tabIndex=0;
 row.setAttribute("role","button");
 const avatar=document.createElement("div");
-avatar.className="conversation-avatar";avatar.textContent="👥";
+avatar.className="conversation-avatar";
+if(group.avatar_url){
+const img=document.createElement("img");
+img.src=group.avatar_url;img.alt="Photo du groupe";
+avatar.append(img);
+}else avatar.textContent=(group.name||"G").trim().charAt(0).toUpperCase();
 const info=document.createElement("div");
 info.className="conversation-info";
 const title=document.createElement("strong");
@@ -639,7 +646,7 @@ groupStatus("Création du groupe...");
 try{
 const {data:group,error}=await db.from("conversations").insert({
 type:"group",name,user_a_id:currentUser.id,user_b_id:selected[0]
-}).select("id,name,wallpaper,type").single();
+}).select("id,name,wallpaper,avatar_url,type").single();
 if(error)throw error;
 const members=[currentUser.id,...selected].map(user_id=>({
 conversation_id:group.id,user_id,
@@ -649,6 +656,7 @@ const {error:memberError}=await db.from("conversation_members").insert(members);
 if(memberError)throw memberError;
 $("groupName").value="";
 $("groupFriendChoices").querySelectorAll("input").forEach(input=>input.checked=false);
+$("groupCreateBox").hidden=true;
 groupStatus("Ton groupe a été créé ! 💙");
 await loadChipGroups();
 }catch(error){
@@ -656,11 +664,31 @@ groupStatus("Impossible de créer le groupe : "+(error.message||error));
 }finally{$("createGroup").disabled=false}
 }
 $("createGroup").onclick=createChipGroup;
+$("openCreateGroup").onclick=()=>{
+$("groupCreateBox").hidden=!$("groupCreateBox").hidden;
+if(!$("groupCreateBox").hidden)$("groupName").focus();
+};
+$("cancelCreateGroup").onclick=()=>{$("groupCreateBox").hidden=true};
+
+function setChatHeaderAvatar(name,imageUrl){
+const button=$("chatHeaderAvatar");
+button.replaceChildren();
+if(imageUrl){
+const img=document.createElement("img");
+img.src=imageUrl;img.alt="Photo de conversation";
+button.append(img);
+}else button.textContent=(name||"C").trim().charAt(0).toUpperCase();
+$("groupPhotoActions").hidden=!activeGroup;
+}
+$("chatHeaderAvatar").onclick=()=>{
+$("chatAppearancePanel").scrollIntoView({behavior:"smooth",block:"start"});
+};
 
 async function openChipGroup(group){
 activeGroup=true;activeFriend=null;activeConversation=group;
 $("chatTitle").textContent=group.name||"Groupe ChipChat";
 $("chatSubtitle").textContent="Conversation de groupe 👥";
+setChatHeaderAvatar(group.name,group.avatar_url);
 $("chatMessages").textContent="Ouverture du groupe...";
 $("chatStatus").textContent="";
 showPage("chat");
@@ -671,6 +699,65 @@ messageTimer=setInterval(()=>{
 if($("chat").classList.contains("active"))loadMessages();
 },5000);
 }
+
+/* PHOTO DU GROUPE */
+function compressGroupImage(file){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onerror=()=>reject(new Error("Lecture de la photo impossible."));
+reader.onload=()=>{
+const img=new Image();
+img.onerror=()=>reject(new Error("Image impossible à ouvrir."));
+img.onload=()=>{
+const canvas=document.createElement("canvas");
+const max=420;
+const ratio=Math.min(1,max/Math.max(img.width,img.height));
+canvas.width=Math.round(img.width*ratio);
+canvas.height=Math.round(img.height*ratio);
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+resolve(canvas.toDataURL("image/jpeg",.72));
+};
+img.src=reader.result;
+};
+reader.readAsDataURL(file);
+});
+}
+$("chooseGroupAvatar").onclick=()=>$("groupAvatarFile").click();
+$("groupAvatarFile").onchange=async e=>{
+const file=e.target.files?.[0];
+e.target.value="";
+if(!file||!activeGroup||!activeConversation)return;
+if(!file.type.startsWith("image/")){
+$("wallpaperStatus").textContent="Choisis une image valide.";
+return;
+}
+$("wallpaperStatus").textContent="Préparation de la photo...";
+try{
+const avatarUrl=await compressGroupImage(file);
+const {error}=await db.from("conversations").update({avatar_url:avatarUrl}).eq("id",activeConversation.id);
+if(error)throw error;
+activeConversation.avatar_url=avatarUrl;
+const group=chipGroups.find(g=>g.id===activeConversation.id);
+if(group)group.avatar_url=avatarUrl;
+setChatHeaderAvatar(activeConversation.name,avatarUrl);
+renderChipGroups();
+$("wallpaperStatus").textContent="Photo du groupe mise à jour ! 💙";
+}catch(error){
+$("wallpaperStatus").textContent="Impossible d'enregistrer la photo : "+(error.message||error);
+}
+};
+$("removeGroupAvatar").onclick=async()=>{
+if(!activeGroup||!activeConversation)return;
+const {error}=await db.from("conversations").update({avatar_url:null}).eq("id",activeConversation.id);
+if(error){$("wallpaperStatus").textContent="Impossible de retirer la photo : "+error.message;return}
+activeConversation.avatar_url=null;
+const group=chipGroups.find(g=>g.id===activeConversation.id);
+if(group)group.avatar_url=null;
+setChatHeaderAvatar(activeConversation.name,null);
+renderChipGroups();
+$("wallpaperStatus").textContent="Photo du groupe retirée.";
+};
 
 /* FONDS DE CONVERSATION */
 function applyChatWallpaper(value){
@@ -735,8 +822,7 @@ $("wallpaperStatus").textContent="L'image est trop volumineuse pour être enregi
 return;
 }
 if(activeGroup&&!file){
-const {error}=await db.from("conversations")
-.update({wallpaper}).eq("id",activeConversation.id);
+const {error}=await db.from("conversations").update({wallpaper}).eq("id",activeConversation.id);
 if(error){
 $("wallpaperStatus").textContent="Fond enregistré sur cet appareil, mais synchronisation impossible : "+error.message;
 }else{
@@ -747,9 +833,7 @@ if(group)group.wallpaper=wallpaper;
 }
 applyChatWallpaper(wallpaper);
 updateWallpaperSelection(wallpaper);
-$("wallpaperStatus").textContent=file
-?"Photo appliquée sur cet appareil ! 💙"
-:"Fond de conversation appliqué ! 💙";
+$("wallpaperStatus").textContent=file?"Photo appliquée sur cet appareil ! 💙":"Fond de conversation appliqué ! 💙";
 }
 async function resetChatWallpaper(){
 if(!activeConversation||!currentUser)return;
@@ -886,13 +970,10 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.setClearColor(0x000000,0);
 scene.add(new THREE.AmbientLight(0xffffff,2.1));
 const keyLight=new THREE.DirectionalLight(0xffffff,2.5);
-keyLight.position.set(-3,5,5);
-scene.add(keyLight);
+keyLight.position.set(-3,5,5);scene.add(keyLight);
 const blueLight=new THREE.PointLight(0x65b9ff,1.5,12);
-blueLight.position.set(3,1,3);
-scene.add(blueLight);
-const group=new THREE.Group();
-scene.add(group);
+blueLight.position.set(3,1,3);scene.add(blueLight);
+const group=new THREE.Group();scene.add(group);
 const parts={skin:[],hair:[],outfit:[],glasses:[],cap:[],eyes:[],mouth:[],group,renderer,scene,camera};
 const skinMat=makeMaterial(avatarSettings.skin),hairMat=makeMaterial(avatarSettings.hair),outfitMat=makeMaterial(avatarSettings.outfit);
 const darkMat=makeMaterial("#263548");
@@ -995,8 +1076,7 @@ avatar3D.renderer.render(avatar3D.scene,avatar3D.camera);
 avatarAnimationFrame=requestAnimationFrame(animate3DAvatar);
 }
 function buildAvatarOptions(containerId,type,options){
-const box=$(containerId);
-box.replaceChildren();
+const box=$(containerId);box.replaceChildren();
 options.forEach(item=>{
 const button=document.createElement("button");
 button.className="avatar-option";
@@ -1029,10 +1109,6 @@ buildAvatarOptions("accessoryOptions","accessory",[
 ]);
 }
 $("headerAvatar").onclick=()=>showPage("avatar");
-$("headerAvatar").addEventListener("pointerdown",()=>{
-const button=$("headerAvatar");
-button.classList.remove("is-touched");void button.offsetWidth;button.classList.add("is-touched");
-});
 $("backFromAvatar").onclick=()=>showPage("messages");
 $("dressAvatar").onclick=()=>{
 $("avatarEditor").hidden=!$("avatarEditor").hidden;
@@ -1064,6 +1140,7 @@ activeGroup=false;
 activeFriend=friend;
 $("chatTitle").textContent=profileName(friend);
 $("chatSubtitle").textContent="Conversation ChipChat";
+setChatHeaderAvatar(profileName(friend),null);
 $("chatMessages").textContent="Ouverture de la conversation...";
 $("chatStatus").textContent="";
 showPage("chat");
