@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,69 +10,18 @@
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-
 <style>
-:root{
---accent:#69b7ff;
---accent-rgb:105,183,255;
---bg:#edf6ff;
---panel:rgba(255,255,255,.72);
---panel2:rgba(224,241,255,.68);
---text:#172b45;
---muted:#70849d;
---border:rgba(132,190,235,.38);
-color-scheme:light;
-}
-:root[data-theme="dark"]{
---bg:#071426;
---panel:rgba(18,36,58,.76);
---panel2:rgba(35,62,91,.68);
---text:#f4f8ff;
---muted:#a9bdd5;
---border:rgba(var(--accent-rgb),.23);
-color-scheme:dark;
-}
+:root{--accent:#69b7ff;--accent-rgb:105,183,255;--bg:#edf6ff;--panel:rgba(255,255,255,.72);--panel2:rgba(224,241,255,.68);--text:#172b45;--muted:#70849d;--border:rgba(132,190,235,.38);color-scheme:light}
+:root[data-theme="dark"]{--bg:#071426;--panel:rgba(18,36,58,.76);--panel2:rgba(35,62,91,.68);--text:#f4f8ff;--muted:#a9bdd5;--border:rgba(var(--accent-rgb),.23);color-scheme:dark}
 *{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;color:var(--text);
-font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
-background:
-radial-gradient(ellipse at 10% 0%,rgba(var(--accent-rgb),.28),transparent 40%),
-radial-gradient(ellipse at 90% 30%,rgba(var(--accent-rgb),.19),transparent 42%),
-radial-gradient(ellipse at 50% 100%,rgba(var(--accent-rgb),.13),transparent 45%),var(--bg);
-transition:background .3s,color .3s;
-}
-header{
-position:sticky;top:0;z-index:4;padding:13px 18px;
-display:flex;justify-content:space-between;align-items:center;
-background:rgba(var(--accent-rgb),.12);
-border-bottom:1px solid rgba(255,255,255,.65);
-backdrop-filter:blur(30px) saturate(180%);
--webkit-backdrop-filter:blur(30px) saturate(180%);
-box-shadow:0 5px 25px rgba(var(--accent-rgb),.12);
-}
+body{margin:0;min-height:100vh;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:radial-gradient(ellipse at 10% 0%,rgba(var(--accent-rgb),.28),transparent 40%),radial-gradient(ellipse at 90% 30%,rgba(var(--accent-rgb),.19),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(var(--accent-rgb),.13),transparent 45%),var(--bg);transition:background .3s,color .3s}
+header{position:sticky;top:0;z-index:4;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;background:rgba(var(--accent-rgb),.12);border-bottom:1px solid rgba(255,255,255,.65);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:0 5px 25px rgba(var(--accent-rgb),.12)}
 :root[data-theme="dark"] header{background:rgba(var(--accent-rgb),.09);border-color:var(--border)}
-.logo{font-size:26px;font-weight:850;letter-spacing:-1px}
-.logo span{color:var(--accent)}
+.logo{font-size:26px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--accent)}
 .header-actions{display:flex;align-items:center;gap:9px}
-.header-avatar{
---mini-skin:#e9b995;--mini-hair:#38271f;--mini-outfit:#3985ff;
-position:relative;width:58px;height:58px;flex-shrink:0;padding:0;
-border-radius:50%;overflow:hidden;isolation:isolate;
-background:radial-gradient(circle at 30% 15%,rgba(255,255,255,.98),transparent 32%),linear-gradient(145deg,rgba(210,240,255,.95),var(--accent) 55%,rgba(var(--accent-rgb),.8));
-border:1px solid rgba(255,255,255,.95);
-box-shadow:0 7px 22px rgba(var(--accent-rgb),.3),inset 0 2px 5px rgba(255,255,255,.95),inset 0 -5px 12px rgba(30,100,190,.18);
-cursor:pointer;animation:headerFloat 3s ease-in-out infinite;
-}
-.header-avatar::before{
-content:"";position:absolute;z-index:5;top:5px;left:8px;width:23px;height:9px;
-border-radius:50%;background:rgba(255,255,255,.72);
-transform:rotate(-30deg);filter:blur(1px);pointer-events:none;
-}
-.header-avatar::after{
-content:"";position:absolute;z-index:5;right:7px;bottom:8px;width:7px;height:7px;
-border-radius:50%;background:#fff;box-shadow:0 0 9px white;opacity:.8;pointer-events:none;
-}
+.header-avatar{--mini-skin:#e9b995;--mini-hair:#38271f;--mini-outfit:#3985ff;position:relative;width:58px;height:58px;flex-shrink:0;padding:0;border-radius:50%;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 30% 15%,rgba(255,255,255,.98),transparent 32%),linear-gradient(145deg,rgba(210,240,255,.95),var(--accent) 55%,rgba(var(--accent-rgb),.8));border:1px solid rgba(255,255,255,.95);box-shadow:0 7px 22px rgba(var(--accent-rgb),.3),inset 0 2px 5px rgba(255,255,255,.95),inset 0 -5px 12px rgba(30,100,190,.18);cursor:pointer;animation:headerFloat 3s ease-in-out infinite}
+.header-avatar::before{content:"";position:absolute;z-index:5;top:5px;left:8px;width:23px;height:9px;border-radius:50%;background:rgba(255,255,255,.72);transform:rotate(-30deg);filter:blur(1px);pointer-events:none}
+.header-avatar::after{content:"";position:absolute;z-index:5;right:7px;bottom:8px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 9px white;opacity:.8;pointer-events:none}
 .header-avatar-person{position:absolute;inset:0;display:block;animation:miniPersonFloat 2.8s ease-in-out infinite;transform-origin:50% 80%}
 .header-avatar-body{position:absolute;z-index:1;width:43px;height:28px;left:7px;bottom:-5px;border-radius:20px 20px 0 0;background:var(--mini-outfit);border:1px solid rgba(255,255,255,.4)}
 .header-avatar-neck{position:absolute;z-index:2;width:11px;height:11px;left:23px;top:34px;background:var(--mini-skin)}
@@ -84,183 +34,90 @@ border-radius:50%;background:#fff;box-shadow:0 0 9px white;opacity:.8;pointer-ev
 @keyframes miniPersonFloat{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
 @keyframes miniBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
 main{max-width:720px;margin:auto;padding:16px 16px 125px}
-.panel{
-position:relative;
-background:linear-gradient(145deg,rgba(var(--accent-rgb),.10),var(--panel));
-border:1px solid var(--border);
-border-radius:26px;padding:20px;margin-bottom:16px;
-box-shadow:0 12px 35px rgba(var(--accent-rgb),.12),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.12);
-backdrop-filter:blur(26px) saturate(165%);
--webkit-backdrop-filter:blur(26px) saturate(165%);
-overflow:hidden;
-}
+.panel{position:relative;background:linear-gradient(145deg,rgba(var(--accent-rgb),.10),var(--panel));border:1px solid var(--border);border-radius:26px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px rgba(var(--accent-rgb),.12),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.12);backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);overflow:hidden}
 .panel::before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);pointer-events:none}
-h1{font-size:26px}h2{font-size:20px}
-p{color:var(--muted);line-height:1.5}
-input,textarea,select{
-width:100%;padding:14px;margin:8px 0;
-background:rgba(var(--accent-rgb),.09);
-border:1px solid var(--border);color:var(--text);
-border-radius:16px;font-size:16px;
-backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-}
+h1{font-size:26px}h2{font-size:20px}p{color:var(--muted);line-height:1.5}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;background:rgba(var(--accent-rgb),.09);border:1px solid var(--border);color:var(--text);border-radius:16px;font-size:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 :root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:rgba(var(--accent-rgb),.10)}
-textarea{resize:vertical;min-height:48px}
-input[type=color]{height:55px;padding:5px}
-button{
-border:1px solid rgba(255,255,255,.65);border-radius:17px;padding:13px 15px;
-background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));
-color:#102a46;font-weight:750;cursor:pointer;
-box-shadow:0 5px 15px rgba(var(--accent-rgb),.2),inset 0 1px 1px rgba(255,255,255,.8);
-transition:transform .2s,opacity .2s,box-shadow .2s,background .2s;
-}
-button:active{transform:scale(.96)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{
-background:rgba(var(--accent-rgb),.10);color:var(--text);
-border:1px solid var(--border);
-box-shadow:inset 0 1px 1px rgba(255,255,255,.55);
-backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-}
-.danger{background:#a83245;color:white}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions button{flex:1}
-.page{display:none}
-.page.active{display:block;animation:pageAppear .25s ease}
+textarea{resize:vertical;min-height:48px}input[type=color]{height:55px;padding:5px}
+button{border:1px solid rgba(255,255,255,.65);border-radius:17px;padding:13px 15px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));color:#102a46;font-weight:750;cursor:pointer;box-shadow:0 5px 15px rgba(var(--accent-rgb),.2),inset 0 1px 1px rgba(255,255,255,.8);transition:transform .2s,opacity .2s,box-shadow .2s,background .2s}
+button:active{transform:scale(.96)}button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:rgba(var(--accent-rgb),.10);color:var(--text);border:1px solid var(--border);box-shadow:inset 0 1px 1px rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.danger{background:#a83245;color:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+.page{display:none}.page.active{display:block;animation:pageAppear .25s ease}
 @keyframes pageAppear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-nav{
-position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-z-index:10;width:min(690px,calc(100% - 24px));display:flex;align-items:center;
-justify-content:space-around;gap:2px;padding:7px;border-radius:27px;
-background:rgba(var(--accent-rgb),.14);
-border:1px solid rgba(255,255,255,.82);
-box-shadow:0 12px 38px rgba(var(--accent-rgb),.2),inset 0 1px 1px rgba(255,255,255,.95);
-backdrop-filter:blur(32px) saturate(190%);
--webkit-backdrop-filter:blur(32px) saturate(190%);overflow:hidden;
-}
+nav{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10;width:min(690px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:2px;padding:7px;border-radius:27px;background:rgba(var(--accent-rgb),.14);border:1px solid rgba(255,255,255,.82);box-shadow:0 12px 38px rgba(var(--accent-rgb),.2),inset 0 1px 1px rgba(255,255,255,.95);backdrop-filter:blur(32px) saturate(190%);-webkit-backdrop-filter:blur(32px) saturate(190%);overflow:hidden}
 :root[data-theme="dark"] nav{background:rgba(var(--accent-rgb),.12);border-color:var(--border)}
 nav::after{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);pointer-events:none}
-#navIndicator{
-position:absolute;top:6px;bottom:6px;left:7px;width:0;border-radius:21px;
-background:linear-gradient(145deg,rgba(var(--accent-rgb),.55),rgba(var(--accent-rgb),.25));
-border:1px solid rgba(255,255,255,.78);
-box-shadow:0 3px 12px rgba(var(--accent-rgb),.2),inset 0 1px 2px rgba(255,255,255,.85);
-transition:transform .38s cubic-bezier(.22,.8,.25,1),width .25s ease;pointer-events:none;z-index:0;
-}
-nav button{
-position:relative;z-index:1;flex:1;min-width:0;padding:9px 2px;
-display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;
-background:transparent;color:var(--muted);border:1px solid transparent;
-border-radius:20px;font-size:10px;font-weight:650;box-shadow:none;
-}
+#navIndicator{position:absolute;top:6px;bottom:6px;left:7px;width:0;border-radius:21px;background:linear-gradient(145deg,rgba(var(--accent-rgb),.55),rgba(var(--accent-rgb),.25));border:1px solid rgba(255,255,255,.78);box-shadow:0 3px 12px rgba(var(--accent-rgb),.2),inset 0 1px 2px rgba(255,255,255,.85);transition:transform .38s cubic-bezier(.22,.8,.25,1),width .25s ease;pointer-events:none;z-index:0}
+nav button{position:relative;z-index:1;flex:1;min-width:0;padding:9px 2px;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:20px;font-size:10px;font-weight:650;box-shadow:none}
 nav button.active{color:var(--accent);background:transparent;border-color:transparent}
-nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}
-nav button.active i{transform:translateY(-2px) scale(1.08)}
-nav button span{white-space:nowrap}
-.status{color:var(--accent)}
-.result{background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:17px;margin-top:10px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.result button{margin-top:9px}
+nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}nav button.active i{transform:translateY(-2px) scale(1.08)}nav button span{white-space:nowrap}
+.status{color:var(--accent)}.result{background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:17px;margin-top:10px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.result button{margin-top:9px}
 [hidden]{display:none!important}
 .camera-box{position:relative;overflow:hidden;border-radius:22px;background:#000;min-height:260px}
 #cameraVideo{display:block;width:100%;min-height:260px;max-height:65vh;object-fit:cover;background:#000}
-.camera-controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
-.camera-controls button{min-width:48px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px}
-.qr-toast{position:absolute;top:12px;left:12px;right:12px;padding:13px;border-radius:16px;background:white;color:#17243a;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:2}
-.qr-toast span{font-size:13px;font-weight:650}
-.qr-toast button{padding:9px 12px}
-#qrCode{background:white;padding:12px;width:fit-content;margin:15px auto;border-radius:12px}
-#qrCode img,#qrCode canvas{display:block;max-width:100%}
+.camera-controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.camera-controls button{min-width:48px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px}
+.qr-toast{position:absolute;top:12px;left:12px;right:12px;padding:13px;border-radius:16px;background:white;color:#17243a;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:2}.qr-toast span{font-size:13px;font-weight:650}.qr-toast button{padding:9px 12px}
+#qrCode{background:white;padding:12px;width:fit-content;margin:15px auto;border-radius:12px}#qrCode img,#qrCode canvas{display:block;max-width:100%}
 #photoPreview{display:block;width:100%;max-height:55vh;object-fit:contain;border-radius:16px;margin-top:14px}
-.color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.color-dot{height:42px;border-radius:14px;border:2px solid var(--border);padding:0}
-.request-actions{display:flex;gap:8px;margin-top:10px}
-.request-actions button{flex:1}
+.color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.color-dot{height:42px;border-radius:14px;border:2px solid var(--border);padding:0}
+.request-actions{display:flex;gap:8px;margin-top:10px}.request-actions button{flex:1}
 .conversation-row{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:17px;margin-top:10px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .conversation-avatar{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));color:#102a46;font-size:19px;font-weight:800;box-shadow:inset 0 1px 2px white,0 4px 12px rgba(var(--accent-rgb),.2);overflow:hidden}
-.conversation-avatar img{width:100%;height:100%;object-fit:cover}
-.conversation-info{min-width:0;flex:1}
-.conversation-info strong{display:block;overflow-wrap:anywhere}
-.conversation-info p{margin:4px 0 0;font-size:13px}
-.chat-header{display:flex;align-items:center;gap:10px;margin-bottom:15px}
-.chat-header button{padding:10px 12px}
+.conversation-avatar img{width:100%;height:100%;object-fit:cover}.conversation-info{min-width:0;flex:1}.conversation-info strong{display:block;overflow-wrap:anywhere}.conversation-info p{margin:4px 0 0;font-size:13px}
+.chat-header{display:flex;align-items:center;gap:10px;margin-bottom:15px}.chat-header button{padding:10px 12px}
 .chat-header-avatar{width:48px;height:48px;padding:0;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:20px}
-.chat-header-avatar img{width:100%;height:100%;object-fit:cover}
-.chat-header-title{min-width:0;flex:1}
-.chat-header-title p{margin:4px 0 0}
+.chat-header-avatar img{width:100%;height:100%;object-fit:cover}.chat-header-title{min-width:0;flex:1}.chat-header-title p{margin:4px 0 0}
 .chat-messages{display:flex;flex-direction:column;gap:9px;min-height:180px;max-height:52vh;overflow-y:auto;padding:8px 2px}
 .bubble{max-width:82%;padding:11px 14px;border-radius:17px;background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere;border:1px solid var(--border)}
-.bubble.mine{background:var(--accent);color:#102a46;border-color:rgba(255,255,255,.35)}
+.bubble.mine{background:var(--accent);color:#102a46;border-color:rgba(255,255,255,.35);align-self:flex-end}
+.bubble-sender{display:block;font-size:12px;font-weight:800;margin-bottom:5px;color:var(--text)}
+.bubble.mine .bubble-sender{color:#102a46}
 .bubble small{display:block;font-size:11px;opacity:.75;margin-top:5px}
-.chat-compose{display:flex;gap:8px;align-items:center;margin-top:12px}
-.chat-compose textarea{flex:1;margin:0}
-.chat-compose button{min-height:48px}
-.ai-heading{display:flex;align-items:center;gap:12px}
-.ai-avatar{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:17px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));font-size:24px;flex-shrink:0;box-shadow:inset 0 1px 2px white,0 5px 16px rgba(var(--accent-rgb),.2)}
+.chat-compose{display:flex;gap:8px;align-items:center;margin-top:12px}.chat-compose textarea{flex:1;margin:0}.chat-compose button{min-height:48px}
+.ai-heading{display:flex;align-items:center;gap:12px}.ai-avatar{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:17px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));font-size:24px;flex-shrink:0;box-shadow:inset 0 1px 2px white,0 5px 16px rgba(var(--accent-rgb),.2)}
 .ai-messages{display:flex;flex-direction:column;gap:12px;min-height:250px;max-height:55vh;overflow-y:auto;padding:12px 2px}
 .ai-bubble{max-width:88%;padding:13px 15px;border-radius:18px;background:var(--panel2);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;border:1px solid var(--border)}
-.ai-bubble.mine{background:var(--accent);color:#102a46;align-self:flex-end}
-.ai-bubble small{display:block;font-size:11px;opacity:.75;margin-top:6px}
-.ai-compose{display:flex;gap:8px;align-items:center;margin-top:12px}
-.ai-compose textarea{flex:1;margin:0;min-height:48px;max-height:130px}
-.ai-compose button{min-width:50px;min-height:48px}
-.ai-welcome{padding:15px;border:1px solid var(--border);border-radius:17px;background:var(--panel2);margin-bottom:8px}
-.ai-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.ai-tools button{flex:1}
-.ai-progress{height:7px;background:var(--bg);border-radius:10px;overflow:hidden;margin-top:10px}
-.ai-progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
-.theme-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
-.theme-choice{background:var(--panel2);color:var(--text);border:2px solid var(--border);padding:13px 5px;border-radius:17px;display:flex;align-items:center;flex-direction:column;gap:8px;font-size:13px}
-.theme-choice i{width:23px;height:23px}
-.theme-choice.selected{border-color:var(--accent);color:var(--accent)}
-.theme-preview{display:flex;gap:8px;align-items:center;margin-top:8px}
-.theme-preview span{width:18px;height:18px;border-radius:50%;background:var(--accent)}
+.ai-bubble.mine{background:var(--accent);color:#102a46;align-self:flex-end}.ai-bubble small{display:block;font-size:11px;opacity:.75;margin-top:6px}
+.ai-compose{display:flex;gap:8px;align-items:center;margin-top:12px}.ai-compose textarea{flex:1;margin:0;min-height:48px;max-height:130px}.ai-compose button{min-width:50px;min-height:48px}
+.ai-welcome{padding:15px;border:1px solid var(--border);border-radius:17px;background:var(--panel2);margin-bottom:8px}.ai-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ai-tools button{flex:1}
+.ai-progress{height:7px;background:var(--bg);border-radius:10px;overflow:hidden;margin-top:10px}.ai-progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
+.theme-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.theme-choice{background:var(--panel2);color:var(--text);border:2px solid var(--border);padding:13px 5px;border-radius:17px;display:flex;align-items:center;flex-direction:column;gap:8px;font-size:13px}
+.theme-choice i{width:23px;height:23px}.theme-choice.selected{border-color:var(--accent);color:var(--accent)}
 .avatar-card{background:linear-gradient(145deg,rgba(var(--accent-rgb),.25),var(--panel));border:1px solid rgba(255,255,255,.85);border-radius:25px;padding:18px;text-align:center;overflow:hidden;box-shadow:inset 0 1px 2px white,0 10px 30px rgba(var(--accent-rgb),.15)}
 .avatar-stage{height:310px;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 70%,rgba(var(--accent-rgb),.23),transparent 48%),radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.6),transparent 65%)}
-.avatar-stage:active{cursor:grabbing}
-#avatarCanvas{display:block;width:100%;height:100%;outline:none}
+.avatar-stage:active{cursor:grabbing}#avatarCanvas{display:block;width:100%;height:100%;outline:none}
 .avatar-glass-label{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:8px 13px;border-radius:30px;white-space:nowrap;font-size:11px;color:var(--text);background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(12px);pointer-events:none}
-.avatar-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.avatar-controls button{width:100%}
-.avatar-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
-.avatar-option{padding:12px 5px;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:13px}
-.avatar-option.selected{border:2px solid var(--accent)}
-.avatar-option span{display:block;font-size:22px;margin-bottom:5px}
-.avatar-note{font-size:12px;text-align:center}
-
-/* GROUPES COMPACTS */
-#groupsPanel{padding:14px 16px}
-.group-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.group-panel-heading h2{margin:0;font-size:17px}
+.avatar-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.avatar-controls button{width:100%}
+.avatar-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.avatar-option{padding:12px 5px;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:13px}
+.avatar-option.selected{border:2px solid var(--accent)}.avatar-option span{display:block;font-size:22px;margin-bottom:5px}.avatar-note{font-size:12px;text-align:center}
+#groupsPanel{padding:14px 16px}.group-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.group-panel-heading h2{margin:0;font-size:17px}
 #openCreateGroup{width:38px;height:38px;padding:0;border-radius:13px;font-size:23px;display:flex;align-items:center;justify-content:center}
 #groupCreateBox{margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:17px;background:rgba(var(--accent-rgb),.07)}
-#groupCreateBox h3{margin:10px 0 5px;font-size:15px}
-#groupList{margin-top:5px}
+#groupCreateBox h3{margin:10px 0 5px;font-size:15px}#groupList{margin-top:5px}
 .group-friend-choice{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:13px;margin-top:8px;background:var(--panel2);cursor:pointer}
-.group-friend-choice input{width:19px;height:19px;margin:0;flex-shrink:0}
-.group-friend-choice span{font-weight:650}
+.group-friend-choice input{width:19px;height:19px;margin:0;flex-shrink:0}.group-friend-choice span{font-weight:650}
 .group-wallpapers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
 .wallpaper-choice{min-height:70px;border:2px solid var(--border);border-radius:14px;color:#172b45;text-shadow:0 1px 2px white;font-weight:800}
 .wallpaper-choice.selected{outline:3px solid var(--accent);outline-offset:2px}
-.wallpaper-blue{background:linear-gradient(135deg,#d9edff,#68b5ff)}
-.wallpaper-purple{background:linear-gradient(135deg,#eadcff,#a987f4)}
-.wallpaper-pink{background:linear-gradient(135deg,#ffe0ed,#ff9fc5)}
-.wallpaper-green{background:linear-gradient(135deg,#d5f8e8,#80d9b2)}
-.wallpaper-orange{background:linear-gradient(135deg,#ffe9ce,#ffbd80)}
-.wallpaper-night{background:linear-gradient(135deg,#172b55,#536fba);color:white;text-shadow:none}
+.wallpaper-blue{background:linear-gradient(135deg,#d9edff,#68b5ff)}.wallpaper-purple{background:linear-gradient(135deg,#eadcff,#a987f4)}
+.wallpaper-pink{background:linear-gradient(135deg,#ffe0ed,#ff9fc5)}.wallpaper-green{background:linear-gradient(135deg,#d5f8e8,#80d9b2)}
+.wallpaper-orange{background:linear-gradient(135deg,#ffe9ce,#ffbd80)}.wallpaper-night{background:linear-gradient(135deg,#172b55,#536fba);color:white;text-shadow:none}
 .chat-wallpaper-panel{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
 .group-photo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px;border-radius:16px;background:var(--panel2);border:1px solid var(--border)}
 .group-photo-actions button{flex:1}
 #chatMessages{background-size:cover;background-position:center;background-repeat:no-repeat;transition:background .2s}
-@media(max-width:480px){
-nav{width:calc(100% - 18px);padding:6px}
-nav button{font-size:9px}
-nav button i{width:20px;height:20px}
-.color-grid{grid-template-columns:repeat(3,1fr)}
-.theme-options{gap:6px}
-.avatar-stage{height:275px}
-.header-avatar{width:54px;height:54px}
-.group-wallpapers{gap:6px}
-}
+#chatAppearancePanel{display:none}
+#chatAppearancePanel.open{display:block;animation:pageAppear .2s ease}
+.crop-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+.crop-card{width:min(440px,100%);background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:24px;padding:18px;backdrop-filter:blur(25px)}
+.crop-stage{height:300px;position:relative;overflow:hidden;border-radius:18px;background:#101820;touch-action:none;margin:12px 0}
+#cropImage{position:absolute;max-width:none;max-height:none;user-select:none;touch-action:none}
+.crop-circle{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 0 49%,rgba(0,0,0,.55) 50% 100%)}
+.crop-circle::after{content:"";position:absolute;width:min(75vw,260px);height:min(75vw,260px);max-height:260px;max-width:260px;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.crop-actions{display:flex;gap:8px}.crop-actions button{flex:1}
+@media(max-width:480px){nav{width:calc(100% - 18px);padding:6px}nav button{font-size:9px}nav button i{width:20px;height:20px}.color-grid{grid-template-columns:repeat(3,1fr)}.theme-options{gap:6px}.avatar-stage{height:275px}.header-avatar{width:54px;height:54px}.group-wallpapers{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -269,209 +126,56 @@ nav button i{width:20px;height:20px}
 <div class="logo">Chip<span>Chat</span></div>
 <div class="header-actions">
 <button id="headerAvatar" class="header-avatar" aria-label="Ouvrir mon ChipAvatar" hidden>
-<span class="header-avatar-person">
-<span class="header-avatar-body"></span><span class="header-avatar-neck"></span>
-<span class="header-avatar-head"><span class="header-avatar-eyes"></span><span class="header-avatar-smile"></span></span>
-<span class="header-avatar-hair"></span>
-</span>
+<span class="header-avatar-person"><span class="header-avatar-body"></span><span class="header-avatar-neck"></span><span class="header-avatar-head"><span class="header-avatar-eyes"></span><span class="header-avatar-smile"></span></span><span class="header-avatar-hair"></span></span>
 </button>
 <button id="logout" class="secondary" hidden aria-label="Déconnexion"><i data-lucide="log-out"></i></button>
 </div>
 </header>
-
 <main>
 <section id="auth" class="panel">
-<h1>Bienvenue sur ChipChat 💙</h1>
-<p>Discute, partage et retrouve tes amis.</p>
-<div class="actions">
-<button id="showSignup">Créer un compte</button>
-<button id="showLogin" class="secondary">Connexion</button>
-</div>
-<div id="signupView">
-<h2 id="authTitle">Créer mon compte</h2>
-<div id="usernameField">
-<h2>Choisis ton pseudo</h2>
-<input id="username" placeholder="Ton pseudo" maxlength="24" autocomplete="username">
-</div>
-<input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email">
-<input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password">
-<div class="actions"><button id="signup">Créer mon compte</button></div>
-</div>
-<div id="loginView" hidden>
-<h2>Connexion</h2>
-<p>Ravi de te retrouver sur ChipChat 💙</p>
-<input id="emailLogin" type="email" placeholder="Adresse e-mail" autocomplete="email">
-<input id="passwordLogin" type="password" placeholder="Mot de passe" autocomplete="current-password">
-<div class="actions"><button id="login">Me connecter</button></div>
-</div>
+<h1>Bienvenue sur ChipChat 💙</h1><p>Discute, partage et retrouve tes amis.</p>
+<div class="actions"><button id="showSignup">Créer un compte</button><button id="showLogin" class="secondary">Connexion</button></div>
+<div id="signupView"><h2 id="authTitle">Créer mon compte</h2><div id="usernameField"><h2>Choisis ton pseudo</h2><input id="username" placeholder="Ton pseudo" maxlength="24" autocomplete="username"></div><input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email"><input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password"><div class="actions"><button id="signup">Créer mon compte</button></div></div>
+<div id="loginView" hidden><h2>Connexion</h2><p>Ravi de te retrouver sur ChipChat 💙</p><input id="emailLogin" type="email" placeholder="Adresse e-mail" autocomplete="email"><input id="passwordLogin" type="password" placeholder="Mot de passe" autocomplete="current-password"><div class="actions"><button id="login">Me connecter</button></div></div>
 <p id="status" class="status"></p>
 </section>
-
 <section id="app" hidden>
 <div id="messages" class="page active">
-<div class="panel">
-<h2 style="margin-top:0">Mes conversations</h2>
-<input id="conversationSearch" placeholder="Rechercher un ami ou un pseudo..." autocomplete="off">
-<div id="conversationList"><p>Tes amis acceptés apparaîtront ici.</p></div>
+<div class="panel"><h2 style="margin-top:0">Mes conversations</h2><input id="conversationSearch" placeholder="Rechercher un ami ou un pseudo..." autocomplete="off"><div id="conversationList"><p>Tes amis acceptés apparaîtront ici.</p></div></div>
+<div class="panel" id="groupsPanel"><div class="group-panel-heading"><h2>Mes groupes 👥</h2><button id="openCreateGroup" aria-label="Créer un groupe" title="Créer un groupe">+</button></div>
+<div id="groupCreateBox" hidden><input id="groupName" maxlength="40" placeholder="Nom de ton groupe"><h3>Choisir les amis</h3><div id="groupFriendChoices"><p>Chargement de tes amis...</p></div><div class="actions"><button id="createGroup">Créer mon groupe</button><button id="cancelCreateGroup" class="secondary">Annuler</button></div><p id="groupStatus" class="status"></p></div><div id="groupList"><p>Tu n'as pas encore de groupe.</p></div></div>
 </div>
-
-<div class="panel" id="groupsPanel">
-<div class="group-panel-heading">
-<h2>Mes groupes 👥</h2>
-<button id="openCreateGroup" aria-label="Créer un groupe" title="Créer un groupe">+</button>
-</div>
-<div id="groupCreateBox" hidden>
-<input id="groupName" maxlength="40" placeholder="Nom de ton groupe">
-<h3>Choisir les amis</h3>
-<div id="groupFriendChoices"><p>Chargement de tes amis...</p></div>
-<div class="actions"><button id="createGroup">Créer mon groupe</button><button id="cancelCreateGroup" class="secondary">Annuler</button></div>
-<p id="groupStatus" class="status"></p>
-</div>
-<div id="groupList"><p>Tu n'as pas encore de groupe.</p></div>
-</div>
-</div>
-
-<div id="avatar" class="page">
-<div class="panel">
+<div id="avatar" class="page"><div class="panel">
 <div class="chat-header"><button id="backFromAvatar" class="secondary"><i data-lucide="arrow-left"></i></button><div><h1 style="margin:0">Mon ChipAvatar ✨</h1><p style="margin:4px 0">Ton personnage, ton style.</p></div></div>
-<div class="avatar-card">
-<div class="avatar-stage" id="avatarStage" aria-label="Fais glisser pour faire tourner ton avatar"><canvas id="avatarCanvas"></canvas><div class="avatar-glass-label">↔ Fais glisser pour tourner ton avatar</div></div>
-<strong>Découvre ton avatar en trois dimensions.</strong><p class="avatar-note">Rotation à 360° avec ton doigt.</p>
-</div>
+<div class="avatar-card"><div class="avatar-stage" id="avatarStage" aria-label="Fais glisser pour faire tourner ton avatar"><canvas id="avatarCanvas"></canvas><div class="avatar-glass-label">↔ Fais glisser pour tourner ton avatar</div></div><strong>Découvre ton avatar en trois dimensions.</strong><p class="avatar-note">Rotation à 360° avec ton doigt.</p></div>
 <div class="avatar-controls"><button id="dressAvatar"><i data-lucide="shirt"></i> Habiller mon avatar</button><button id="resetAvatar" class="secondary"><i data-lucide="rotate-ccw"></i> Réinitialiser</button></div>
-<div id="avatarEditor" hidden>
-<h2>Personnalisation 🎨</h2><p>Choisis l'apparence de ton ChipAvatar.</p>
-<h3>Teint</h3><div class="avatar-options" id="skinOptions"></div>
-<h3>Cheveux</h3><div class="avatar-options" id="hairOptions"></div>
-<h3>Tenue</h3><div class="avatar-options" id="outfitOptions"></div>
-<h3>Accessoires</h3><div class="avatar-options" id="accessoryOptions"></div>
-<p id="avatarStatus" class="status"></p>
-</div>
-</div>
-</div>
-
-<div id="chat" class="page">
-<div class="panel">
-<div class="chat-header">
-<button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button>
-<button id="chatHeaderAvatar" class="chat-header-avatar" aria-label="Paramètres de la conversation">C</button>
-<div class="chat-header-title"><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div>
-</div>
+<div id="avatarEditor" hidden><h2>Personnalisation 🎨</h2><p>Choisis l'apparence de ton ChipAvatar.</p><h3>Teint</h3><div class="avatar-options" id="skinOptions"></div><h3>Cheveux</h3><div class="avatar-options" id="hairOptions"></div><h3>Tenue</h3><div class="avatar-options" id="outfitOptions"></div><h3>Accessoires</h3><div class="avatar-options" id="accessoryOptions"></div><p id="avatarStatus" class="status"></p></div>
+</div></div>
+<div id="chat" class="page"><div class="panel">
+<div class="chat-header"><button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button><button id="chatHeaderAvatar" class="chat-header-avatar" aria-label="Ouvrir les paramètres de la conversation" aria-expanded="false">C</button><div class="chat-header-title"><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div></div>
 <div id="chatMessages" class="chat-messages"><p>Chargement des messages...</p></div>
-<div class="chat-compose"><textarea id="messageInput" rows="1" maxlength="4000" placeholder="Écris ton message..."></textarea><button id="sendMessage" aria-label="Envoyer"><i data-lucide="send"></i></button></div>
-<p id="chatStatus" class="status"></p>
-
+<div class="chat-compose"><textarea id="messageInput" rows="1" maxlength="4000" placeholder="Écris ton message..."></textarea><button id="sendMessage" aria-label="Envoyer"><i data-lucide="send"></i></button></div><p id="chatStatus" class="status"></p>
 <div class="chat-wallpaper-panel" id="chatAppearancePanel">
-<h3>Personnaliser la conversation 🎨</h3>
-<p>Change le fond de discussion ou la photo du groupe.</p>
-<div id="groupPhotoActions" class="group-photo-actions" hidden>
-<strong>Photo du groupe</strong>
-<button id="chooseGroupAvatar" class="secondary">Choisir une photo</button>
-<button id="removeGroupAvatar" class="secondary">Retirer</button>
-<input id="groupAvatarFile" type="file" accept="image/*" hidden>
-</div>
-<h3>Fond de conversation</h3>
-<div class="group-wallpapers">
-<button class="wallpaper-choice wallpaper-blue" data-wallpaper="linear-gradient(135deg,#d9edff,#68b5ff)">Bleu</button>
-<button class="wallpaper-choice wallpaper-purple" data-wallpaper="linear-gradient(135deg,#eadcff,#a987f4)">Violet</button>
-<button class="wallpaper-choice wallpaper-pink" data-wallpaper="linear-gradient(135deg,#ffe0ed,#ff9fc5)">Rose</button>
-<button class="wallpaper-choice wallpaper-green" data-wallpaper="linear-gradient(135deg,#d5f8e8,#80d9b2)">Vert</button>
-<button class="wallpaper-choice wallpaper-orange" data-wallpaper="linear-gradient(135deg,#ffe9ce,#ffbd80)">Orange</button>
-<button class="wallpaper-choice wallpaper-night" data-wallpaper="linear-gradient(135deg,#172b55,#536fba)">Nuit</button>
-</div>
-<label for="wallpaperFile">Ou choisir une photo dans ta galerie :</label>
-<input id="wallpaperFile" type="file" accept="image/*">
-<div class="actions">
-<button id="saveWallpaper">Appliquer le fond</button>
-<button id="resetWallpaper" class="secondary">Retirer le fond</button>
-</div>
-<p id="wallpaperStatus" class="status"></p>
-</div>
-</div>
-</div>
-
-<div id="friends" class="page">
-<div class="panel"><h1>Amis 👥</h1><p>Retrouve tes amis grâce à leur pseudo.</p><input id="friendSearch" placeholder="Rechercher un pseudo"><button id="searchFriends">Rechercher</button><div id="friendResults"></div></div>
-<div class="panel"><h2>Mon QR code personnel</h2><p>Fais scanner ce code pour permettre à tes amis de retrouver ton profil.</p><button id="generateQR">Afficher mon QR code</button><div id="qrCode" hidden></div><p id="qrStatus" class="status"></p></div>
-</div>
-
+<h3>Personnaliser la conversation 🎨</h3><p>Change le fond de discussion ou la photo du groupe.</p>
+<div id="groupPhotoActions" class="group-photo-actions" hidden><strong>Photo du groupe</strong><button id="chooseGroupAvatar" class="secondary">Choisir une photo</button><button id="removeGroupAvatar" class="secondary">Retirer</button><input id="groupAvatarFile" type="file" accept="image/*" hidden></div>
+<h3>Fond de conversation</h3><div class="group-wallpapers">
+<button class="wallpaper-choice wallpaper-blue" data-wallpaper="linear-gradient(135deg,#d9edff,#68b5ff)">Bleu</button><button class="wallpaper-choice wallpaper-purple" data-wallpaper="linear-gradient(135deg,#eadcff,#a987f4)">Violet</button><button class="wallpaper-choice wallpaper-pink" data-wallpaper="linear-gradient(135deg,#ffe0ed,#ff9fc5)">Rose</button><button class="wallpaper-choice wallpaper-green" data-wallpaper="linear-gradient(135deg,#d5f8e8,#80d9b2)">Vert</button><button class="wallpaper-choice wallpaper-orange" data-wallpaper="linear-gradient(135deg,#ffe9ce,#ffbd80)">Orange</button><button class="wallpaper-choice wallpaper-night" data-wallpaper="linear-gradient(135deg,#172b55,#536fba)">Nuit</button></div>
+<label for="wallpaperFile">Ou choisir une photo dans ta galerie :</label><input id="wallpaperFile" type="file" accept="image/*"><div class="actions"><button id="saveWallpaper">Appliquer le fond</button><button id="resetWallpaper" class="secondary">Retirer le fond</button></div><p id="wallpaperStatus" class="status"></p>
+</div></div></div>
+<div id="friends" class="page"><div class="panel"><h1>Amis 👥</h1><p>Retrouve tes amis grâce à leur pseudo.</p><input id="friendSearch" placeholder="Rechercher un pseudo"><button id="searchFriends">Rechercher</button><div id="friendResults"></div></div><div class="panel"><h2>Mon QR code personnel</h2><p>Fais scanner ce code pour permettre à tes amis de retrouver ton profil.</p><button id="generateQR">Afficher mon QR code</button><div id="qrCode" hidden></div><p id="qrStatus" class="status"></p></div></div>
 <div id="requests" class="page"><div class="panel"><h1>Demandes d'amis 🔔</h1><p>Retrouve ici les personnes qui souhaitent devenir tes amis.</p><button id="refreshRequests" class="secondary">Actualiser</button><div id="requestList"></div></div></div>
-
-<div id="camera" class="page">
-<div class="panel">
-<h1>Caméra 📸</h1>
-<div class="camera-box">
-<video id="cameraVideo" autoplay playsinline muted hidden></video>
-<div id="qrToast" class="qr-toast" hidden><span id="qrToastText">Profil détecté</span><button id="openScannedProfile">Voir le profil</button></div>
-</div>
-<div class="camera-controls">
-<button id="switchCamera" class="secondary" disabled aria-label="Changer de caméra"><i data-lucide="refresh-cw"></i></button>
-<button id="takePhoto" disabled><i data-lucide="camera"></i> Photo</button>
-<button id="choosePhoto" class="secondary"><i data-lucide="images"></i> Photos</button>
-<button id="stopCamera" class="secondary" aria-label="Fermer la caméra"><i data-lucide="x"></i></button>
-</div>
-<input id="galleryInput" type="file" accept="image/*" hidden>
-<p id="cameraHint">La caméra recherche automatiquement les QR codes ChipChat.</p>
-<p id="cameraStatus" class="status"></p>
-<img id="photoPreview" alt="Aperçu de ta photo" hidden>
-<div id="photoActions" class="actions" hidden><button id="retakePhoto" class="secondary">Reprendre</button><button id="downloadPhoto">Enregistrer la photo</button></div>
-<div id="scannedProfile" class="result" hidden></div>
-</div>
-</div>
-
-<div id="chipai" class="page">
-<div class="panel">
-<div class="ai-heading"><div class="ai-avatar">✨</div><div><h1 style="margin:0">Chip AI</h1><p style="margin:5px 0 0">Ton assistant intelligent</p></div></div>
-<p>Discute avec Chip AI. La conversation est traitée directement sur ton appareil. 💙</p>
-<div class="ai-tools"><button id="aiStart" class="secondary">Charger Chip AI</button><button id="aiClear" class="secondary">Effacer l'historique</button></div>
-<p id="aiStatus" class="status">Chip AI n'est pas encore chargé.</p>
-<div id="aiProgress" class="ai-progress" hidden><div id="aiProgressBar"></div></div>
-<div id="aiMessages" class="ai-messages"><div class="ai-welcome"><strong>✨ Bonjour !</strong><p style="margin-bottom:0">Je suis Chip AI. Charge-moi pour commencer à discuter.</p></div></div>
-<div class="ai-compose"><textarea id="aiInput" rows="1" maxlength="2000" placeholder="Écris ton message à Chip AI..."></textarea><button id="aiSend" aria-label="Envoyer à Chip AI"><i data-lucide="send"></i></button></div>
-</div>
-</div>
-
-<div id="profile" class="page">
-<div class="panel">
-<h1>Mon profil</h1><h2 id="profileUsername"></h2><p id="profileStatus" class="status"></p>
-<h2>Apparence 💙</h2><p>Choisis comment ChipChat s'affiche sur ton appareil.</p>
-<div class="theme-options">
-<button class="theme-choice" data-theme-mode="light"><i data-lucide="sun"></i><span>Clair</span></button>
-<button class="theme-choice" data-theme-mode="dark"><i data-lucide="moon"></i><span>Sombre</span></button>
-<button class="theme-choice" data-theme-mode="system"><i data-lucide="smartphone"></i><span>Système</span></button>
-</div>
-<p id="themeModeStatus" class="status">Mode système</p>
-<h2>ChipStyle 🎨</h2><p>Choisis une couleur pour personnaliser toute ton application.</p>
-<div class="color-grid">
-<button class="color-dot" data-color="#69b7ff" style="background:#69b7ff" aria-label="Bleu clair"></button>
-<button class="color-dot" data-color="#3985ff" style="background:#3985ff" aria-label="Bleu"></button>
-<button class="color-dot" data-color="#854dff" style="background:#854dff" aria-label="Violet"></button>
-<button class="color-dot" data-color="#db4f91" style="background:#db4f91" aria-label="Rose"></button>
-<button class="color-dot" data-color="#16a085" style="background:#16a085" aria-label="Turquoise"></button>
-<button class="color-dot" data-color="#e67e22" style="background:#e67e22" aria-label="Orange"></button>
-<button class="color-dot" data-color="#e74c3c" style="background:#e74c3c" aria-label="Rouge"></button>
-<button class="color-dot" data-color="#2ecc71" style="background:#2ecc71" aria-label="Vert"></button>
-<button class="color-dot" data-color="#d4ac0d" style="background:#d4ac0d" aria-label="Jaune"></button>
-<button class="color-dot" data-color="#00a8cc" style="background:#00a8cc" aria-label="Cyan"></button>
-<button class="color-dot" data-color="#64748b" style="background:#64748b" aria-label="Gris"></button>
-<button class="color-dot" data-color="#a855f7" style="background:#a855f7" aria-label="Lavande"></button>
-</div>
-<h3>Couleur personnalisée</h3><input id="customColor" type="color" value="#69b7ff"><button id="saveCustomColor">Appliquer ma couleur</button><p id="themeStatus" class="status"></p>
-</div>
-</div>
+<div id="camera" class="page"><div class="panel"><h1>Caméra 📸</h1><div class="camera-box"><video id="cameraVideo" autoplay playsinline muted hidden></video><div id="qrToast" class="qr-toast" hidden><span id="qrToastText">Profil détecté</span><button id="openScannedProfile">Voir le profil</button></div></div>
+<div class="camera-controls"><button id="switchCamera" class="secondary" disabled aria-label="Changer de caméra"><i data-lucide="refresh-cw"></i></button><button id="takePhoto" disabled><i data-lucide="camera"></i> Photo</button><button id="choosePhoto" class="secondary"><i data-lucide="images"></i> Photos</button><button id="stopCamera" class="secondary" aria-label="Fermer la caméra"><i data-lucide="x"></i></button></div>
+<input id="galleryInput" type="file" accept="image/*" hidden><p id="cameraHint">La caméra recherche automatiquement les QR codes ChipChat.</p><p id="cameraStatus" class="status"></p><img id="photoPreview" alt="Aperçu de ta photo" hidden><div id="photoActions" class="actions" hidden><button id="retakePhoto" class="secondary">Reprendre</button><button id="downloadPhoto">Enregistrer la photo</button></div><div id="scannedProfile" class="result" hidden></div></div></div>
+<div id="chipai" class="page"><div class="panel"><div class="ai-heading"><div class="ai-avatar">✨</div><div><h1 style="margin:0">Chip AI</h1><p style="margin:5px 0 0">Ton assistant intelligent</p></div></div><p>Discute avec Chip AI. La conversation est traitée directement sur ton appareil. 💙</p><div class="ai-tools"><button id="aiStart" class="secondary">Charger Chip AI</button><button id="aiClear" class="secondary">Effacer l'historique</button></div><p id="aiStatus" class="status">Chip AI n'est pas encore chargé.</p><div id="aiProgress" class="ai-progress" hidden><div id="aiProgressBar"></div></div><div id="aiMessages" class="ai-messages"><div class="ai-welcome"><strong>✨ Bonjour !</strong><p style="margin-bottom:0">Je suis Chip AI. Charge-moi pour commencer à discuter.</p></div></div><div class="ai-compose"><textarea id="aiInput" rows="1" maxlength="2000" placeholder="Écris ton message à Chip AI..."></textarea><button id="aiSend" aria-label="Envoyer à Chip AI"><i data-lucide="send"></i></button></div></div></div>
+<div id="profile" class="page"><div class="panel"><h1>Mon profil</h1><h2 id="profileUsername"></h2><p id="profileStatus" class="status"></p><h2>Apparence 💙</h2><p>Choisis comment ChipChat s'affiche sur ton appareil.</p>
+<div class="theme-options"><button class="theme-choice" data-theme-mode="light"><i data-lucide="sun"></i><span>Clair</span></button><button class="theme-choice" data-theme-mode="dark"><i data-lucide="moon"></i><span>Sombre</span></button><button class="theme-choice" data-theme-mode="system"><i data-lucide="smartphone"></i><span>Système</span></button></div>
+<p id="themeModeStatus" class="status">Mode système</p><h2>ChipStyle 🎨</h2><p>Choisis une couleur pour personnaliser toute ton application.</p>
+<div class="color-grid"><button class="color-dot" data-color="#69b7ff" style="background:#69b7ff" aria-label="Bleu clair"></button><button class="color-dot" data-color="#3985ff" style="background:#3985ff" aria-label="Bleu"></button><button class="color-dot" data-color="#854dff" style="background:#854dff" aria-label="Violet"></button><button class="color-dot" data-color="#db4f91" style="background:#db4f91" aria-label="Rose"></button><button class="color-dot" data-color="#16a085" style="background:#16a085" aria-label="Turquoise"></button><button class="color-dot" data-color="#e67e22" style="background:#e67e22" aria-label="Orange"></button><button class="color-dot" data-color="#e74c3c" style="background:#e74c3c" aria-label="Rouge"></button><button class="color-dot" data-color="#2ecc71" style="background:#2ecc71" aria-label="Vert"></button><button class="color-dot" data-color="#d4ac0d" style="background:#d4ac0d" aria-label="Jaune"></button><button class="color-dot" data-color="#00a8cc" style="background:#00a8cc" aria-label="Cyan"></button><button class="color-dot" data-color="#64748b" style="background:#64748b" aria-label="Gris"></button><button class="color-dot" data-color="#a855f7" style="background:#a855f7" aria-label="Lavande"></button></div>
+<h3>Couleur personnalisée</h3><input id="customColor" type="color" value="#69b7ff"><button id="saveCustomColor">Appliquer ma couleur</button><p id="themeStatus" class="status"></p></div></div>
 </section>
 </main>
-
-<nav id="navigation" hidden aria-label="Navigation principale">
-<div id="navIndicator"></div>
-<button class="active" data-page="messages"><i data-lucide="message-circle"></i><span>Messages</span></button>
-<button data-page="friends"><i data-lucide="users"></i><span>Amis</span></button>
-<button data-page="requests"><i data-lucide="user-plus"></i><span>Demandes</span></button>
-<button data-page="camera"><i data-lucide="camera"></i><span>Caméra</span></button>
-<button data-page="chipai"><i data-lucide="sparkles"></i><span>Chip AI</span></button>
-<button data-page="profile"><i data-lucide="user-round"></i><span>Profil</span></button>
-</nav>
-
+<nav id="navigation" hidden aria-label="Navigation principale"><div id="navIndicator"></div><button class="active" data-page="messages"><i data-lucide="message-circle"></i><span>Messages</span></button><button data-page="friends"><i data-lucide="users"></i><span>Amis</span></button><button data-page="requests"><i data-lucide="user-plus"></i><span>Demandes</span></button><button data-page="camera"><i data-lucide="camera"></i><span>Caméra</span></button><button data-page="chipai"><i data-lucide="sparkles"></i><span>Chip AI</span></button><button data-page="profile"><i data-lucide="user-round"></i><span>Profil</span></button></nav>
 <script>
 const SUPABASE_URL="https://kwmhmogusldfbxdnqend.supabase.co";
 const SUPABASE_KEY="sb_publishable_WsLpQQJK2WFyek9lPEsbTw_KQe-qaSo";
@@ -491,144 +195,93 @@ function icons(){if(window.lucide)lucide.createIcons()}
 function moveNavIndicator(){
 const nav=$("navigation"),indicator=$("navIndicator"),active=nav?.querySelector("button.active");
 if(!nav||!indicator||!active||nav.hidden)return;
-const navRect=nav.getBoundingClientRect(),buttonRect=active.getBoundingClientRect();
-indicator.style.width=buttonRect.width+"px";
-indicator.style.transform=`translateX(${buttonRect.left-navRect.left}px)`;
+const nr=nav.getBoundingClientRect(),br=active.getBoundingClientRect();
+indicator.style.width=br.width+"px";indicator.style.transform=`translateX(${br.left-nr.left}px)`;
 }
 window.addEventListener("resize",moveNavIndicator);
 function themeStorageKey(){return currentUser?"chipchat_theme_mode_"+currentUser.id:"chipchat_theme_mode_guest"}
 function applyThemeMode(mode,save=true){
 if(!["light","dark","system"].includes(mode))mode="system";
-themeMode=mode;
-const actual=mode==="system"?(systemTheme.matches?"dark":"light"):mode;
-document.documentElement.dataset.theme=actual;
-document.querySelectorAll(".theme-choice").forEach(button=>{
-const selected=button.dataset.themeMode===mode;
-button.classList.toggle("selected",selected);
-button.setAttribute("aria-pressed",selected?"true":"false");
-});
-const labels={light:"Mode clair activé ☀️",dark:"Mode sombre activé 🌙",system:"Mode système activé 📱"};
-$("themeModeStatus").textContent=labels[mode];
-if(save){try{localStorage.setItem(themeStorageKey(),mode)}catch(e){}}
+themeMode=mode;document.documentElement.dataset.theme=mode==="system"?(systemTheme.matches?"dark":"light"):mode;
+document.querySelectorAll(".theme-choice").forEach(b=>{const s=b.dataset.themeMode===mode;b.classList.toggle("selected",s);b.setAttribute("aria-pressed",s?"true":"false")});
+$("themeModeStatus").textContent={light:"Mode clair activé ☀️",dark:"Mode sombre activé 🌙",system:"Mode système activé 📱"}[mode];
+if(save)try{localStorage.setItem(themeStorageKey(),mode)}catch(e){}
 }
-function loadThemeMode(){
-let saved="system";
-try{saved=localStorage.getItem(themeStorageKey())||"system"}catch(e){}
-applyThemeMode(saved,false);
-}
-document.querySelectorAll(".theme-choice").forEach(button=>button.onclick=()=>applyThemeMode(button.dataset.themeMode,true));
+function loadThemeMode(){let saved="system";try{saved=localStorage.getItem(themeStorageKey())||"system"}catch(e){}applyThemeMode(saved,false)}
+document.querySelectorAll(".theme-choice").forEach(b=>b.onclick=()=>applyThemeMode(b.dataset.themeMode,true));
 systemTheme.addEventListener?.("change",()=>{if(themeMode==="system")applyThemeMode("system",false)});
 
 /* CHIPSTYLE */
 function applyColor(color){
 if(!/^#[0-9a-fA-F]{6}$/.test(color))return;
-const r=parseInt(color.slice(1,3),16);
-const g=parseInt(color.slice(3,5),16);
-const b=parseInt(color.slice(5,7),16);
+const r=parseInt(color.slice(1,3),16),g=parseInt(color.slice(3,5),16),b=parseInt(color.slice(5,7),16);
 document.documentElement.style.setProperty("--accent",color);
 document.documentElement.style.setProperty("--accent-rgb",`${r},${g},${b}`);
 $("customColor").value=color;
 }
 async function saveColor(color){
-applyColor(color);
-if(!currentUser)return;
+applyColor(color);if(!currentUser)return;
 $("themeStatus").textContent="Enregistrement...";
 const {error}=await db.from("profiles").update({theme_color:color}).eq("id",currentUser.id);
 $("themeStatus").textContent=error?"Couleur appliquée, mais sauvegarde impossible : "+error.message:"Ta couleur a été enregistrée ! 💙";
 }
 document.querySelectorAll(".color-dot").forEach(b=>b.onclick=()=>saveColor(b.dataset.color));
 $("saveCustomColor").onclick=()=>saveColor($("customColor").value);
-
 async function loadProfile(){
 if(!currentUser)return;
 const {data,error}=await db.from("profiles").select("id,username,display_name,theme_color").eq("id",currentUser.id).maybeSingle();
 if(error){$("profileStatus").textContent="Erreur de chargement : "+error.message;return}
-currentProfile=data;
-const username=data?.username||currentUser.user_metadata?.username||"Pseudo indisponible";
-$("profileUsername").textContent=username;
+currentProfile=data;$("profileUsername").textContent=data?.username||currentUser.user_metadata?.username||"Pseudo indisponible";
 if(data?.theme_color)applyColor(data.theme_color);
 }
 async function getProfileById(id){
 const {data,error}=await db.rpc("get_chipchat_profile_by_id",{target_user_id:id});
-if(error)return null;
-return Array.isArray(data)?data[0]||null:data;
+if(error)return null;return Array.isArray(data)?data[0]||null:data;
 }
 function profileName(p){return p?.username||p?.display_name||"Pseudo indisponible"}
 async function friendshipState(userId){
 if(!currentUser||!userId)return "none";
-const {data,error}=await db.from("friend_requests").select("id,sender_id,receiver_id,status")
-.or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${userId}),and(sender_id.eq.${userId},receiver_id.eq.${currentUser.id})`)
-.in("status",["pending","accepted"]).limit(1);
-if(error)return "unknown";
-if(!data?.length)return "none";
-return data[0].status==="accepted"?"accepted":"pending";
+const {data,error}=await db.from("friend_requests").select("id,sender_id,receiver_id,status").or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${userId}),and(sender_id.eq.${userId},receiver_id.eq.${currentUser.id})`).in("status",["pending","accepted"]).limit(1);
+if(error)return "unknown";if(!data?.length)return "none";return data[0].status==="accepted"?"accepted":"pending";
 }
 
 /* GROUPES */
-function wallpaperStorageKey(conversationId=activeConversation?.id){
-return currentUser&&conversationId?"chipchat_wallpaper_"+currentUser.id+"_"+conversationId:null;
-}
+function wallpaperStorageKey(conversationId=activeConversation?.id){return currentUser&&conversationId?"chipchat_wallpaper_"+currentUser.id+"_"+conversationId:null}
 function groupStatus(message){$("groupStatus").textContent=message}
 function renderGroupFriendChoices(){
-const box=$("groupFriendChoices");
-box.replaceChildren();
-if(!acceptedFriends.length){
-const p=document.createElement("p");p.textContent="Ajoute des amis avant de créer un groupe.";
-box.append(p);return;
-}
+const box=$("groupFriendChoices");box.replaceChildren();
+if(!acceptedFriends.length){const p=document.createElement("p");p.textContent="Ajoute des amis avant de créer un groupe.";box.append(p);return}
 acceptedFriends.forEach(friend=>{
-const label=document.createElement("label");
-label.className="group-friend-choice";
-const checkbox=document.createElement("input");
-checkbox.type="checkbox";checkbox.value=friend.id;
-const name=document.createElement("span");
-name.textContent=profileName(friend);
-label.append(checkbox,name);
-box.append(label);
+const label=document.createElement("label");label.className="group-friend-choice";
+const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.value=friend.id;
+const name=document.createElement("span");name.textContent=profileName(friend);
+label.append(checkbox,name);box.append(label);
 });
 }
 async function loadChipGroups(){
 if(!currentUser)return;
-const list=$("groupList");
-list.textContent="Chargement des groupes...";
+const list=$("groupList");list.textContent="Chargement des groupes...";
 const {data:members,error}=await db.from("conversation_members").select("conversation_id").eq("user_id",currentUser.id);
 if(error){list.textContent="Impossible de charger les groupes : "+error.message;return}
-const ids=[...new Set((members||[]).map(m=>m.conversation_id).filter(Boolean))];
-chipGroups=[];
+const ids=[...new Set((members||[]).map(m=>m.conversation_id).filter(Boolean))];chipGroups=[];
 if(ids.length){
-const {data,error:groupError}=await db.from("conversations")
-.select("id,name,wallpaper,avatar_url,type").eq("type","group").in("id",ids);
+const {data,error:groupError}=await db.from("conversations").select("id,name,wallpaper,avatar_url,type").eq("type","group").in("id",ids);
 if(groupError){list.textContent="Erreur de chargement des groupes : "+groupError.message;return}
 chipGroups=data||[];
 }
 renderChipGroups();
 }
 function renderChipGroups(){
-const list=$("groupList");
-list.replaceChildren();
-if(!chipGroups.length){
-const p=document.createElement("p");
-p.textContent="Tu n'as pas encore de groupe.";
-list.append(p);return;
-}
+const list=$("groupList");list.replaceChildren();
+if(!chipGroups.length){const p=document.createElement("p");p.textContent="Tu n'as pas encore de groupe.";list.append(p);return}
 chipGroups.forEach(group=>{
-const row=document.createElement("div");
-row.className="conversation-row";
-row.tabIndex=0;
-row.setAttribute("role","button");
-const avatar=document.createElement("div");
-avatar.className="conversation-avatar";
-if(group.avatar_url){
-const img=document.createElement("img");
-img.src=group.avatar_url;img.alt="Photo du groupe";
-avatar.append(img);
-}else avatar.textContent=(group.name||"G").trim().charAt(0).toUpperCase();
-const info=document.createElement("div");
-info.className="conversation-info";
-const title=document.createElement("strong");
-title.textContent=group.name||"Groupe ChipChat";
-const desc=document.createElement("p");
-desc.textContent="Conversation de groupe";
+const row=document.createElement("div");row.className="conversation-row";row.tabIndex=0;row.setAttribute("role","button");
+const avatar=document.createElement("div");avatar.className="conversation-avatar";
+if(group.avatar_url){const img=document.createElement("img");img.src=group.avatar_url;img.alt="Photo du groupe";avatar.append(img)}
+else avatar.textContent=(group.name||"G").trim().charAt(0).toUpperCase();
+const info=document.createElement("div");info.className="conversation-info";
+const title=document.createElement("strong");title.textContent=group.name||"Groupe ChipChat";
+const desc=document.createElement("p");desc.textContent="Conversation de groupe";
 info.append(title,desc);row.append(avatar,info);
 row.onclick=()=>openChipGroup(group);
 row.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openChipGroup(group)}};
@@ -637,202 +290,161 @@ list.append(row);
 }
 async function createChipGroup(){
 if(!currentUser)return;
-const name=$("groupName").value.trim();
-const selected=[...$("groupFriendChoices").querySelectorAll("input:checked")].map(x=>x.value);
+const name=$("groupName").value.trim(),selected=[...$("groupFriendChoices").querySelectorAll("input:checked")].map(x=>x.value);
 if(!name){groupStatus("Choisis un nom pour ton groupe.");return}
 if(selected.length<2){groupStatus("Sélectionne au moins deux amis pour créer un groupe.");return}
-$("createGroup").disabled=true;
-groupStatus("Création du groupe...");
+$("createGroup").disabled=true;groupStatus("Création du groupe...");
 try{
-const {data:group,error}=await db.from("conversations").insert({
-type:"group",name,user_a_id:currentUser.id,user_b_id:selected[0]
-}).select("id,name,wallpaper,avatar_url,type").single();
+const {data:group,error}=await db.from("conversations").insert({type:"group",name,user_a_id:currentUser.id,user_b_id:selected[0]}).select("id,name,wallpaper,avatar_url,type").single();
 if(error)throw error;
-const members=[currentUser.id,...selected].map(user_id=>({
-conversation_id:group.id,user_id,
-role:user_id===currentUser.id?"admin":"member"
-}));
+const members=[currentUser.id,...selected].map(user_id=>({conversation_id:group.id,user_id,role:user_id===currentUser.id?"admin":"member"}));
 const {error:memberError}=await db.from("conversation_members").insert(members);
 if(memberError)throw memberError;
-$("groupName").value="";
-$("groupFriendChoices").querySelectorAll("input").forEach(input=>input.checked=false);
-$("groupCreateBox").hidden=true;
-groupStatus("Ton groupe a été créé ! 💙");
-await loadChipGroups();
-}catch(error){
-groupStatus("Impossible de créer le groupe : "+(error.message||error));
-}finally{$("createGroup").disabled=false}
+$("groupName").value="";$("groupFriendChoices").querySelectorAll("input").forEach(i=>i.checked=false);$("groupCreateBox").hidden=true;
+groupStatus("Ton groupe a été créé ! 💙");await loadChipGroups();
+}catch(error){groupStatus("Impossible de créer le groupe : "+(error.message||error))}
+finally{$("createGroup").disabled=false}
 }
 $("createGroup").onclick=createChipGroup;
-$("openCreateGroup").onclick=()=>{
-$("groupCreateBox").hidden=!$("groupCreateBox").hidden;
-if(!$("groupCreateBox").hidden)$("groupName").focus();
-};
+$("openCreateGroup").onclick=()=>{$("groupCreateBox").hidden=!$("groupCreateBox").hidden;if(!$("groupCreateBox").hidden)$("groupName").focus()};
 $("cancelCreateGroup").onclick=()=>{$("groupCreateBox").hidden=true};
 
 function setChatHeaderAvatar(name,imageUrl){
-const button=$("chatHeaderAvatar");
-button.replaceChildren();
-if(imageUrl){
-const img=document.createElement("img");
-img.src=imageUrl;img.alt="Photo de conversation";
-button.append(img);
-}else button.textContent=(name||"C").trim().charAt(0).toUpperCase();
+const button=$("chatHeaderAvatar");button.replaceChildren();
+if(imageUrl){const img=document.createElement("img");img.src=imageUrl;img.alt="Photo de conversation";button.append(img)}
+else button.textContent=(name||"C").trim().charAt(0).toUpperCase();
 $("groupPhotoActions").hidden=!activeGroup;
 }
 $("chatHeaderAvatar").onclick=()=>{
-$("chatAppearancePanel").scrollIntoView({behavior:"smooth",block:"start"});
+const panel=$("chatAppearancePanel"),opening=!panel.classList.contains("open");
+panel.classList.toggle("open",opening);
+$("chatHeaderAvatar").setAttribute("aria-expanded",String(opening));
+if(opening)panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 };
 
 async function openChipGroup(group){
 activeGroup=true;activeFriend=null;activeConversation=group;
-$("chatTitle").textContent=group.name||"Groupe ChipChat";
-$("chatSubtitle").textContent="Conversation de groupe 👥";
+$("chatTitle").textContent=group.name||"Groupe ChipChat";$("chatSubtitle").textContent="Conversation de groupe 👥";
 setChatHeaderAvatar(group.name,group.avatar_url);
-$("chatMessages").textContent="Ouverture du groupe...";
-$("chatStatus").textContent="";
-showPage("chat");
-await loadChatWallpaper();
-await loadMessages();
-stopMessageRefresh();
-messageTimer=setInterval(()=>{
-if($("chat").classList.contains("active"))loadMessages();
-},5000);
+$("chatMessages").textContent="Ouverture du groupe...";$("chatStatus").textContent="";
+$("chatAppearancePanel").classList.remove("open");$("chatHeaderAvatar").setAttribute("aria-expanded","false");
+showPage("chat");await loadChatWallpaper();await loadMessages();stopMessageRefresh();
+messageTimer=setInterval(()=>{if($("chat").classList.contains("active"))loadMessages()},5000);
 }
 
-/* PHOTO DU GROUPE */
-function compressGroupImage(file){
-return new Promise((resolve,reject)=>{
+/* RECADRAGE PHOTO GROUPE */
+let cropState=null;
+function openGroupCrop(file){
 const reader=new FileReader();
-reader.onerror=()=>reject(new Error("Lecture de la photo impossible."));
+reader.onerror=()=>{$("wallpaperStatus").textContent="Lecture de la photo impossible."};
 reader.onload=()=>{
 const img=new Image();
-img.onerror=()=>reject(new Error("Image impossible à ouvrir."));
+img.onerror=()=>{$("wallpaperStatus").textContent="Image impossible à ouvrir."};
 img.onload=()=>{
-const canvas=document.createElement("canvas");
-const max=420;
-const ratio=Math.min(1,max/Math.max(img.width,img.height));
-canvas.width=Math.round(img.width*ratio);
-canvas.height=Math.round(img.height*ratio);
-const ctx=canvas.getContext("2d");
-ctx.drawImage(img,0,0,canvas.width,canvas.height);
-resolve(canvas.toDataURL("image/jpeg",.72));
+const stage=$("cropStage"),size=260;
+const scale=Math.max(size/img.width,size/img.height);
+cropState={img,scale,x:(stage.clientWidth-img.width*scale)/2,y:(stage.clientHeight-img.height*scale)/2,startX:0,startY:0,pointerX:0,pointerY:0};
+$("cropImage").src=reader.result;updateCropImage();$("cropOverlay").hidden=false;
 };
 img.src=reader.result;
 };
 reader.readAsDataURL(file);
-});
+}
+function updateCropImage(){
+if(!cropState)return;
+const image=$("cropImage");
+image.style.width=cropState.img.width*cropState.scale+"px";
+image.style.height=cropState.img.height*cropState.scale+"px";
+image.style.left=cropState.x+"px";image.style.top=cropState.y+"px";
+}
+function clampCrop(){
+if(!cropState)return;
+const stage=$("cropStage"),size=Math.min(260,stage.clientWidth*.75);
+const w=cropState.img.width*cropState.scale,h=cropState.img.height*cropState.scale;
+const cx=stage.clientWidth/2,cy=stage.clientHeight/2;
+cropState.x=Math.min(cx-size/2,Math.max(cx+size/2-w,cropState.x));
+cropState.y=Math.min(cy-size/2,Math.max(cy+size/2-h,cropState.y));
+updateCropImage();
+}
+function finishGroupCrop(){
+if(!cropState)return;
+const stage=$("cropStage"),size=Math.min(260,stage.clientWidth*.75),canvas=document.createElement("canvas");
+canvas.width=512;canvas.height=512;
+const ctx=canvas.getContext("2d");
+const scaleOut=512/size;
+const sx=(stage.clientWidth/2-size/2-cropState.x)/cropState.scale;
+const sy=(stage.clientHeight/2-size/2-cropState.y)/cropState.scale;
+const sw=size/cropState.scale,sh=size/cropState.scale;
+ctx.drawImage(cropState.img,sx,sy,sw,sh,0,0,512,512);
+const avatarUrl=canvas.toDataURL("image/jpeg",.82);
+$("cropOverlay").hidden=true;cropState=null;saveGroupAvatar(avatarUrl);
+}
+async function saveGroupAvatar(avatarUrl){
+if(!activeGroup||!activeConversation)return;
+$("wallpaperStatus").textContent="Enregistrement de la photo...";
+const {error}=await db.from("conversations").update({avatar_url:avatarUrl}).eq("id",activeConversation.id);
+if(error){$("wallpaperStatus").textContent="Impossible d'enregistrer la photo : "+error.message;return}
+activeConversation.avatar_url=avatarUrl;
+const group=chipGroups.find(g=>g.id===activeConversation.id);if(group)group.avatar_url=avatarUrl;
+setChatHeaderAvatar(activeConversation.name,avatarUrl);renderChipGroups();
+$("wallpaperStatus").textContent="Photo du groupe mise à jour ! 💙";
 }
 $("chooseGroupAvatar").onclick=()=>$("groupAvatarFile").click();
-$("groupAvatarFile").onchange=async e=>{
-const file=e.target.files?.[0];
-e.target.value="";
+$("groupAvatarFile").onchange=e=>{
+const file=e.target.files?.[0];e.target.value="";
 if(!file||!activeGroup||!activeConversation)return;
-if(!file.type.startsWith("image/")){
-$("wallpaperStatus").textContent="Choisis une image valide.";
-return;
-}
-$("wallpaperStatus").textContent="Préparation de la photo...";
-try{
-const avatarUrl=await compressGroupImage(file);
-const {error}=await db.from("conversations").update({avatar_url:avatarUrl}).eq("id",activeConversation.id);
-if(error)throw error;
-activeConversation.avatar_url=avatarUrl;
-const group=chipGroups.find(g=>g.id===activeConversation.id);
-if(group)group.avatar_url=avatarUrl;
-setChatHeaderAvatar(activeConversation.name,avatarUrl);
-renderChipGroups();
-$("wallpaperStatus").textContent="Photo du groupe mise à jour ! 💙";
-}catch(error){
-$("wallpaperStatus").textContent="Impossible d'enregistrer la photo : "+(error.message||error);
-}
+if(!file.type.startsWith("image/")){$("wallpaperStatus").textContent="Choisis une image valide.";return}
+openGroupCrop(file);
 };
+$("cropCancel").onclick=()=>{$("cropOverlay").hidden=true;cropState=null};
+$("cropApply").onclick=finishGroupCrop;
+$("cropStage").addEventListener("pointerdown",e=>{
+if(!cropState)return;
+cropState.pointerX=e.clientX;cropState.pointerY=e.clientY;
+$("cropStage").setPointerCapture(e.pointerId);
+});
+$("cropStage").addEventListener("pointermove",e=>{
+if(!cropState||!$("cropStage").hasPointerCapture(e.pointerId))return;
+cropState.x+=e.clientX-cropState.pointerX;cropState.y+=e.clientY-cropState.pointerY;
+cropState.pointerX=e.clientX;cropState.pointerY=e.clientY;clampCrop();
+});
 $("removeGroupAvatar").onclick=async()=>{
 if(!activeGroup||!activeConversation)return;
 const {error}=await db.from("conversations").update({avatar_url:null}).eq("id",activeConversation.id);
 if(error){$("wallpaperStatus").textContent="Impossible de retirer la photo : "+error.message;return}
-activeConversation.avatar_url=null;
-const group=chipGroups.find(g=>g.id===activeConversation.id);
-if(group)group.avatar_url=null;
-setChatHeaderAvatar(activeConversation.name,null);
-renderChipGroups();
-$("wallpaperStatus").textContent="Photo du groupe retirée.";
+activeConversation.avatar_url=null;const group=chipGroups.find(g=>g.id===activeConversation.id);if(group)group.avatar_url=null;
+setChatHeaderAvatar(activeConversation.name,null);renderChipGroups();$("wallpaperStatus").textContent="Photo du groupe retirée.";
 };
 
 /* FONDS DE CONVERSATION */
-function applyChatWallpaper(value){
-const box=$("chatMessages");
-box.style.background=value||"";
-box.style.backgroundSize="cover";
-box.style.backgroundPosition="center";
-box.style.backgroundRepeat="no-repeat";
-}
+function applyChatWallpaper(value){const box=$("chatMessages");box.style.background=value||"";box.style.backgroundSize="cover";box.style.backgroundPosition="center";box.style.backgroundRepeat="no-repeat"}
 function updateWallpaperSelection(value){
-selectedWallpaper=value||"";
-document.querySelectorAll(".wallpaper-choice").forEach(button=>{
-button.classList.toggle("selected",button.dataset.wallpaper===selectedWallpaper);
-});
+selectedWallpaper=value||"";document.querySelectorAll(".wallpaper-choice").forEach(b=>b.classList.toggle("selected",b.dataset.wallpaper===selectedWallpaper));
 }
 async function loadChatWallpaper(){
 if(!activeConversation||!currentUser)return;
 let wallpaper=activeConversation.wallpaper||"";
-try{
-const local=localStorage.getItem(wallpaperStorageKey());
-if(local)wallpaper=local;
-}catch(e){}
-applyChatWallpaper(wallpaper);
-updateWallpaperSelection(wallpaper);
+try{const local=localStorage.getItem(wallpaperStorageKey());if(local)wallpaper=local}catch(e){}
+applyChatWallpaper(wallpaper);updateWallpaperSelection(wallpaper);
 }
 async function saveWallpaper(){
-if(!activeConversation||!currentUser){
-$("wallpaperStatus").textContent="Ouvre une conversation avant de choisir un fond.";
-return;
-}
-const file=$("wallpaperFile").files?.[0];
-let wallpaper=selectedWallpaper;
+if(!activeConversation||!currentUser){$("wallpaperStatus").textContent="Ouvre une conversation avant de choisir un fond.";return}
+const file=$("wallpaperFile").files?.[0];let wallpaper=selectedWallpaper;
 if(file){
-if(!file.type.startsWith("image/")){
-$("wallpaperStatus").textContent="Choisis un fichier image valide.";
-return;
-}
-if(file.size>5*1024*1024){
-$("wallpaperStatus").textContent="Cette image dépasse 5 Mo. Choisis une image plus légère.";
-return;
-}
+if(!file.type.startsWith("image/")){$("wallpaperStatus").textContent="Choisis un fichier image valide.";return}
+if(file.size>5*1024*1024){$("wallpaperStatus").textContent="Cette image dépasse 5 Mo. Choisis une image plus légère.";return}
 $("wallpaperStatus").textContent="Préparation de ton image...";
-try{
-wallpaper=await new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=()=>reject(new Error("Lecture de l'image impossible."));
-reader.readAsDataURL(file);
-});
-}catch(error){
-$("wallpaperStatus").textContent=error.message;return;
+try{wallpaper=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Lecture de l'image impossible."));reader.readAsDataURL(file)})}
+catch(error){$("wallpaperStatus").textContent=error.message;return}
 }
-}
-if(!wallpaper){
-$("wallpaperStatus").textContent="Choisis un fond avant de l'appliquer.";
-return;
-}
-try{
-localStorage.setItem(wallpaperStorageKey(),wallpaper);
-}catch(error){
-$("wallpaperStatus").textContent="L'image est trop volumineuse pour être enregistrée sur cet appareil.";
-return;
-}
+if(!wallpaper){$("wallpaperStatus").textContent="Choisis un fond avant de l'appliquer.";return}
+try{localStorage.setItem(wallpaperStorageKey(),wallpaper)}catch(error){$("wallpaperStatus").textContent="L'image est trop volumineuse pour être enregistrée sur cet appareil.";return}
 if(activeGroup&&!file){
 const {error}=await db.from("conversations").update({wallpaper}).eq("id",activeConversation.id);
-if(error){
-$("wallpaperStatus").textContent="Fond enregistré sur cet appareil, mais synchronisation impossible : "+error.message;
-}else{
-activeConversation.wallpaper=wallpaper;
-const group=chipGroups.find(g=>g.id===activeConversation.id);
-if(group)group.wallpaper=wallpaper;
+if(error)$("wallpaperStatus").textContent="Fond enregistré sur cet appareil, mais synchronisation impossible : "+error.message;
+else{activeConversation.wallpaper=wallpaper;const group=chipGroups.find(g=>g.id===activeConversation.id);if(group)group.wallpaper=wallpaper}
 }
-}
-applyChatWallpaper(wallpaper);
-updateWallpaperSelection(wallpaper);
+applyChatWallpaper(wallpaper);updateWallpaperSelection(wallpaper);
 $("wallpaperStatus").textContent=file?"Photo appliquée sur cet appareil ! 💙":"Fond de conversation appliqué ! 💙";
 }
 async function resetChatWallpaper(){
@@ -840,327 +452,161 @@ if(!activeConversation||!currentUser)return;
 try{localStorage.removeItem(wallpaperStorageKey())}catch(e){}
 if(activeGroup){
 const {error}=await db.from("conversations").update({wallpaper:null}).eq("id",activeConversation.id);
-if(error){
-$("wallpaperStatus").textContent="Impossible de retirer le fond : "+error.message;
-return;
+if(error){$("wallpaperStatus").textContent="Impossible de retirer le fond : "+error.message;return}
+activeConversation.wallpaper=null;const group=chipGroups.find(g=>g.id===activeConversation.id);if(group)group.wallpaper=null;
 }
-activeConversation.wallpaper=null;
-const group=chipGroups.find(g=>g.id===activeConversation.id);
-if(group)group.wallpaper=null;
+applyChatWallpaper("");updateWallpaperSelection("");$("wallpaperFile").value="";$("wallpaperStatus").textContent="Fond par défaut rétabli.";
 }
-applyChatWallpaper("");
-updateWallpaperSelection("");
-$("wallpaperFile").value="";
-$("wallpaperStatus").textContent="Fond par défaut rétabli.";
-}
-document.querySelectorAll(".wallpaper-choice").forEach(button=>{
-button.onclick=()=>updateWallpaperSelection(button.dataset.wallpaper);
-});
-$("saveWallpaper").onclick=saveWallpaper;
-$("resetWallpaper").onclick=resetChatWallpaper;
+document.querySelectorAll(".wallpaper-choice").forEach(b=>b.onclick=()=>updateWallpaperSelection(b.dataset.wallpaper));
+$("saveWallpaper").onclick=saveWallpaper;$("resetWallpaper").onclick=resetChatWallpaper;
 
 async function loadConversations(){
 if(!currentUser)return;
-const list=$("conversationList");
-list.textContent="Chargement...";
-const {data:requests,error}=await db.from("friend_requests").select("sender_id,receiver_id").eq("status","accepted")
-.or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
+const list=$("conversationList");list.textContent="Chargement...";
+const {data:requests,error}=await db.from("friend_requests").select("sender_id,receiver_id").eq("status","accepted").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
 if(error){list.textContent="Impossible de charger tes amis : "+error.message;return}
 const ids=[...new Set((requests||[]).map(r=>r.sender_id===currentUser.id?r.receiver_id:r.sender_id))].filter(id=>id&&id!==currentUser.id);
 acceptedFriends=[];
 for(const id of ids){
 let p=await getProfileById(id);
-if(!p){
-const {data}=await db.from("profiles").select("id,username,display_name").eq("id",id).maybeSingle();
-p=data;
-}
+if(!p){const {data}=await db.from("profiles").select("id,username,display_name").eq("id",id).maybeSingle();p=data}
 if(p&&!acceptedFriends.some(x=>x.id===p.id))acceptedFriends.push(p);
 }
-renderConversations();
-renderGroupFriendChoices();
-await loadChipGroups();
+renderConversations();renderGroupFriendChoices();await loadChipGroups();
 }
 function renderConversations(){
-const list=$("conversationList");
-list.replaceChildren();
-const term=$("conversationSearch").value.trim().toLowerCase();
+const list=$("conversationList");list.replaceChildren();const term=$("conversationSearch").value.trim().toLowerCase();
 const filtered=acceptedFriends.filter(p=>(profileName(p)+" "+(p.display_name||"")).toLowerCase().includes(term));
-if(!filtered.length){
-list.textContent=acceptedFriends.length?"Aucun ami ne correspond à cette recherche.":"Tes amis acceptés apparaîtront ici.";
-return;
-}
+if(!filtered.length){list.textContent=acceptedFriends.length?"Aucun ami ne correspond à cette recherche.":"Tes amis acceptés apparaîtront ici.";return}
 filtered.forEach(p=>{
-const row=document.createElement("div");
-row.className="conversation-row";
-row.setAttribute("role","button");
-row.tabIndex=0;
-const avatar=document.createElement("div");
-avatar.className="conversation-avatar";
-avatar.textContent=profileName(p).charAt(0).toUpperCase();
-const info=document.createElement("div");
-info.className="conversation-info";
-const name=document.createElement("strong");
-name.textContent=profileName(p);
-const desc=document.createElement("p");
-desc.textContent="Appuie pour discuter";
-info.append(name,desc);
-row.append(avatar,info);
-row.onclick=()=>openConversation(p);
-row.onkeydown=e=>{if(e.key==="Enter")openConversation(p)};
-list.append(row);
+const row=document.createElement("div");row.className="conversation-row";row.setAttribute("role","button");row.tabIndex=0;
+const avatar=document.createElement("div");avatar.className="conversation-avatar";avatar.textContent=profileName(p).charAt(0).toUpperCase();
+const info=document.createElement("div");info.className="conversation-info";
+const name=document.createElement("strong");name.textContent=profileName(p);
+const desc=document.createElement("p");desc.textContent="Appuie pour discuter";
+info.append(name,desc);row.append(avatar,info);row.onclick=()=>openConversation(p);row.onkeydown=e=>{if(e.key==="Enter")openConversation(p)};list.append(row);
 });
 }
 $("conversationSearch").oninput=renderConversations;
-function stopMessageRefresh(){
-if(messageTimer)clearInterval(messageTimer);
-messageTimer=null;
-}
+function stopMessageRefresh(){if(messageTimer)clearInterval(messageTimer);messageTimer=null}
 function showPage(name){
-if(name!=="camera")stopCamera(false);
-if(name!=="chat")stopMessageRefresh();
+if(name!=="camera")stopCamera(false);if(name!=="chat")stopMessageRefresh();
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-$(name).classList.add("active");
-const activeButton=document.querySelector(`nav button[data-page="${name}"]`);
-activeButton?.classList.add("active");
-if(name==="camera")startCamera();
-if(name==="requests")loadFriendRequests();
-if(name==="messages")loadConversations();
-if(name==="chipai")renderAIHistory();
-if(name==="avatar"){renderAvatar();resize3DAvatar()}
-icons();
-requestAnimationFrame(moveNavIndicator);
+$(name).classList.add("active");document.querySelector(`nav button[data-page="${name}"]`)?.classList.add("active");
+if(name==="camera")startCamera();if(name==="requests")loadFriendRequests();if(name==="messages")loadConversations();if(name==="chipai")renderAIHistory();if(name==="avatar"){renderAvatar();resize3DAvatar()}
+icons();requestAnimationFrame(moveNavIndicator);
 }
 
 /* CHIP AVATAR 3D */
 const avatarDefaults={skin:"#e9b995",hair:"#38271f",outfit:"#3985ff",accessory:"none"};
-let avatarSettings={...avatarDefaults};
-let avatarAngle=0,draggingAvatar=false,lastPointerX=0;
-let avatar3D=null,avatarAnimationFrame=null;
-let avatarLastBlink=0,avatarBlinkUntil=0;
+let avatarSettings={...avatarDefaults},avatarAngle=0,draggingAvatar=false,lastPointerX=0;
+let avatar3D=null,avatarAnimationFrame=null,avatarLastBlink=0,avatarBlinkUntil=0;
 function avatarStorageKey(){return currentUser?"chipchat_avatar_"+currentUser.id:"chipchat_avatar_guest"}
-function saveAvatar(){
-try{localStorage.setItem(avatarStorageKey(),JSON.stringify(avatarSettings))}catch(e){}
-$("avatarStatus").textContent="Ton avatar a été sauvegardé sur cet appareil. 💙";
-}
-function loadAvatar(){
-try{const saved=JSON.parse(localStorage.getItem(avatarStorageKey())||"null");avatarSettings={...avatarDefaults,...(saved||{})}}
-catch(e){avatarSettings={...avatarDefaults}}
-renderAvatar();
-}
-function makeMaterial(color,roughness=.65){return new THREE.MeshStandardMaterial({color,roughness,metalness:0.02})}
+function saveAvatar(){try{localStorage.setItem(avatarStorageKey(),JSON.stringify(avatarSettings))}catch(e){}$("avatarStatus").textContent="Ton avatar a été sauvegardé sur cet appareil. 💙"}
+function loadAvatar(){try{avatarSettings={...avatarDefaults,...(JSON.parse(localStorage.getItem(avatarStorageKey())||"null")||{})}}catch(e){avatarSettings={...avatarDefaults}}renderAvatar()}
+function makeMaterial(color,roughness=.65){return new THREE.MeshStandardMaterial({color,roughness,metalness:.02})}
 function addAvatarMesh(group,geometry,material,x,y,z,parts,key){
-const mesh=new THREE.Mesh(geometry,material);
-mesh.position.set(x,y,z);
-group.add(mesh);
-if(parts[key])parts[key].push(mesh);else parts[key]=[mesh];
-return mesh;
+const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);group.add(mesh);if(parts[key])parts[key].push(mesh);else parts[key]=[mesh];return mesh;
 }
 function init3DAvatar(){
-if(avatar3D||!window.THREE)return;
-const canvas=$("avatarCanvas");
-if(!canvas)return;
+if(avatar3D||!window.THREE)return;const canvas=$("avatarCanvas");if(!canvas)return;
 try{
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(34,1,.1,100);
-camera.position.set(0,1.05,7.3);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.05,7.3);
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.setClearColor(0x000000,0);
-scene.add(new THREE.AmbientLight(0xffffff,2.1));
-const keyLight=new THREE.DirectionalLight(0xffffff,2.5);
-keyLight.position.set(-3,5,5);scene.add(keyLight);
-const blueLight=new THREE.PointLight(0x65b9ff,1.5,12);
-blueLight.position.set(3,1,3);scene.add(blueLight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x000000,0);
+scene.add(new THREE.AmbientLight(0xffffff,2.1));const keyLight=new THREE.DirectionalLight(0xffffff,2.5);keyLight.position.set(-3,5,5);scene.add(keyLight);
+const blueLight=new THREE.PointLight(0x65b9ff,1.5,12);blueLight.position.set(3,1,3);scene.add(blueLight);
 const group=new THREE.Group();scene.add(group);
 const parts={skin:[],hair:[],outfit:[],glasses:[],cap:[],eyes:[],mouth:[],group,renderer,scene,camera};
-const skinMat=makeMaterial(avatarSettings.skin),hairMat=makeMaterial(avatarSettings.hair),outfitMat=makeMaterial(avatarSettings.outfit);
-const darkMat=makeMaterial("#263548");
-const mouthMat=new THREE.MeshStandardMaterial({color:"#8b4d48",roughness:.8});
-const torso=addAvatarMesh(group,new THREE.CapsuleGeometry(.69,.7,6,12),outfitMat,0,-.8,0,parts,"outfit");
-torso.scale.set(1.05,1,.65);
+const skinMat=makeMaterial(avatarSettings.skin),hairMat=makeMaterial(avatarSettings.hair),outfitMat=makeMaterial(avatarSettings.outfit),darkMat=makeMaterial("#263548"),mouthMat=new THREE.MeshStandardMaterial({color:"#8b4d48",roughness:.8});
+const torso=addAvatarMesh(group,new THREE.CapsuleGeometry(.69,.7,6,12),outfitMat,0,-.8,0,parts,"outfit");torso.scale.set(1.05,1,.65);
 addAvatarMesh(group,new THREE.CylinderGeometry(.22,.25,.35,24),skinMat,0,.1,0,parts,"skin");
-const head=addAvatarMesh(group,new THREE.SphereGeometry(.83,32,24),skinMat,0,1.05,0,parts,"skin");
-head.scale.set(.86,1.08,.76);
-addAvatarMesh(group,new THREE.SphereGeometry(.2,20,16),skinMat,-.72,.95,0,parts,"skin");
-addAvatarMesh(group,new THREE.SphereGeometry(.2,20,16),skinMat,.72,.95,0,parts,"skin");
-const hair=addAvatarMesh(group,new THREE.SphereGeometry(.86,32,20,0,Math.PI*2,0,Math.PI*.52),hairMat,0,1.48,-.01,parts,"hair");
-hair.scale.set(.9,.76,.8);
-const fringe=addAvatarMesh(group,new THREE.SphereGeometry(.42,20,16),hairMat,-.43,1.62,.49,parts,"hair");
-fringe.scale.set(1.15,.42,.55);
-const eyeL=addAvatarMesh(group,new THREE.SphereGeometry(.075,16,12),darkMat,-.29,1.13,.64,parts,"eyes");
-const eyeR=addAvatarMesh(group,new THREE.SphereGeometry(.075,16,12),darkMat,.29,1.13,.64,parts,"eyes");
-eyeL.scale.y=.8;eyeR.scale.y=.8;
+const head=addAvatarMesh(group,new THREE.SphereGeometry(.83,32,24),skinMat,0,1.05,0,parts,"skin");head.scale.set(.86,1.08,.76);
+addAvatarMesh(group,new THREE.SphereGeometry(.2,20,16),skinMat,-.72,.95,0,parts,"skin");addAvatarMesh(group,new THREE.SphereGeometry(.2,20,16),skinMat,.72,.95,0,parts,"skin");
+const hair=addAvatarMesh(group,new THREE.SphereGeometry(.86,32,20,0,Math.PI*2,0,Math.PI*.52),hairMat,0,1.48,-.01,parts,"hair");hair.scale.set(.9,.76,.8);
+const fringe=addAvatarMesh(group,new THREE.SphereGeometry(.42,20,16),hairMat,-.43,1.62,.49,parts,"hair");fringe.scale.set(1.15,.42,.55);
+const eyeL=addAvatarMesh(group,new THREE.SphereGeometry(.075,16,12),darkMat,-.29,1.13,.64,parts,"eyes"),eyeR=addAvatarMesh(group,new THREE.SphereGeometry(.075,16,12),darkMat,.29,1.13,.64,parts,"eyes");eyeL.scale.y=.8;eyeR.scale.y=.8;
 const smileCurve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.15,.78,.66),new THREE.Vector3(0,.68,.72),new THREE.Vector3(.15,.78,.66));
-const smile=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,16,.025,8,false),mouthMat);
-group.add(smile);parts.mouth.push(smile);
-const armGeo=new THREE.CapsuleGeometry(.16,.68,5,12);
-const leftArm=addAvatarMesh(group,armGeo,outfitMat,-.82,-.72,0,parts,"outfit");
-leftArm.rotation.z=-.22;
-const rightArm=addAvatarMesh(group,armGeo,outfitMat,.82,-.72,0,parts,"outfit");
-rightArm.rotation.z=.22;
+const smile=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,16,.025,8,false),mouthMat);group.add(smile);parts.mouth.push(smile);
+const armGeo=new THREE.CapsuleGeometry(.16,.68,5,12),leftArm=addAvatarMesh(group,armGeo,outfitMat,-.82,-.72,0,parts,"outfit");leftArm.rotation.z=-.22;
+const rightArm=addAvatarMesh(group,armGeo,outfitMat,.82,-.72,0,parts,"outfit");rightArm.rotation.z=.22;
 const legMat=makeMaterial("#263b56"),legGeo=new THREE.CapsuleGeometry(.18,.65,5,12);
-addAvatarMesh(group,legGeo,legMat,-.32,-1.85,0,parts,"legs");
-addAvatarMesh(group,legGeo,legMat,.32,-1.85,0,parts,"legs");
-const shoeMat=makeMaterial("#f4f8ff");
-addAvatarMesh(group,new THREE.SphereGeometry(.23,16,12),shoeMat,-.32,-2.25,.12,parts,"shoes");
-addAvatarMesh(group,new THREE.SphereGeometry(.23,16,12),shoeMat,.32,-2.25,.12,parts,"shoes");
-const glassesGroup=new THREE.Group();
-const frameMat=new THREE.MeshStandardMaterial({color:"#24374d",metalness:.45,roughness:.3});
-const ringGeo=new THREE.TorusGeometry(.22,.035,8,24);
-const gl1=new THREE.Mesh(ringGeo,frameMat);gl1.position.set(-.27,1.12,.68);
-const gl2=new THREE.Mesh(ringGeo,frameMat);gl2.position.set(.27,1.12,.68);
-const bridge=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,.04),frameMat);
-bridge.position.set(0,1.12,.7);
-glassesGroup.add(gl1,gl2,bridge);group.add(glassesGroup);parts.glasses.push(glassesGroup);
-const capGroup=new THREE.Group(),capMat=makeMaterial("#3985ff",.45);
-const capTop=new THREE.Mesh(new THREE.SphereGeometry(.72,24,16,0,Math.PI*2,0,Math.PI*.48),capMat);
-capTop.scale.set(1,.55,.9);capTop.position.y=1.72;
-const brim=new THREE.Mesh(new THREE.CylinderGeometry(.72,.72,.06,32,1,true,0,Math.PI),capMat);
-brim.rotation.x=Math.PI/2;brim.position.set(0,1.57,.48);
-capGroup.add(capTop,brim);group.add(capGroup);parts.cap.push(capGroup);
-const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.15,32),new THREE.MeshBasicMaterial({color:0x438ed0,transparent:true,opacity:.13}));
-shadow.rotation.x=-Math.PI/2;shadow.position.y=-2.45;shadow.scale.set(1.25,.45,1);
-scene.add(shadow);
-avatar3D=parts;
-resize3DAvatar();renderAvatar();animate3DAvatar();
-}catch(error){
-console.error("Erreur avatar 3D :",error);
-const label=document.createElement("p");
-label.textContent="La 3D n'est pas disponible dans ce navigateur.";
-label.style.color="var(--muted)";
-$("avatarStage").append(label);
+addAvatarMesh(group,legGeo,legMat,-.32,-1.85,0,parts,"legs");addAvatarMesh(group,legGeo,legMat,.32,-1.85,0,parts,"legs");
+const shoeMat=makeMaterial("#f4f8ff");addAvatarMesh(group,new THREE.SphereGeometry(.23,16,12),shoeMat,-.32,-2.25,.12,parts,"shoes");addAvatarMesh(group,new THREE.SphereGeometry(.23,16,12),shoeMat,.32,-2.25,.12,parts,"shoes");
+const glassesGroup=new THREE.Group(),frameMat=new THREE.MeshStandardMaterial({color:"#24374d",metalness:.45,roughness:.3}),ringGeo=new THREE.TorusGeometry(.22,.035,8,24);
+const gl1=new THREE.Mesh(ringGeo,frameMat);gl1.position.set(-.27,1.12,.68);const gl2=new THREE.Mesh(ringGeo,frameMat);gl2.position.set(.27,1.12,.68);
+const bridge=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,.04),frameMat);bridge.position.set(0,1.12,.7);glassesGroup.add(gl1,gl2,bridge);group.add(glassesGroup);parts.glasses.push(glassesGroup);
+const capGroup=new THREE.Group(),capMat=makeMaterial("#3985ff",.45),capTop=new THREE.Mesh(new THREE.SphereGeometry(.72,24,16,0,Math.PI*2,0,Math.PI*.48),capMat);
+capTop.scale.set(1,.55,.9);capTop.position.y=1.72;const brim=new THREE.Mesh(new THREE.CylinderGeometry(.72,.72,.06,32,1,true,0,Math.PI),capMat);brim.rotation.x=Math.PI/2;brim.position.set(0,1.57,.48);capGroup.add(capTop,brim);group.add(capGroup);parts.cap.push(capGroup);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.15,32),new THREE.MeshBasicMaterial({color:0x438ed0,transparent:true,opacity:.13}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-2.45;shadow.scale.set(1.25,.45,1);scene.add(shadow);
+avatar3D=parts;resize3DAvatar();renderAvatar();animate3DAvatar();
+}catch(error){console.error("Erreur avatar 3D :",error);const label=document.createElement("p");label.textContent="La 3D n'est pas disponible dans ce navigateur.";label.style.color="var(--muted)";$("avatarStage").append(label)}
 }
-}
-function resize3DAvatar(){
-if(!avatar3D)return;
-const stage=$("avatarStage"),width=stage.clientWidth||320,height=stage.clientHeight||300;
-avatar3D.camera.aspect=width/height;
-avatar3D.camera.updateProjectionMatrix();
-avatar3D.renderer.setSize(width,height,false);
-}
-function setMeshesColor(meshes,color){
-if(!meshes)return;
-meshes.forEach(mesh=>{if(mesh.material?.color)mesh.material.color.set(color)});
-}
+function resize3DAvatar(){if(!avatar3D)return;const stage=$("avatarStage"),width=stage.clientWidth||320,height=stage.clientHeight||300;avatar3D.camera.aspect=width/height;avatar3D.camera.updateProjectionMatrix();avatar3D.renderer.setSize(width,height,false)}
+function setMeshesColor(meshes,color){if(meshes)meshes.forEach(mesh=>{if(mesh.material?.color)mesh.material.color.set(color)})}
 function renderAvatar(){
-const mini=$("headerAvatar");
-if(mini){
-mini.style.setProperty("--mini-skin",avatarSettings.skin);
-mini.style.setProperty("--mini-hair",avatarSettings.hair);
-mini.style.setProperty("--mini-outfit",avatarSettings.outfit);
-}
+const mini=$("headerAvatar");if(mini){mini.style.setProperty("--mini-skin",avatarSettings.skin);mini.style.setProperty("--mini-hair",avatarSettings.hair);mini.style.setProperty("--mini-outfit",avatarSettings.outfit)}
 if(avatar3D){
-setMeshesColor(avatar3D.skin,avatarSettings.skin);
-setMeshesColor(avatar3D.hair,avatarSettings.hair);
-setMeshesColor(avatar3D.outfit,avatarSettings.outfit);
+setMeshesColor(avatar3D.skin,avatarSettings.skin);setMeshesColor(avatar3D.hair,avatarSettings.hair);setMeshesColor(avatar3D.outfit,avatarSettings.outfit);
 avatar3D.glasses.forEach(g=>g.visible=avatarSettings.accessory==="glasses");
-avatar3D.cap.forEach(g=>{
-g.visible=avatarSettings.accessory==="cap";
-if(g.children[0]?.material?.color)g.children[0].material.color.set(avatarSettings.outfit);
-if(g.children[1]?.material?.color)g.children[1].material.color.set(avatarSettings.outfit);
-});
+avatar3D.cap.forEach(g=>{g.visible=avatarSettings.accessory==="cap";g.children.forEach(c=>c.material?.color?.set(avatarSettings.outfit))});
 avatar3D.group.rotation.y=avatarAngle*Math.PI/180;
 }
 document.querySelectorAll(".avatar-option").forEach(b=>b.classList.toggle("selected",b.dataset.value===avatarSettings[b.dataset.type]));
 }
 function animate3DAvatar(){
-if(!avatar3D)return;
-const now=performance.now(),group=avatar3D.group;
-group.position.y=Math.sin(now*.0015)*.055;
+if(!avatar3D)return;const now=performance.now(),group=avatar3D.group;group.position.y=Math.sin(now*.0015)*.055;
 if(now-avatarLastBlink>3600){avatarLastBlink=now;avatarBlinkUntil=now+140}
-const blinking=now<avatarBlinkUntil;
-avatar3D.eyes.forEach(eye=>eye.scale.y=blinking?.12:.8);
-avatar3D.renderer.render(avatar3D.scene,avatar3D.camera);
-avatarAnimationFrame=requestAnimationFrame(animate3DAvatar);
+avatar3D.eyes.forEach(eye=>eye.scale.y=now<avatarBlinkUntil?.12:.8);
+avatar3D.renderer.render(avatar3D.scene,avatar3D.camera);avatarAnimationFrame=requestAnimationFrame(animate3DAvatar);
 }
 function buildAvatarOptions(containerId,type,options){
 const box=$(containerId);box.replaceChildren();
-options.forEach(item=>{
-const button=document.createElement("button");
-button.className="avatar-option";
-button.dataset.type=type;button.dataset.value=item.value;
-const icon=document.createElement("span");icon.textContent=item.icon;
-const label=document.createElement("small");label.textContent=item.label;
-button.append(icon,label);
-button.onclick=()=>{avatarSettings[type]=item.value;renderAvatar();saveAvatar()};
-box.append(button);
-});
+options.forEach(item=>{const button=document.createElement("button");button.className="avatar-option";button.dataset.type=type;button.dataset.value=item.value;
+const icon=document.createElement("span");icon.textContent=item.icon;const label=document.createElement("small");label.textContent=item.label;button.append(icon,label);
+button.onclick=()=>{avatarSettings[type]=item.value;renderAvatar();saveAvatar()};box.append(button)});
 }
 function initAvatarEditor(){
 buildAvatarOptions("skinOptions","skin",[
-{value:"#f5d2b5",icon:"🙂",label:"Clair"},{value:"#e9b995",icon:"🙂",label:"Doré"},
-{value:"#c88960",icon:"🙂",label:"Miel"},{value:"#8d573d",icon:"🙂",label:"Brun"},
-{value:"#593b30",icon:"🙂",label:"Foncé"},{value:"#f0c7a8",icon:"🙂",label:"Pêche"}
-]);
+{value:"#f5d2b5",icon:"🙂",label:"Clair"},{value:"#e9b995",icon:"🙂",label:"Doré"},{value:"#c88960",icon:"🙂",label:"Miel"},{value:"#8d573d",icon:"🙂",label:"Brun"},{value:"#593b30",icon:"🙂",label:"Foncé"},{value:"#f0c7a8",icon:"🙂",label:"Pêche"}]);
 buildAvatarOptions("hairOptions","hair",[
-{value:"#38271f",icon:"💇",label:"Brun"},{value:"#171717",icon:"💇",label:"Noir"},
-{value:"#d4a044",icon:"💇",label:"Blond"},{value:"#a84d32",icon:"💇",label:"Roux"},
-{value:"#e8e8e8",icon:"💇",label:"Argent"},{value:"#3985ff",icon:"💇",label:"Bleu"}
-]);
+{value:"#38271f",icon:"💇",label:"Brun"},{value:"#171717",icon:"💇",label:"Noir"},{value:"#d4a044",icon:"💇",label:"Blond"},{value:"#a84d32",icon:"💇",label:"Roux"},{value:"#e8e8e8",icon:"💇",label:"Argent"},{value:"#3985ff",icon:"💇",label:"Bleu"}]);
 buildAvatarOptions("outfitOptions","outfit",[
-{value:"#3985ff",icon:"👕",label:"Bleu"},{value:"#854dff",icon:"👕",label:"Violet"},
-{value:"#202b3d",icon:"👕",label:"Noir"},{value:"#e34f91",icon:"👕",label:"Rose"},
-{value:"#16a085",icon:"👕",label:"Vert"},{value:"#e67e22",icon:"👕",label:"Orange"}
-]);
+{value:"#3985ff",icon:"👕",label:"Bleu"},{value:"#854dff",icon:"👕",label:"Violet"},{value:"#202b3d",icon:"👕",label:"Noir"},{value:"#e34f91",icon:"👕",label:"Rose"},{value:"#16a085",icon:"👕",label:"Vert"},{value:"#e67e22",icon:"👕",label:"Orange"}]);
 buildAvatarOptions("accessoryOptions","accessory",[
-{value:"none",icon:"✨",label:"Aucun"},{value:"glasses",icon:"👓",label:"Lunettes"},{value:"cap",icon:"🧢",label:"Casquette"}
-]);
+{value:"none",icon:"✨",label:"Aucun"},{value:"glasses",icon:"👓",label:"Lunettes"},{value:"cap",icon:"🧢",label:"Casquette"}]);
 }
-$("headerAvatar").onclick=()=>showPage("avatar");
-$("backFromAvatar").onclick=()=>showPage("messages");
-$("dressAvatar").onclick=()=>{
-$("avatarEditor").hidden=!$("avatarEditor").hidden;
-$("dressAvatar").textContent=$("avatarEditor").hidden?"Habiller mon avatar":"Fermer la personnalisation";
-};
-$("resetAvatar").onclick=()=>{
-if(!confirm("Remettre ton avatar à son apparence de départ ?"))return;
-avatarSettings={...avatarDefaults};avatarAngle=0;renderAvatar();saveAvatar();
-};
-$("avatarStage").addEventListener("pointerdown",e=>{
-draggingAvatar=true;lastPointerX=e.clientX;$("avatarStage").setPointerCapture(e.pointerId);
-});
-$("avatarStage").addEventListener("pointermove",e=>{
-if(!draggingAvatar)return;
-const delta=e.clientX-lastPointerX;lastPointerX=e.clientX;
-avatarAngle+=delta*1.1;
-if(avatar3D)avatar3D.group.rotation.y=avatarAngle*Math.PI/180;
-});
+$("headerAvatar").onclick=()=>showPage("avatar");$("backFromAvatar").onclick=()=>showPage("messages");
+$("dressAvatar").onclick=()=>{$("avatarEditor").hidden=!$("avatarEditor").hidden;$("dressAvatar").textContent=$("avatarEditor").hidden?"Habiller mon avatar":"Fermer la personnalisation"};
+$("resetAvatar").onclick=()=>{if(!confirm("Remettre ton avatar à son apparence de départ ?"))return;avatarSettings={...avatarDefaults};avatarAngle=0;renderAvatar();saveAvatar()};
+$("avatarStage").addEventListener("pointerdown",e=>{draggingAvatar=true;lastPointerX=e.clientX;$("avatarStage").setPointerCapture(e.pointerId)});
+$("avatarStage").addEventListener("pointermove",e=>{if(!draggingAvatar)return;avatarAngle+=(e.clientX-lastPointerX)*1.1;lastPointerX=e.clientX;if(avatar3D)avatar3D.group.rotation.y=avatarAngle*Math.PI/180});
 function stopAvatarDrag(){draggingAvatar=false}
-$("avatarStage").addEventListener("pointerup",stopAvatarDrag);
-$("avatarStage").addEventListener("pointercancel",stopAvatarDrag);
+$("avatarStage").addEventListener("pointerup",stopAvatarDrag);$("avatarStage").addEventListener("pointercancel",stopAvatarDrag);
 initAvatarEditor();init3DAvatar();
 
 /* CONVERSATIONS */
 async function openConversation(friend){
 if(!currentUser||!friend?.id)return;
 if(await friendshipState(friend.id)!=="accepted"){alert("Vous devez être amis pour discuter.");return}
-activeGroup=false;
-activeFriend=friend;
-$("chatTitle").textContent=profileName(friend);
-$("chatSubtitle").textContent="Conversation ChipChat";
-setChatHeaderAvatar(profileName(friend),null);
-$("chatMessages").textContent="Ouverture de la conversation...";
-$("chatStatus").textContent="";
+activeGroup=false;activeFriend=friend;$("chatTitle").textContent=profileName(friend);$("chatSubtitle").textContent="Conversation ChipChat";
+setChatHeaderAvatar(profileName(friend),null);$("chatMessages").textContent="Ouverture de la conversation...";$("chatStatus").textContent="";
+$("chatAppearancePanel").classList.remove("open");$("chatHeaderAvatar").setAttribute("aria-expanded","false");
 showPage("chat");
-const {data:rows,error}=await db.from("conversations").select("id,user_a_id,user_b_id,type,wallpaper")
-.eq("type","direct")
-.or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`).limit(1);
+const query=`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`;
+const {data:rows,error}=await db.from("conversations").select("id,user_a_id,user_b_id,type,wallpaper").eq("type","direct").or(query).limit(1);
 if(error){$("chatMessages").textContent="Erreur : "+error.message;return}
 if(rows?.length)activeConversation=rows[0];
 else{
 const {data:newConversation,error:createError}=await db.from("conversations").insert({user_a_id:currentUser.id,user_b_id:friend.id,type:"direct"}).select("id,user_a_id,user_b_id,type,wallpaper").single();
 if(createError){
-const retry=await db.from("conversations").select("id,user_a_id,user_b_id,type,wallpaper").eq("type","direct")
-.or(`and(user_a_id.eq.${currentUser.id},user_b_id.eq.${friend.id}),and(user_a_id.eq.${friend.id},user_b_id.eq.${currentUser.id})`).limit(1);
+const retry=await db.from("conversations").select("id,user_a_id,user_b_id,type,wallpaper").eq("type","direct").or(query).limit(1);
 if(retry.data?.length)activeConversation=retry.data[0];
 else{$("chatMessages").textContent="Impossible de créer la conversation : "+createError.message;return}
 }else activeConversation=newConversation;
 }
-await loadChatWallpaper();
-await loadMessages();
-stopMessageRefresh();
+await loadChatWallpaper();await loadMessages();stopMessageRefresh();
 messageTimer=setInterval(()=>{if($("chat").classList.contains("active"))loadMessages()},5000);
 }
 async function loadMessages(){
@@ -1170,30 +616,24 @@ const {data,error}=await db.from("messages").select("id,sender_id,content,create
 if(error){$("chatStatus").textContent="Impossible de charger les messages : "+error.message;return}
 if(!activeConversation||activeConversation.id!==conversationId)return;
 const box=$("chatMessages");box.replaceChildren();
-if(!data?.length){
-const empty=document.createElement("p");empty.textContent="Aucun message pour le moment. Envoie le premier !";box.append(empty);return;
-}
+if(!data?.length){const empty=document.createElement("p");empty.textContent="Aucun message pour le moment. Envoie le premier !";box.append(empty);return}
 const profileCache={};
 for(const m of data){
-const bubble=document.createElement("div");
-bubble.className="bubble"+(m.sender_id===currentUser.id?" mine":"");
-if(activeGroup&&m.sender_id!==currentUser.id){
-if(!profileCache[m.sender_id])profileCache[m.sender_id]=await getProfileById(m.sender_id);
-const sender=document.createElement("strong");
-sender.textContent=profileName(profileCache[m.sender_id]);
-sender.style.display="block";sender.style.fontSize="12px";sender.style.marginBottom="5px";
-bubble.append(sender);
+const mine=m.sender_id===currentUser.id,bubble=document.createElement("div");
+bubble.className="bubble"+(mine?" mine":"");
+if(activeGroup){
+if(!profileCache[m.sender_id])profileCache[m.sender_id]=mine?currentProfile:await getProfileById(m.sender_id);
+const sender=document.createElement("strong");sender.className="bubble-sender";
+sender.textContent=mine?"Toi":profileName(profileCache[m.sender_id]);bubble.append(sender);
 }
 const content=document.createElement("div");content.textContent=m.content;
-const time=document.createElement("small");
-time.textContent=new Date(m.created_at).toLocaleString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+const time=document.createElement("small");time.textContent=new Date(m.created_at).toLocaleString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 bubble.append(content,time);box.append(bubble);
 }
 box.scrollTop=box.scrollHeight;
 }
 async function sendMessage(){
-const content=$("messageInput").value.trim();
-if(!content||!activeConversation||!currentUser)return;
+const content=$("messageInput").value.trim();if(!content||!activeConversation||!currentUser)return;
 $("sendMessage").disabled=true;$("chatStatus").textContent="Envoi...";
 const {error}=await db.from("messages").insert({conversation_id:activeConversation.id,sender_id:currentUser.id,content});
 $("sendMessage").disabled=false;
@@ -1208,117 +648,56 @@ $("backToMessages").onclick=()=>showPage("messages");
 const AI_MODEL="Llama-3.2-1B-Instruct-q4f32_1-MLC";
 const AI_SYSTEM_PROMPT="Tu es Chip AI, l'assistant intégré à ChipChat. Tu réponds en français par défaut, de façon claire, utile, bienveillante et concise. Tu peux discuter de nombreux sujets, expliquer, aider à apprendre et proposer des idées. Tu ne prétends pas connaître des informations que tu n'as pas. Tu signales tes limites quand c'est nécessaire.";
 function aiStorageKey(){return currentUser?"chipchat_ai_history_"+currentUser.id:null}
-function saveAIHistory(){
-const key=aiStorageKey();if(!key)return;
-try{localStorage.setItem(key,JSON.stringify(aiHistory.slice(-40)))}
-catch(e){$("aiStatus").textContent="Impossible de sauvegarder l'historique sur cet appareil."}
-}
-function loadAIHistory(){
-const key=aiStorageKey();aiHistory=[];if(!key)return;
-try{
-const saved=JSON.parse(localStorage.getItem(key)||"[]");
-if(Array.isArray(saved))aiHistory=saved.filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.content==="string").slice(-40);
-}catch(e){aiHistory=[]}
-}
+function saveAIHistory(){const key=aiStorageKey();if(!key)return;try{localStorage.setItem(key,JSON.stringify(aiHistory.slice(-40)))}catch(e){$("aiStatus").textContent="Impossible de sauvegarder l'historique sur cet appareil."}}
+function loadAIHistory(){const key=aiStorageKey();aiHistory=[];if(!key)return;try{const saved=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(saved))aiHistory=saved.filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.content==="string").slice(-40)}catch(e){aiHistory=[]}}
 function renderAIHistory(){
 const box=$("aiMessages");box.replaceChildren();
-if(!aiHistory.length){
-const welcome=document.createElement("div");welcome.className="ai-welcome";
-const title=document.createElement("strong");title.textContent="✨ Bonjour !";
-const desc=document.createElement("p");desc.style.marginBottom="0";desc.textContent="Je suis Chip AI. Charge-moi pour commencer à discuter.";
-welcome.append(title,desc);box.append(welcome);return;
+if(!aiHistory.length){const welcome=document.createElement("div");welcome.className="ai-welcome";const title=document.createElement("strong");title.textContent="✨ Bonjour !";const desc=document.createElement("p");desc.style.marginBottom="0";desc.textContent="Je suis Chip AI. Charge-moi pour commencer à discuter.";welcome.append(title,desc);box.append(welcome);return}
+aiHistory.forEach(m=>{const bubble=document.createElement("div");bubble.className="ai-bubble"+(m.role==="user"?" mine":"");const content=document.createElement("div");content.textContent=m.content;bubble.append(content);box.append(bubble)});box.scrollTop=box.scrollHeight;
 }
-aiHistory.forEach(m=>{
-const bubble=document.createElement("div");
-bubble.className="ai-bubble"+(m.role==="user"?" mine":"");
-const content=document.createElement("div");content.textContent=m.content;
-bubble.append(content);box.append(bubble);
-});
-box.scrollTop=box.scrollHeight;
-}
-function addAIMessage(content,mine=false){
-aiHistory.push({role:mine?"user":"assistant",content});
-aiHistory=aiHistory.slice(-40);saveAIHistory();renderAIHistory();
-}
+function addAIMessage(content,mine=false){aiHistory.push({role:mine?"user":"assistant",content});aiHistory=aiHistory.slice(-40);saveAIHistory();renderAIHistory()}
 async function loadAIEngine(){
-if(aiEngine)return true;
-if(aiLoading)return false;
+if(aiEngine)return true;if(aiLoading)return false;
 if(!navigator.gpu){$("aiStatus").textContent="Ce navigateur ne prend pas en charge WebGPU. Chip AI ne peut pas démarrer ici.";return false}
-aiLoading=true;$("aiStart").disabled=true;$("aiSend").disabled=true;
-$("aiProgress").hidden=false;$("aiStatus").textContent="Préparation du moteur Chip AI...";
+aiLoading=true;$("aiStart").disabled=true;$("aiSend").disabled=true;$("aiProgress").hidden=false;$("aiStatus").textContent="Préparation du moteur Chip AI...";
 try{
 const webllm=await import("https://esm.run/@mlc-ai/web-llm");
-$("aiStatus").textContent="Téléchargement du modèle Chip AI. Cela peut prendre du temps la première fois...";
-const engine=await webllm.CreateMLCEngine(AI_MODEL,{
-initProgressCallback:(progress)=>{
-const text=progress?.text||"Chargement du modèle...";
-$("aiStatus").textContent=text;
-const match=text.match(/(\d+(?:\.\d+)?)\s*%/);
-if(match)$("aiProgressBar").style.width=Math.min(100,Number(match[1]))+"%";
-}
-});
-aiEngine=engine;$("aiProgressBar").style.width="100%";
-$("aiStatus").textContent="Chip AI est prêt ! Tu peux lui parler. 💙";
-return true;
-}catch(error){
-console.error("Erreur WebLLM :",error);
-$("aiStatus").textContent="Impossible de charger Chip AI : "+(error?.message||String(error));
-return false;
-}finally{aiLoading=false;$("aiStart").disabled=false;$("aiSend").disabled=false}
+const engine=await webllm.CreateMLCEngine(AI_MODEL,{initProgressCallback:progress=>{
+$("aiStatus").textContent=progress?.text||"Chargement du modèle...";
+const match=(progress?.text||"").match(/(\d+(?:\.\d+)?)\s*%/);if(match)$("aiProgressBar").style.width=Math.min(100,Number(match[1]))+"%";
+}});
+aiEngine=engine;$("aiProgressBar").style.width="100%";$("aiStatus").textContent="Chip AI est prêt ! Tu peux lui parler. 💙";return true;
+}catch(error){console.error("Erreur WebLLM :",error);$("aiStatus").textContent="Impossible de charger Chip AI : "+(error?.message||String(error));return false}
+finally{aiLoading=false;$("aiStart").disabled=false;$("aiSend").disabled=false}
 }
 $("aiStart").onclick=loadAIEngine;
 async function sendAIMessage(){
-const input=$("aiInput"),message=input.value.trim();
-if(!message||aiSending)return;
+const input=$("aiInput"),message=input.value.trim();if(!message||aiSending)return;
 if(!currentUser){$("aiStatus").textContent="Connecte-toi pour utiliser Chip AI.";return}
-if(!aiEngine){const ready=await loadAIEngine();if(!ready)return}
-aiSending=true;$("aiSend").disabled=true;$("aiStart").disabled=true;
-addAIMessage(message,true);input.value="";$("aiStatus").textContent="Chip AI réfléchit...";
+if(!aiEngine&&!await loadAIEngine())return;
+aiSending=true;$("aiSend").disabled=true;$("aiStart").disabled=true;addAIMessage(message,true);input.value="";$("aiStatus").textContent="Chip AI réfléchit...";
 try{
 const messages=[{role:"system",content:AI_SYSTEM_PROMPT},...aiHistory.slice(-20).map(m=>({role:m.role,content:m.content}))];
-const response=await aiEngine.chat.completions.create({messages,temperature:0.7,max_tokens:450});
+const response=await aiEngine.chat.completions.create({messages,temperature:.7,max_tokens:450});
 const reply=response?.choices?.[0]?.message?.content?.trim();
-if(reply)addAIMessage(reply,false);else addAIMessage("Je n'ai pas réussi à formuler une réponse. Réessaie.");
-$("aiStatus").textContent="Chip AI est prêt. 💙";
-}catch(error){
-console.error("Erreur de réponse Chip AI :",error);
-$("aiStatus").textContent="La réponse a échoué. Réessaie.";
-addAIMessage("Désolé, une erreur est survenue pendant ma réponse. Tu peux réessayer.");
-}finally{aiSending=false;$("aiSend").disabled=false;$("aiStart").disabled=false;input.focus()}
+addAIMessage(reply||"Je n'ai pas réussi à formuler une réponse. Réessaie.");$("aiStatus").textContent="Chip AI est prêt. 💙";
+}catch(error){console.error("Erreur de réponse Chip AI :",error);$("aiStatus").textContent="La réponse a échoué. Réessaie.";addAIMessage("Désolé, une erreur est survenue pendant ma réponse. Tu peux réessayer.")}
+finally{aiSending=false;$("aiSend").disabled=false;$("aiStart").disabled=false;input.focus()}
 }
-$("aiSend").onclick=sendAIMessage;
-$("aiInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendAIMessage()}});
-$("aiClear").onclick=()=>{
-if(!currentUser)return;
-if(!confirm("Effacer toute la conversation Chip AI de cet appareil ?"))return;
-aiHistory=[];saveAIHistory();renderAIHistory();$("aiStatus").textContent="Historique effacé.";
-};
+$("aiSend").onclick=sendAIMessage;$("aiInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendAIMessage()}});
+$("aiClear").onclick=()=>{if(!currentUser)return;if(!confirm("Effacer toute la conversation Chip AI de cet appareil ?"))return;aiHistory=[];saveAIHistory();renderAIHistory();$("aiStatus").textContent="Historique effacé."};
 
 /* AUTHENTIFICATION */
 function setAuthMode(mode){
-authMode=mode==="login"?"login":"signup";
-$("signupView").hidden=authMode!=="signup";
-$("loginView").hidden=authMode!=="login";
-$("showSignup").classList.toggle("secondary",authMode!=="signup");
-$("showLogin").classList.toggle("secondary",authMode!=="login");
-$("status").textContent="";
+authMode=mode==="login"?"login":"signup";$("signupView").hidden=authMode!=="signup";$("loginView").hidden=authMode!=="login";
+$("showSignup").classList.toggle("secondary",authMode!=="signup");$("showLogin").classList.toggle("secondary",authMode!=="login");$("status").textContent="";
 }
-$("showSignup").onclick=()=>setAuthMode("signup");
-$("showLogin").onclick=()=>setAuthMode("login");
-
+$("showSignup").onclick=()=>setAuthMode("signup");$("showLogin").onclick=()=>setAuthMode("login");
 async function refresh(){
-const {data:{session}}=await db.auth.getSession();
-currentUser=session?.user||null;
-$("auth").hidden=!!currentUser;$("app").hidden=!currentUser;
-$("navigation").hidden=!currentUser;$("logout").hidden=!currentUser;$("headerAvatar").hidden=!currentUser;
-if(currentUser){
-loadThemeMode();loadAIHistory();renderAIHistory();loadAvatar();
-await loadProfile();await loadConversations();showPage("messages");
-}else{
-currentProfile=null;acceptedFriends=[];activeConversation=null;activeFriend=null;activeGroup=false;chipGroups=[];aiHistory=[];
-renderAIHistory();loadThemeMode();stopCamera(false);stopMessageRefresh();
-setAuthMode("signup");loadAvatar();
-}
+const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
+$("auth").hidden=!!currentUser;$("app").hidden=!currentUser;$("navigation").hidden=!currentUser;$("logout").hidden=!currentUser;$("headerAvatar").hidden=!currentUser;
+if(currentUser){loadThemeMode();loadAIHistory();renderAIHistory();loadAvatar();await loadProfile();await loadConversations();showPage("messages")}
+else{currentProfile=null;acceptedFriends=[];activeConversation=null;activeFriend=null;activeGroup=false;chipGroups=[];aiHistory=[];renderAIHistory();loadThemeMode();stopCamera(false);stopMessageRefresh();setAuthMode("signup");loadAvatar()}
 icons();requestAnimationFrame(moveNavIndicator);
 }
 $("signup").onclick=async()=>{
@@ -1330,21 +709,17 @@ const {data:existing,error:searchError}=await db.from("profiles").select("id").i
 if(searchError){$("signup").disabled=false;$("status").textContent="Impossible de vérifier le pseudo : "+searchError.message;return}
 if(existing?.length){$("signup").disabled=false;$("status").textContent="Ce pseudo est déjà utilisé.";return}
 $("status").textContent="Création du compte...";
-const {error}=await db.auth.signUp({email,password,options:{data:{username}}});
-$("signup").disabled=false;
+const {error}=await db.auth.signUp({email,password,options:{data:{username}}});$("signup").disabled=false;
 if(error){$("status").textContent=error.message;return}
-$("status").textContent="Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";
-await refresh();
+$("status").textContent="Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";await refresh();
 };
 $("login").onclick=async()=>{
 const email=$("emailLogin").value.trim(),password=$("passwordLogin").value;
 if(!email||!password){$("status").textContent="Entre ton e-mail et ton mot de passe.";return}
 $("login").disabled=true;$("status").textContent="Connexion...";
-const {error}=await db.auth.signInWithPassword({email,password});
-$("login").disabled=false;
+const {error}=await db.auth.signInWithPassword({email,password});$("login").disabled=false;
 if(error){$("status").textContent=error.message;return}
-$("status").textContent="Connexion réussie !";
-await refresh();
+$("status").textContent="Connexion réussie !";await refresh();
 };
 $("logout").onclick=async()=>{stopCamera(false);await db.auth.signOut();await refresh()};
 
@@ -1357,16 +732,11 @@ if(state==="pending"){button.textContent="Demande déjà existante";return}
 if(state==="unknown"){button.disabled=false;button.textContent="Ajouter en ami";alert("Impossible de vérifier cette relation. Réessaie.");return}
 button.textContent="Envoi...";
 const {error}=await db.from("friend_requests").insert({sender_id:currentUser.id,receiver_id:userId,status:"pending"});
-if(error){
-if(error.code==="23505"){button.textContent="Demande déjà envoyée";return}
-button.disabled=false;button.textContent="Ajouter en ami";
-alert("Impossible d'envoyer la demande : "+error.message);return;
-}
+if(error){if(error.code==="23505"){button.textContent="Demande déjà envoyée";return}button.disabled=false;button.textContent="Ajouter en ami";alert("Impossible d'envoyer la demande : "+error.message);return}
 button.textContent="Demande envoyée ✓";
 }
 $("searchFriends").onclick=async()=>{
-const term=$("friendSearch").value.trim();
-$("friendResults").replaceChildren();
+const term=$("friendSearch").value.trim();$("friendResults").replaceChildren();
 if(term.length<2){$("friendResults").textContent="Entre au moins deux caractères.";return}
 $("friendResults").textContent="Recherche...";
 const {data,error}=await db.from("profiles").select("id,username,display_name").eq("discoverable",true).ilike("username","%"+term+"%").limit(10);
@@ -1375,30 +745,23 @@ if(error){$("friendResults").textContent="Erreur de recherche : "+error.message;
 const people=(data||[]).filter(p=>p.id!==currentUser.id);
 if(!people.length){$("friendResults").textContent="Aucun profil trouvé.";return}
 for(const p of people){
-const box=document.createElement("div");box.className="result";
-const name=document.createElement("strong");name.textContent=profileName(p);
-const button=document.createElement("button");button.textContent="Ajouter en ami";
-button.onclick=()=>sendFriendRequest(p.id,button);
+const box=document.createElement("div");box.className="result";const name=document.createElement("strong");name.textContent=profileName(p);
+const button=document.createElement("button");button.textContent="Ajouter en ami";button.onclick=()=>sendFriendRequest(p.id,button);
 box.append(name,document.createElement("br"),button);$("friendResults").append(box);
 }
 };
 async function loadFriendRequests(){
-if(!currentUser)return;
-const list=$("requestList");list.textContent="Chargement des demandes...";
+if(!currentUser)return;const list=$("requestList");list.textContent="Chargement des demandes...";
 const {data:requests,error}=await db.from("friend_requests").select("id,sender_id").eq("receiver_id",currentUser.id).eq("status","pending");
 list.replaceChildren();
 if(error){list.textContent="Impossible de charger les demandes : "+error.message;return}
 if(!requests?.length){list.textContent="Tu n'as pas encore de demande d'ami.";return}
 for(const request of requests){
-const p=await getProfileById(request.sender_id);
-const box=document.createElement("div");box.className="result";
-const name=document.createElement("strong");name.textContent=profileName(p);
-const desc=document.createElement("p");desc.textContent="Souhaite devenir ton ami.";
+const p=await getProfileById(request.sender_id),box=document.createElement("div");box.className="result";
+const name=document.createElement("strong");name.textContent=profileName(p);const desc=document.createElement("p");desc.textContent="Souhaite devenir ton ami.";
 const actions=document.createElement("div");actions.className="request-actions";
-const accept=document.createElement("button");accept.textContent="Accepter";
-const refuse=document.createElement("button");refuse.textContent="Refuser";refuse.className="danger";
-accept.onclick=()=>updateFriendRequest(request.id,"accepted",accept,refuse);
-refuse.onclick=()=>updateFriendRequest(request.id,"rejected",accept,refuse);
+const accept=document.createElement("button");accept.textContent="Accepter";const refuse=document.createElement("button");refuse.textContent="Refuser";refuse.className="danger";
+accept.onclick=()=>updateFriendRequest(request.id,"accepted",accept,refuse);refuse.onclick=()=>updateFriendRequest(request.id,"rejected",accept,refuse);
 actions.append(accept,refuse);box.append(name,desc,actions);list.append(box);
 }
 }
@@ -1406,68 +769,49 @@ async function updateFriendRequest(id,status,a,r){
 a.disabled=true;r.disabled=true;
 const {error}=await db.from("friend_requests").update({status}).eq("id",id).eq("receiver_id",currentUser.id).eq("status","pending");
 if(error){a.disabled=false;r.disabled=false;alert("Impossible de mettre à jour : "+error.message);return}
-await loadFriendRequests();
-if(status==="accepted")await loadConversations();
+await loadFriendRequests();if(status==="accepted")await loadConversations();
 }
 $("refreshRequests").onclick=loadFriendRequests;
-
 $("generateQR").onclick=()=>{
-if(!currentUser)return;
-const box=$("qrCode");box.replaceChildren();
+if(!currentUser)return;const box=$("qrCode");box.replaceChildren();
 if(typeof QRCode!=="function"){$("qrStatus").textContent="Le générateur QR Code n'a pas chargé. Recharge la page.";return}
 new QRCode(box,{text:"chipchat://user/"+currentUser.id,width:210,height:210,colorDark:"#10233d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
 box.hidden=false;$("qrStatus").textContent="Ton QR code personnel est prêt !";
 };
 
 async function startCamera(){
-if(cameraStarting||cameraStream)return;
-cameraStarting=true;$("cameraStatus").textContent="Activation de la caméra...";
+if(cameraStarting||cameraStream)return;cameraStarting=true;$("cameraStatus").textContent="Activation de la caméra...";
 $("scannedProfile").hidden=true;$("qrToast").hidden=true;lastScannedValue="";
 try{
 if(!navigator.mediaDevices?.getUserMedia)throw new Error("Caméra indisponible");
 cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cameraFacingMode}},audio:false});
-$("cameraVideo").srcObject=cameraStream;$("cameraVideo").hidden=false;
-await $("cameraVideo").play();
-const settings=cameraStream.getVideoTracks()[0]?.getSettings?.();
-$("cameraVideo").style.transform=settings?.facingMode==="user"?"scaleX(-1)":"none";
-$("switchCamera").disabled=false;$("takePhoto").disabled=false;
-$("cameraStatus").textContent="Caméra activée. Détection automatique des QR codes ChipChat.";
+$("cameraVideo").srcObject=cameraStream;$("cameraVideo").hidden=false;await $("cameraVideo").play();
+const settings=cameraStream.getVideoTracks()[0]?.getSettings?.();$("cameraVideo").style.transform=settings?.facingMode==="user"?"scaleX(-1)":"none";
+$("switchCamera").disabled=false;$("takePhoto").disabled=false;$("cameraStatus").textContent="Caméra activée. Détection automatique des QR codes ChipChat.";
 scanActive=true;scanQRFrame();
-}catch(e){
-cameraStream=null;
-$("cameraStatus").textContent="Impossible d'activer la caméra. Vérifie son autorisation et réessaie.";
-}
+}catch(e){cameraStream=null;$("cameraStatus").textContent="Impossible d'activer la caméra. Vérifie son autorisation et réessaie."}
 cameraStarting=false;
 }
 function scanQRFrame(){
 if(!scanActive||!cameraStream||!$("camera").classList.contains("active"))return;
 const video=$("cameraVideo");
 if(video.readyState>=video.HAVE_ENOUGH_DATA&&typeof jsQR==="function"&&video.videoWidth&&video.videoHeight){
-const canvas=document.createElement("canvas");
-canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-const ctx=canvas.getContext("2d",{willReadFrequently:true});
-ctx.drawImage(video,0,0);
-const data=ctx.getImageData(0,0,canvas.width,canvas.height);
-const code=jsQR(data.data,data.width,data.height);
+const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(video,0,0);
+const data=ctx.getImageData(0,0,canvas.width,canvas.height),code=jsQR(data.data,data.width,data.height);
 if(code?.data&&code.data!==lastScannedValue){lastScannedValue=code.data;handleScannedQR(code.data)}
 }
 if(scanActive)scanAnimation=requestAnimationFrame(scanQRFrame);
 }
-function stopScanner(){
-scanActive=false;
-if(scanAnimation)cancelAnimationFrame(scanAnimation);
-scanAnimation=null;
-}
+function stopScanner(){scanActive=false;if(scanAnimation)cancelAnimationFrame(scanAnimation);scanAnimation=null}
 async function handleScannedQR(value){
 const match=value.match(/^chipchat:\/\/user\/([0-9a-f-]{36})$/i);
 if(!match){lastScannedValue="";return}
-const id=match[1];
-if(id===currentUser.id){$("cameraStatus").textContent="C'est ton propre QR code !";lastScannedValue="";return}
+const id=match[1];if(id===currentUser.id){$("cameraStatus").textContent="C'est ton propre QR code !";lastScannedValue="";return}
 stopScanner();$("qrToast").hidden=true;$("cameraStatus").textContent="Recherche du profil...";
 const p=await getProfileById(id);
 if(!p){$("cameraStatus").textContent="Profil introuvable ou inaccessible.";lastScannedValue="";return}
-scannedUser=p;
-const state=await friendshipState(id);
+scannedUser=p;const state=await friendshipState(id);
 $("qrToastText").textContent=state==="accepted"?profileName(p)+" est déjà ton ami !":profileName(p)+" détecté !";
 $("qrToast").hidden=false;$("cameraStatus").textContent="Profil de "+profileName(p)+" détecté.";
 $("openScannedProfile").onclick=()=>openScannedUser(id);
@@ -1476,64 +820,51 @@ async function openScannedUser(id){
 $("qrToast").hidden=true;$("scannedProfile").hidden=false;$("scannedProfile").textContent="Recherche du profil...";
 const p=scannedUser?.id===id?scannedUser:await getProfileById(id);
 if(!p){$("scannedProfile").textContent="Profil introuvable ou inaccessible.";return}
-$("scannedProfile").replaceChildren();
-const title=document.createElement("strong");title.textContent=profileName(p);
-const desc=document.createElement("p");desc.textContent="Profil ChipChat";
-const button=document.createElement("button");
+$("scannedProfile").replaceChildren();const title=document.createElement("strong");title.textContent=profileName(p);
+const desc=document.createElement("p");desc.textContent="Profil ChipChat";const button=document.createElement("button");
 const state=await friendshipState(id);
 if(state==="accepted"){button.textContent="Déjà amis — ouvrir la discussion";button.onclick=()=>openConversation(p)}
 else{button.textContent=state==="pending"?"Demande déjà existante":"Ajouter en ami";button.disabled=state==="pending";button.onclick=()=>sendFriendRequest(id,button)}
 $("scannedProfile").append(title,desc,button);lastScannedValue="";
 }
 $("takePhoto").onclick=()=>{
-const video=$("cameraVideo");
-if(!cameraStream||!video.videoWidth)return;
-const canvas=document.createElement("canvas");
-canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-canvas.getContext("2d").drawImage(video,0,0);
-photoData=canvas.toDataURL("image/jpeg",.92);
-showPhotoPreview(photoData);$("cameraStatus").textContent="Photo prise !";
+const video=$("cameraVideo");if(!cameraStream||!video.videoWidth)return;
+const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+canvas.getContext("2d").drawImage(video,0,0);photoData=canvas.toDataURL("image/jpeg",.92);showPhotoPreview(photoData);$("cameraStatus").textContent="Photo prise !";
 };
 $("choosePhoto").onclick=()=>$("galleryInput").click();
 $("galleryInput").onchange=e=>{
-const file=e.target.files?.[0];
-if(!file)return;
+const file=e.target.files?.[0];if(!file)return;
 if(!file.type.startsWith("image/")){$("cameraStatus").textContent="Choisis un fichier image.";return}
-const reader=new FileReader();
-reader.onload=()=>{photoData=reader.result;showPhotoPreview(photoData);$("cameraStatus").textContent="Photo sélectionnée dans ta galerie."};
-reader.onerror=()=>$("cameraStatus").textContent="Impossible de lire cette photo.";
-reader.readAsDataURL(file);e.target.value="";
+const reader=new FileReader();reader.onload=()=>{photoData=reader.result;showPhotoPreview(photoData);$("cameraStatus").textContent="Photo sélectionnée dans ta galerie."};
+reader.onerror=()=>$("cameraStatus").textContent="Impossible de lire cette photo.";reader.readAsDataURL(file);e.target.value="";
 };
-function showPhotoPreview(src){
-$("photoPreview").src=src;$("photoPreview").hidden=false;$("photoActions").hidden=false;
-}
-$("retakePhoto").onclick=()=>{
-$("photoPreview").hidden=true;$("photoActions").hidden=true;
-$("photoPreview").removeAttribute("src");photoData=null;
-};
-$("downloadPhoto").onclick=()=>{
-if(!photoData)return;
-const a=document.createElement("a");a.href=photoData;a.download="ChipChat-photo.jpg";a.click();
-};
-async function switchCamera(){
-cameraFacingMode=cameraFacingMode==="user"?"environment":"user";
-stopCamera(false);await startCamera();
-}
+function showPhotoPreview(src){$("photoPreview").src=src;$("photoPreview").hidden=false;$("photoActions").hidden=false}
+$("retakePhoto").onclick=()=>{$("photoPreview").hidden=true;$("photoActions").hidden=true;$("photoPreview").removeAttribute("src");photoData=null};
+$("downloadPhoto").onclick=()=>{if(!photoData)return;const a=document.createElement("a");a.href=photoData;a.download="ChipChat-photo.jpg";a.click()};
+async function switchCamera(){cameraFacingMode=cameraFacingMode==="user"?"environment":"user";stopCamera(false);await startCamera()}
 function stopCamera(show=true){
-stopScanner();
-if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
-cameraStream=null;cameraStarting=false;
-$("cameraVideo").srcObject=null;$("cameraVideo").hidden=true;
-$("switchCamera").disabled=true;$("takePhoto").disabled=true;$("qrToast").hidden=true;
+stopScanner();if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;cameraStarting=false;
+$("cameraVideo").srcObject=null;$("cameraVideo").hidden=true;$("switchCamera").disabled=true;$("takePhoto").disabled=true;$("qrToast").hidden=true;
 if(show)$("cameraStatus").textContent="Caméra fermée.";
 }
-$("switchCamera").onclick=switchCamera;
-$("stopCamera").onclick=()=>stopCamera(true);
-
+$("switchCamera").onclick=switchCamera;$("stopCamera").onclick=()=>stopCamera(true);
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
-refresh();
-icons();
+refresh();icons();
 </script>
+
+<!-- Interface de recadrage de la photo du groupe -->
+<div id="cropOverlay" class="crop-overlay" hidden>
+<div class="crop-card">
+<h2>Recadrer la photo du groupe</h2>
+<p>Déplace la photo pour choisir la partie qui apparaîtra dans le cercle.</p>
+<div id="cropStage" class="crop-stage">
+<img id="cropImage" alt="Photo à recadrer">
+<div class="crop-circle"></div>
+</div>
+<div class="crop-actions"><button id="cropCancel" class="secondary">Annuler</button><button id="cropApply">Utiliser cette photo</button></div>
+</div>
+</div>
 </body>
 </html>
