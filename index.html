@@ -68,9 +68,6 @@ nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}na
 .chat-header{display:flex;align-items:center;gap:10px;margin-bottom:15px}.chat-header button{padding:10px 12px}
 .chat-header-avatar{width:48px;height:48px;padding:0;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:20px}
 .chat-header-avatar img{width:100%;height:100%;object-fit:cover}.chat-header-title{min-width:0;flex:1}.chat-header-title p{margin:4px 0 0}
-.chat-call-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.chat-call-actions button{width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center}
-.chat-call-actions i{width:19px;height:19px}
 .chat-messages{display:flex;flex-direction:column;gap:9px;min-height:180px;max-height:52vh;overflow-y:auto;padding:8px 2px}
 .bubble{max-width:82%;padding:11px 14px;border-radius:17px;background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere;border:1px solid var(--border)}
 .bubble.mine{background:var(--accent);color:#102a46;border-color:rgba(255,255,255,.35);align-self:flex-end}
@@ -78,6 +75,17 @@ nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}na
 .bubble.mine .bubble-sender{color:#102a46}
 .bubble small{display:block;font-size:11px;opacity:.75;margin-top:5px}
 .chat-compose{display:flex;gap:8px;align-items:center;margin-top:12px}.chat-compose textarea{flex:1;margin:0}.chat-compose button{min-height:48px}
+.call-actions{display:flex;gap:7px;align-items:center}
+.call-actions button{padding:10px 12px;min-width:42px}
+#callPanel{position:fixed;inset:0;z-index:90;background:rgba(3,12,25,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+.call-card{width:min(520px,100%);background:#10243b;color:white;border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:16px;text-align:center;box-shadow:0 20px 70px #0008}
+.call-videos{position:relative;overflow:hidden;background:#050b12;border-radius:17px;min-height:230px}
+#remoteCallVideo{width:100%;height:290px;object-fit:cover;display:block}
+#localCallVideo{position:absolute;right:10px;bottom:10px;width:100px;height:135px;object-fit:cover;border:2px solid white;border-radius:13px;background:#172b45}
+.call-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.call-controls button{min-width:52px}
+#incomingCall{position:fixed;inset:0;z-index:95;background:rgba(3,12,25,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.incoming-card{width:min(390px,100%);background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:24px;padding:22px;text-align:center;backdrop-filter:blur(25px)}
 .ai-heading{display:flex;align-items:center;gap:12px}.ai-avatar{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:17px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 45%,white),var(--accent));font-size:24px;flex-shrink:0;box-shadow:inset 0 1px 2px white,0 5px 16px rgba(var(--accent-rgb),.2)}
 .ai-messages{display:flex;flex-direction:column;gap:12px;min-height:250px;max-height:55vh;overflow-y:auto;padding:12px 2px}
 .ai-bubble{max-width:88%;padding:13px 15px;border-radius:18px;background:var(--panel2);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;border:1px solid var(--border)}
@@ -118,28 +126,8 @@ nav button i{width:21px;height:21px;stroke-width:2.1;transition:transform .3s}na
 #cropImage{position:absolute;max-width:none;max-height:none;user-select:none;touch-action:none}
 .crop-circle{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 0 49%,rgba(0,0,0,.55) 50% 100%)}
 .crop-circle::after{content:"";position:absolute;width:min(75vw,260px);height:min(75vw,260px);max-height:260px;max-width:260px;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
-
-/* APPELS AUDIO ET VIDEO */
-.call-overlay{position:fixed;inset:0;z-index:200;background:rgba(3,12,25,.82);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.call-card{width:min(520px,100%);padding:22px;border-radius:26px;background:var(--panel);color:var(--text);border:1px solid var(--border);box-shadow:0 20px 70px rgba(0,0,0,.35);text-align:center}
-.call-card h2{margin:0 0 8px}.call-card p{margin:8px 0 16px}
-.call-videos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;border-radius:18px;overflow:hidden}
-.call-videos video{width:100%;height:190px;object-fit:cover;background:#071426;border-radius:14px}
-.call-videos.audio-only{display:none}
-.call-videos.audio-only video{display:none}
-.call-videos audio{display:none}
-.call-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}
-.call-actions button{min-width:105px;display:flex;align-items:center;justify-content:center;gap:7px}
-.call-actions button i{width:18px;height:18px}
-#incomingCallActions button{min-width:120px}
-#hangupCall{background:#b83249;color:white;border-color:#e87989}
-.call-note{font-size:12px;margin-top:14px!important}
-@media(max-width:480px){
-nav{width:calc(100% - 18px);padding:6px}nav button{font-size:9px}nav button i{width:20px;height:20px}
-.color-grid{grid-template-columns:repeat(3,1fr)}.theme-options{gap:6px}.avatar-stage{height:275px}.header-avatar{width:54px;height:54px}.group-wallpapers{gap:6px}
-.chat-call-actions{gap:4px}.chat-call-actions button{width:38px;height:38px;padding:0}
-.call-card{padding:17px}.call-videos video{height:150px}
-}
+.crop-actions{display:flex;gap:8px}.crop-actions button{flex:1}
+@media(max-width:480px){nav{width:calc(100% - 18px);padding:6px}nav button{font-size:9px}nav button i{width:20px;height:20px}.color-grid{grid-template-columns:repeat(3,1fr)}.theme-options{gap:6px}.avatar-stage{height:275px}.header-avatar{width:54px;height:54px}.group-wallpapers{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -174,15 +162,7 @@ nav{width:calc(100% - 18px);padding:6px}nav button{font-size:9px}nav button i{wi
 <div id="avatarEditor" hidden><h2>Personnalisation 🎨</h2><p>Choisis l'apparence de ton ChipAvatar.</p><h3>Teint</h3><div class="avatar-options" id="skinOptions"></div><h3>Cheveux</h3><div class="avatar-options" id="hairOptions"></div><h3>Tenue</h3><div class="avatar-options" id="outfitOptions"></div><h3>Accessoires</h3><div class="avatar-options" id="accessoryOptions"></div><p id="avatarStatus" class="status"></p></div>
 </div></div>
 <div id="chat" class="page"><div class="panel">
-<div class="chat-header">
-<button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button>
-<button id="chatHeaderAvatar" class="chat-header-avatar" aria-label="Ouvrir les paramètres de la conversation" aria-expanded="false">C</button>
-<div class="chat-header-title"><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div>
-<div class="chat-call-actions">
-<button id="audioCallButton" class="secondary" aria-label="Appel audio" title="Appel audio"><i data-lucide="phone"></i></button>
-<button id="videoCallButton" class="secondary" aria-label="Appel vidéo" title="Appel vidéo"><i data-lucide="video"></i></button>
-</div>
-</div>
+<div class="chat-header"><button id="backToMessages" class="secondary"><i data-lucide="arrow-left"></i></button><button id="chatHeaderAvatar" class="chat-header-avatar" aria-label="Ouvrir les paramètres de la conversation" aria-expanded="false">C</button><div class="chat-header-title"><strong id="chatTitle">Conversation</strong><p id="chatSubtitle">ChipChat</p></div><div class="call-actions"><button id="audioCallBtn" class="secondary" aria-label="Appel audio" title="Appel audio">📞</button><button id="videoCallBtn" class="secondary" aria-label="Appel vidéo" title="Appel vidéo">📹</button></div></div>
 <div id="chatMessages" class="chat-messages"><p>Chargement des messages...</p></div>
 <div class="chat-compose"><textarea id="messageInput" rows="1" maxlength="4000" placeholder="Écris ton message..."></textarea><button id="sendMessage" aria-label="Envoyer"><i data-lucide="send"></i></button></div><p id="chatStatus" class="status"></p>
 <div class="chat-wallpaper-panel" id="chatAppearancePanel">
@@ -206,8 +186,31 @@ nav{width:calc(100% - 18px);padding:6px}nav button{font-size:9px}nav button i{wi
 </section>
 </main>
 <nav id="navigation" hidden aria-label="Navigation principale"><div id="navIndicator"></div><button class="active" data-page="messages"><i data-lucide="message-circle"></i><span>Messages</span></button><button data-page="friends"><i data-lucide="users"></i><span>Amis</span></button><button data-page="requests"><i data-lucide="user-plus"></i><span>Demandes</span></button><button data-page="camera"><i data-lucide="camera"></i><span>Caméra</span></button><button data-page="chipai"><i data-lucide="sparkles"></i><span>Chip AI</span></button><button data-page="profile"><i data-lucide="user-round"></i><span>Profil</span></button></nav>
-
-<!-- Interface de recadrage de la photo du groupe -->
+<div id="callPanel" hidden>
+<div class="call-card">
+<h2 id="callTitle">Appel ChipChat</h2>
+<p id="callStatusText">Connexion...</p>
+<div class="call-videos">
+<video id="remoteCallVideo" autoplay playsinline></video>
+<video id="localCallVideo" autoplay playsinline muted hidden></video>
+</div>
+<div class="call-controls">
+<button id="muteCallBtn" class="secondary">🎙️ Couper micro</button>
+<button id="cameraCallBtn" class="secondary">📷 Couper caméra</button>
+<button id="hangupCallBtn" class="danger">Raccrocher</button>
+</div>
+</div>
+</div>
+<div id="incomingCall" hidden>
+<div class="incoming-card">
+<h2>Appel entrant 📞</h2>
+<p id="incomingCallName">Quelqu'un t'appelle</p>
+<div class="actions">
+<button id="acceptCallBtn">Répondre</button>
+<button id="declineCallBtn" class="danger">Refuser</button>
+</div>
+</div>
+</div>
 <div id="cropOverlay" class="crop-overlay" hidden>
 <div class="crop-card">
 <h2>Recadrer la photo du groupe</h2>
@@ -219,30 +222,6 @@ nav{width:calc(100% - 18px);padding:6px}nav button{font-size:9px}nav button i{wi
 <div class="crop-actions"><button id="cropCancel" class="secondary">Annuler</button><button id="cropApply">Utiliser cette photo</button></div>
 </div>
 </div>
-
-<!-- Interface des appels -->
-<div id="callOverlay" class="call-overlay" hidden>
-<div class="call-card">
-<h2 id="callTitle">Appel ChipChat</h2>
-<p id="callStatus">Préparation de l'appel...</p>
-<div id="callVideos" class="call-videos">
-<video id="remoteCallVideo" autoplay playsinline></video>
-<video id="localCallVideo" autoplay playsinline muted></video>
-<audio id="remoteCallAudio" autoplay></audio>
-</div>
-<div id="incomingCallActions" class="call-actions" hidden>
-<button id="acceptCall">Accepter</button>
-<button id="declineCall" class="danger">Refuser</button>
-</div>
-<div id="activeCallActions" class="call-actions" hidden>
-<button id="toggleCallMic" class="secondary"><i data-lucide="mic"></i> Micro</button>
-<button id="toggleCallCamera" class="secondary"><i data-lucide="video"></i> Caméra</button>
-<button id="hangupCall" class="danger"><i data-lucide="phone-off"></i> Raccrocher</button>
-</div>
-<p class="call-note">Utilise les appels uniquement avec des personnes que tu connais et en qui tu as confiance.</p>
-</div>
-</div>
-
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
 const SUPABASE_URL="https://kwmhmogusldfbxdnqend.supabase.co";
@@ -257,12 +236,247 @@ let activeGroup=false,chipGroups=[],selectedWallpaper="";
 let aiSending=false,aiEngine=null,aiLoading=false,aiHistory=[];
 let themeMode="system";
 
-/* VARIABLES DES APPELS */
-let currentCall=null;
-let incomingCallChannel=null;
-let pendingIncomingCall=null;
-const CALL_STUN_SERVERS=[{urls:"stun:stun.l.google.com:19302"}];
-// Pour une meilleure connexion entre tous les réseaux, un service TURN devra être configuré.
+/* APPELS AUDIO ET VIDEO */
+let peerConnection=null,localCallStream=null,activeCallId=null;
+let callChannel=null,incomingChannel=null,incomingCallData=null;
+let callCallerId=null,callCalleeId=null,callVideoMode=false;
+let callMuted=false,callCameraOff=false,pendingIce=[];
+let callReady=false,callEnding=false;
+
+const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
+
+function callStatus(message){$("callStatusText").textContent=message}
+
+async function sendCallSignal(type,payload={}){
+if(!activeCallId||!currentUser||!callCallerId||!callCalleeId)return;
+const {error}=await db.from("call_signals").insert({
+call_id:activeCallId,
+caller_id:callCallerId,
+callee_id:callCalleeId,
+sender_id:currentUser.id,
+event_type:type,
+payload
+});
+if(error)throw error;
+}
+
+function closeCallChannel(){
+if(callChannel){db.removeChannel(callChannel);callChannel=null}
+}
+
+function stopCallMedia(){
+if(localCallStream){localCallStream.getTracks().forEach(track=>track.stop());localCallStream=null}
+if(peerConnection){peerConnection.ontrack=null;peerConnection.onicecandidate=null;peerConnection.onconnectionstatechange=null;peerConnection.close();peerConnection=null}
+$("remoteCallVideo").srcObject=null;
+$("localCallVideo").srcObject=null;
+$("localCallVideo").hidden=true;
+}
+
+function finishCall(){
+callEnding=true;
+closeCallChannel();
+stopCallMedia();
+activeCallId=null;callCallerId=null;callCalleeId=null;
+incomingCallData=null;pendingIce=[];callReady=false;
+callMuted=false;callCameraOff=false;
+$("callPanel").hidden=true;
+$("incomingCall").hidden=true;
+$("muteCallBtn").textContent="🎙️ Couper micro";
+$("cameraCallBtn").textContent="📷 Couper caméra";
+callEnding=false;
+}
+
+async function hangupCall(){
+if(!activeCallId){finishCall();return}
+try{await sendCallSignal("hangup",{})}catch(error){console.warn("Signal de fin d'appel :",error)}
+finishCall();
+}
+
+async function rejectCall(){
+if(!incomingCallData)return;
+const data=incomingCallData;
+activeCallId=data.call_id;
+callCallerId=data.caller_id;
+callCalleeId=data.callee_id;
+try{await sendCallSignal("reject",{})}catch(error){console.warn(error)}
+finishCall();
+}
+
+function processIce(candidate){
+if(!peerConnection||!peerConnection.remoteDescription){pendingIce.push(candidate);return}
+peerConnection.addIceCandidate(new RTCIceCandidate(candidate)).catch(error=>console.warn("ICE :",error));
+}
+
+async function flushIce(){
+if(!peerConnection?.remoteDescription)return;
+const queued=pendingIce.splice(0);
+for(const candidate of queued){
+try{await peerConnection.addIceCandidate(new RTCIceCandidate(candidate))}
+catch(error){console.warn("ICE en attente :",error)}
+}
+}
+
+function listenToCall(callId){
+closeCallChannel();
+callChannel=db.channel("chipchat-call-"+callId)
+.on("postgres_changes",{
+event:"INSERT",schema:"public",table:"call_signals",
+filter:"call_id=eq."+callId
+},async payload=>{
+const signal=payload.new;
+if(!signal||signal.sender_id===currentUser?.id||signal.call_id!==activeCallId)return;
+try{
+if(signal.event_type==="answer"&&peerConnection){
+await peerConnection.setRemoteDescription(new RTCSessionDescription(signal.payload.answer));
+await flushIce();
+callStatus("Appel connecté 💙");
+}
+else if(signal.event_type==="ice"&&signal.payload?.candidate){
+processIce(signal.payload.candidate);
+}
+else if(signal.event_type==="hangup"||signal.event_type==="reject"){
+finishCall();
+}
+}catch(error){console.error("Signal d'appel :",error);callStatus("Erreur pendant la connexion.");}
+})
+.subscribe();
+}
+
+async function createPeer(){
+peerConnection=new RTCPeerConnection(rtcConfig);
+localCallStream.getTracks().forEach(track=>peerConnection.addTrack(track,localCallStream));
+peerConnection.ontrack=event=>{
+const stream=event.streams?.[0];
+if(stream){$("remoteCallVideo").srcObject=stream}
+};
+peerConnection.onicecandidate=event=>{
+if(event.candidate){
+sendCallSignal("ice",{candidate:event.candidate.toJSON()}).catch(error=>console.warn(error));
+}
+};
+peerConnection.onconnectionstatechange=()=>{
+if(!peerConnection)return;
+const state=peerConnection.connectionState;
+if(state==="connected")callStatus("Appel connecté 💙");
+if(state==="connecting")callStatus("Connexion en cours...");
+if(state==="failed")callStatus("Connexion impossible. Vérifie ton réseau.");
+if(state==="disconnected")callStatus("Connexion interrompue...");
+};
+}
+
+async function startCall(video){
+if(!currentUser||!activeFriend||activeGroup||!activeConversation){
+alert("Ouvre d'abord une conversation privée avec un ami.");
+return;
+}
+if(activeCallId){alert("Un appel est déjà en cours.");return}
+if(await friendshipState(activeFriend.id)!=="accepted"){
+alert("Tu dois être ami avec cette personne pour l'appeler.");return;
+}
+if(!navigator.mediaDevices?.getUserMedia){
+alert("Les appels nécessitent un navigateur compatible et une connexion sécurisée HTTPS.");return;
+}
+callVideoMode=!!video;
+callCallerId=currentUser.id;
+callCalleeId=activeFriend.id;
+activeCallId=crypto.randomUUID();
+$("callTitle").textContent=video?"Appel vidéo ChipChat":"Appel audio ChipChat";
+$("callPanel").hidden=false;
+callStatus("Activation du micro...");
+try{
+localCallStream=await navigator.mediaDevices.getUserMedia({audio:true,video:callVideoMode});
+$("localCallVideo").srcObject=localCallStream;
+$("localCallVideo").hidden=!callVideoMode;
+await createPeer();
+listenToCall(activeCallId);
+const offer=await peerConnection.createOffer();
+await peerConnection.setLocalDescription(offer);
+await sendCallSignal("offer",{offer:peerConnection.localDescription.toJSON(),video:callVideoMode});
+callStatus("Appel envoyé. En attente de réponse...");
+}catch(error){
+console.error("Démarrage appel :",error);
+alert("Impossible de démarrer l'appel. Vérifie les autorisations du micro et de la caméra.");
+finishCall();
+}
+}
+
+async function acceptCall(){
+const data=incomingCallData;
+if(!data||!currentUser)return;
+$("incomingCall").hidden=true;
+activeCallId=data.call_id;
+callCallerId=data.caller_id;
+callCalleeId=data.callee_id;
+callVideoMode=!!data.payload?.video;
+$("callTitle").textContent=callVideoMode?"Appel vidéo ChipChat":"Appel audio ChipChat";
+$("callPanel").hidden=false;
+callStatus("Activation du micro...");
+try{
+localCallStream=await navigator.mediaDevices.getUserMedia({audio:true,video:callVideoMode});
+$("localCallVideo").srcObject=localCallStream;
+$("localCallVideo").hidden=!callVideoMode;
+await createPeer();
+listenToCall(activeCallId);
+await peerConnection.setRemoteDescription(new RTCSessionDescription(data.payload.offer));
+await flushIce();
+const answer=await peerConnection.createAnswer();
+await peerConnection.setLocalDescription(answer);
+await sendCallSignal("answer",{answer:peerConnection.localDescription.toJSON()});
+callStatus("Connexion en cours...");
+}catch(error){
+console.error("Réponse à l'appel :",error);
+alert("Impossible de répondre. Vérifie les autorisations du micro et de la caméra.");
+finishCall();
+}
+}
+
+async function startIncomingListener(){
+if(!currentUser)return;
+if(incomingChannel){db.removeChannel(incomingChannel);incomingChannel=null}
+const userId=currentUser.id;
+incomingChannel=db.channel("chipchat-incoming-"+userId)
+.on("postgres_changes",{
+event:"INSERT",schema:"public",table:"call_signals",
+filter:"callee_id=eq."+userId
+},async payload=>{
+const signal=payload.new;
+if(!signal||signal.event_type!=="offer"||signal.sender_id===userId)return;
+if(activeCallId||incomingCallData)return;
+const state=await friendshipState(signal.sender_id);
+if(state!=="accepted")return;
+const caller=await getProfileById(signal.sender_id);
+incomingCallData=signal;
+$("incomingCallName").textContent=(profileName(caller)||"Un ami")+" t'appelle.";
+$("incomingCall").hidden=false;
+})
+.subscribe();
+}
+
+function stopIncomingListener(){
+if(incomingChannel){db.removeChannel(incomingChannel);incomingChannel=null}
+}
+
+$("audioCallBtn").onclick=()=>startCall(false);
+$("videoCallBtn").onclick=()=>startCall(true);
+$("acceptCallBtn").onclick=acceptCall;
+$("declineCallBtn").onclick=rejectCall;
+$("hangupCallBtn").onclick=hangupCall;
+
+$("muteCallBtn").onclick=()=>{
+if(!localCallStream)return;
+callMuted=!callMuted;
+localCallStream.getAudioTracks().forEach(track=>track.enabled=!callMuted);
+$("muteCallBtn").textContent=callMuted?"🎙️ Activer micro":"🎙️ Couper micro";
+};
+
+$("cameraCallBtn").onclick=()=>{
+if(!localCallStream||!callVideoMode)return;
+callCameraOff=!callCameraOff;
+localCallStream.getVideoTracks().forEach(track=>track.enabled=!callCameraOff);
+$("cameraCallBtn").textContent=callCameraOff?"📷 Activer caméra":"📷 Couper caméra";
+};
+
+const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
 function icons(){if(window.lucide)lucide.createIcons()}
 
 /* NAVIGATION */
@@ -284,7 +498,6 @@ if(save)try{localStorage.setItem(themeStorageKey(),mode)}catch(e){}
 function loadThemeMode(){let saved="system";try{saved=localStorage.getItem(themeStorageKey())||"system"}catch(e){}applyThemeMode(saved,false)}
 document.querySelectorAll(".theme-choice").forEach(b=>b.onclick=()=>applyThemeMode(b.dataset.themeMode,true));
 systemTheme.addEventListener?.("change",()=>{if(themeMode==="system")applyThemeMode("system",false)});
-const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
 
 /* CHIPSTYLE */
 function applyColor(color){
@@ -319,337 +532,6 @@ if(!currentUser||!userId)return "none";
 const {data,error}=await db.from("friend_requests").select("id,sender_id,receiver_id,status").or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${userId}),and(sender_id.eq.${userId},receiver_id.eq.${currentUser.id})`).in("status",["pending","accepted"]).limit(1);
 if(error)return "unknown";if(!data?.length)return "none";return data[0].status==="accepted"?"accepted":"pending";
 }
-
-/* APPELS AUDIO ET VIDEO */
-function setCallStatus(message){$("callStatus").textContent=message}
-function showCallOverlay(title,status){
-$("callTitle").textContent=title||"Appel ChipChat";
-setCallStatus(status||"");
-$("callOverlay").hidden=false;
-}
-function waitForChannel(channel){
-return new Promise((resolve,reject)=>{
-let finished=false;
-const timeout=setTimeout(()=>{if(!finished){finished=true;reject(new Error("La connexion aux appels a expiré. Réessaie."))}},12000);
-channel.subscribe(status=>{
-if(status==="SUBSCRIBED"&&!finished){finished=true;clearTimeout(timeout);resolve(channel)}
-if((status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED")&&!finished){finished=true;clearTimeout(timeout);reject(new Error("Impossible de connecter le service d'appel : "+status))}
-});
-});
-}
-async function insertCallSignal(type,payload=null){
-if(!currentCall||!currentUser)throw new Error("Aucun appel actif.");
-const {error}=await db.from("call_signals").insert({
-call_id:currentCall.id,
-caller_id:currentCall.callerId,
-callee_id:currentCall.calleeId,
-sender_id:currentUser.id,
-event_type:type,
-payload
-});
-if(error)throw error;
-}
-async function subscribeToCall(call){
-const channel=db.channel("chipchat-call-"+call.id+"-"+currentUser.id);
-channel.on("postgres_changes",{
-event:"INSERT",schema:"public",table:"call_signals",filter:"call_id=eq."+call.id
-},async payload=>{
-const signal=payload.new;
-if(!currentCall||currentCall.id!==signal.call_id||signal.sender_id===currentUser.id)return;
-try{await handleCallSignal(signal)}catch(error){
-console.error("Erreur signal d'appel :",error);
-setCallStatus("Un problème est survenu pendant l'appel : "+error.message);
-}
-});
-await waitForChannel(channel);
-call.channel=channel;
-}
-function attachRemoteStream(stream){
-if(!currentCall)return;
-currentCall.remoteStream=stream;
-if(currentCall.mode==="video"){
-$("remoteCallVideo").srcObject=stream;
-$("remoteCallVideo").hidden=false;
-$("remoteCallAudio").srcObject=null;
-$("callVideos").classList.remove("audio-only");
-}else{
-$("remoteCallAudio").srcObject=stream;
-$("remoteCallVideo").srcObject=null;
-$("callVideos").classList.add("audio-only");
-}
-}
-async function setupPeerConnection(call){
-const pc=new RTCPeerConnection({iceServers:CALL_STUN_SERVERS});
-call.pc=pc;
-call.remoteDescriptionSet=false;
-call.iceQueue=[];
-call.localStream.getTracks().forEach(track=>pc.addTrack(track,call.localStream));
-pc.onicecandidate=async event=>{
-if(!event.candidate||!currentCall||currentCall.id!==call.id)return;
-try{await insertCallSignal("ice",event.candidate.toJSON())}
-catch(error){console.error("Envoi ICE impossible :",error)}
-};
-pc.ontrack=event=>{
-if(!currentCall||currentCall.id!==call.id)return;
-const stream=event.streams?.[0];
-if(stream)attachRemoteStream(stream);
-else{
-if(!call.remoteStream)call.remoteStream=new MediaStream();
-call.remoteStream.addTrack(event.track);attachRemoteStream(call.remoteStream);
-}
-};
-pc.onconnectionstatechange=()=>{
-if(!currentCall||currentCall.id!==call.id)return;
-if(pc.connectionState==="connected")setCallStatus("Appel connecté 💙");
-if(pc.connectionState==="failed")setCallStatus("Connexion impossible. Le réseau ne permet peut-être pas cet appel.");
-if(pc.connectionState==="disconnected")setCallStatus("Connexion interrompue...");
-if(pc.connectionState==="closed")setCallStatus("Appel terminé.");
-};
-}
-async function applyRemoteDescription(description){
-if(!currentCall?.pc)return;
-await currentCall.pc.setRemoteDescription(new RTCSessionDescription(description));
-currentCall.remoteDescriptionSet=true;
-const queued=currentCall.iceQueue.splice(0);
-for(const candidate of queued){
-try{await currentCall.pc.addIceCandidate(new RTCIceCandidate(candidate))}
-catch(error){console.warn("Candidat ICE ignoré :",error)}
-}
-}
-async function handleCallSignal(signal){
-if(!currentCall||currentCall.id!==signal.call_id)return;
-const payload=signal.payload;
-if(signal.event_type==="accept"&&currentCall.role==="caller"){
-setCallStatus("Ton ami a accepté. Connexion...");
-const offer=await currentCall.pc.createOffer();
-await currentCall.pc.setLocalDescription(offer);
-await insertCallSignal("offer",currentCall.pc.localDescription.toJSON());
-return;
-}
-if(signal.event_type==="offer"&&currentCall.role==="callee"){
-await applyRemoteDescription(payload);
-const answer=await currentCall.pc.createAnswer();
-await currentCall.pc.setLocalDescription(answer);
-await insertCallSignal("answer",currentCall.pc.localDescription.toJSON());
-setCallStatus("Connexion de l'appel...");
-return;
-}
-if(signal.event_type==="answer"&&currentCall.role==="caller"){
-await applyRemoteDescription(payload);
-setCallStatus("Connexion de l'appel...");
-return;
-}
-if(signal.event_type==="ice"&&payload){
-if(currentCall.remoteDescriptionSet){
-try{await currentCall.pc.addIceCandidate(new RTCIceCandidate(payload))}
-catch(error){console.warn("Candidat ICE ignoré :",error)}
-}else currentCall.iceQueue.push(payload);
-return;
-}
-if(signal.event_type==="decline"){
-setCallStatus("Ton ami a refusé l'appel.");
-await closeCall(false);
-return;
-}
-if(signal.event_type==="hangup"){
-setCallStatus("L'appel est terminé.");
-await closeCall(false);
-}
-}
-async function startOutgoingCall(mode){
-if(!currentUser||!activeFriend||!activeConversation||activeGroup){
-alert("Les appels sont disponibles uniquement dans une conversation privée entre amis.");
-return;
-}
-if(currentCall){alert("Un appel est déjà en cours.");return}
-if(await friendshipState(activeFriend.id)!=="accepted"){
-alert("Tu dois être ami avec cette personne pour l'appeler.");return;
-}
-if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection){
-alert("Les appels ne sont pas pris en charge par ce navigateur.");
-return;
-}
-const friend=activeFriend;
-const call={
-id:crypto.randomUUID(),
-callerId:currentUser.id,
-calleeId:friend.id,
-friend,
-role:"caller",
-mode,
-pc:null,
-localStream:null,
-remoteStream:null,
-channel:null,
-remoteDescriptionSet:false,
-iceQueue:[]
-};
-currentCall=call;
-showCallOverlay(mode==="video"?"Appel vidéo avec "+profileName(friend):"Appel audio avec "+profileName(friend),"Activation du micro...");
-$("incomingCallActions").hidden=true;
-$("activeCallActions").hidden=true;
-$("callVideos").classList.toggle("audio-only",mode==="audio");
-try{
-call.localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:mode==="video"});
-if(!currentCall||currentCall.id!==call.id)return;
-if(mode==="video")$("localCallVideo").srcObject=call.localStream;
-await setupPeerConnection(call);
-setCallStatus("Appel en cours...");
-await subscribeToCall(call);
-await insertCallSignal("invite",{mode,username:profileName(currentProfile)});
-$("activeCallActions").hidden=false;
-$("toggleCallCamera").hidden=mode!=="video";
-setCallStatus("Appel envoyé. En attente de réponse...");
-}catch(error){
-console.error("Démarrage de l'appel impossible :",error);
-setCallStatus("Impossible de démarrer l'appel : "+(error.message||"Erreur inconnue"));
-setTimeout(()=>{if(currentCall?.id===call.id)closeCall(false)},2200);
-}
-}
-async function acceptIncomingCall(){
-if(!pendingIncomingCall||currentCall)return;
-const invite=pendingIncomingCall;
-const call={
-id:invite.call_id,
-callerId:invite.caller_id,
-calleeId:invite.callee_id,
-friend:invite.friend,
-role:"callee",
-mode:invite.mode||"audio",
-pc:null,
-localStream:null,
-remoteStream:null,
-channel:null,
-remoteDescriptionSet:false,
-iceQueue:[]
-};
-currentCall=call;
-$("acceptCall").disabled=true;
-setCallStatus("Activation du micro...");
-try{
-call.localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:call.mode==="video"});
-if(!currentCall||currentCall.id!==call.id)return;
-if(call.mode==="video")$("localCallVideo").srcObject=call.localStream;
-await setupPeerConnection(call);
-await subscribeToCall(call);
-pendingIncomingCall=null;
-$("incomingCallActions").hidden=true;
-$("activeCallActions").hidden=false;
-$("toggleCallCamera").hidden=call.mode!=="video";
-setCallStatus("Appel accepté. Connexion...");
-await insertCallSignal("accept",{});
-}catch(error){
-console.error("Acceptation de l'appel impossible :",error);
-setCallStatus("Impossible d'accepter l'appel : "+(error.message||"Erreur inconnue"));
-try{await insertCallSignal("decline",{reason:"media_unavailable"})}catch(e){}
-setTimeout(()=>closeCall(false),2200);
-}
-finally{$("acceptCall").disabled=false}
-}
-async function declineIncomingCall(){
-if(!pendingIncomingCall)return;
-const invite=pendingIncomingCall;
-try{
-await db.from("call_signals").insert({
-call_id:invite.call_id,
-caller_id:invite.caller_id,
-callee_id:invite.callee_id,
-sender_id:currentUser.id,
-event_type:"decline",
-payload:{}
-});
-}catch(error){console.error("Refus de l'appel impossible :",error)}
-pendingIncomingCall=null;
-$("callOverlay").hidden=true;
-$("incomingCallActions").hidden=true;
-}
-async function closeCall(sendHangup=false){
-const call=currentCall;
-if(!call)return;
-currentCall=null;
-if(sendHangup){
-try{
-await db.from("call_signals").insert({
-call_id:call.id,
-caller_id:call.callerId,
-callee_id:call.calleeId,
-sender_id:currentUser.id,
-event_type:"hangup",
-payload:{}
-});
-}catch(error){console.warn("Signal de fin d'appel non envoyé :",error)}
-}
-if(call.pc){
-call.pc.ontrack=null;call.pc.onicecandidate=null;
-call.pc.close();
-}
-if(call.localStream)call.localStream.getTracks().forEach(track=>track.stop());
-if(call.remoteStream)call.remoteStream.getTracks().forEach(track=>track.stop());
-if(call.channel)await db.removeChannel(call.channel);
-$("localCallVideo").srcObject=null;
-$("remoteCallVideo").srcObject=null;
-$("remoteCallAudio").srcObject=null;
-$("callOverlay").hidden=true;
-$("incomingCallActions").hidden=true;
-$("activeCallActions").hidden=true;
-$("toggleCallMic").innerHTML='<i data-lucide="mic"></i> Micro';
-$("toggleCallCamera").innerHTML='<i data-lucide="video"></i> Caméra';
-icons();
-}
-async function listenForIncomingCalls(){
-if(!currentUser)return;
-if(incomingCallChannel){await db.removeChannel(incomingCallChannel);incomingCallChannel=null}
-const channel=db.channel("chipchat-incoming-"+currentUser.id);
-channel.on("postgres_changes",{
-event:"INSERT",schema:"public",table:"call_signals",filter:"callee_id=eq."+currentUser.id
-},async payload=>{
-const signal=payload.new;
-if(signal.event_type!=="invite"||signal.sender_id===currentUser.id)return;
-if(currentCall||pendingIncomingCall)return;
-const caller=await getProfileById(signal.caller_id);
-if(!caller)return;
-pendingIncomingCall={
-call_id:signal.call_id,
-caller_id:signal.caller_id,
-callee_id:signal.callee_id,
-mode:signal.payload?.mode==="video"?"video":"audio",
-friend:caller
-};
-showCallOverlay(
-(pendingIncomingCall.mode==="video"?"Appel vidéo de ":"Appel audio de ")+profileName(caller),
-"Cette personne souhaite t'appeler."
-);
-$("incomingCallActions").hidden=false;
-$("activeCallActions").hidden=true;
-$("callVideos").classList.toggle("audio-only",pendingIncomingCall.mode==="audio");
-$("localCallVideo").srcObject=null;
-$("remoteCallVideo").srcObject=null;
-$("remoteCallAudio").srcObject=null;
-});
-try{
-await waitForChannel(channel);
-incomingCallChannel=channel;
-}catch(error){console.error("Écoute des appels entrants impossible :",error)}
-}
-$("audioCallButton").onclick=()=>startOutgoingCall("audio");
-$("videoCallButton").onclick=()=>startOutgoingCall("video");
-$("acceptCall").onclick=acceptIncomingCall;
-$("declineCall").onclick=declineIncomingCall;
-$("hangupCall").onclick=()=>closeCall(true);
-$("toggleCallMic").onclick=()=>{
-if(!currentCall?.localStream)return;
-const track=currentCall.localStream.getAudioTracks()[0];if(!track)return;
-track.enabled=!track.enabled;
-$("toggleCallMic").innerHTML=track.enabled?'<i data-lucide="mic"></i> Micro':'<i data-lucide="mic-off"></i> Micro coupé';
-icons();
-};
-$("toggleCallCamera").onclick=()=>{
-if(!currentCall?.localStream)return;
-const track=currentCall.localStream.getVideoTracks()[0];if(!track)return;
-track.enabled=!track.enabled;
-$("toggleCallCamera").innerHTML=track.enabled?'<i data-lucide="video"></i> Caméra':'<i data-lucide="video-off"></i> Caméra coupée';
-icons();
-};
 
 /* GROUPES */
 function wallpaperStorageKey(conversationId=activeConversation?.id){return currentUser&&conversationId?"chipchat_wallpaper_"+currentUser.id+"_"+conversationId:null}
@@ -720,10 +602,6 @@ const button=$("chatHeaderAvatar");button.replaceChildren();
 if(imageUrl){const img=document.createElement("img");img.src=imageUrl;img.alt="Photo de conversation";button.append(img)}
 else button.textContent=(name||"C").trim().charAt(0).toUpperCase();
 $("groupPhotoActions").hidden=!activeGroup;
-$("audioCallButton").disabled=activeGroup;
-$("videoCallButton").disabled=activeGroup;
-$("audioCallButton").title=activeGroup?"Les appels de groupe ne sont pas encore disponibles":"Appel audio";
-$("videoCallButton").title=activeGroup?"Les appels de groupe ne sont pas encore disponibles":"Appel vidéo";
 }
 $("chatHeaderAvatar").onclick=()=>{
 const panel=$("chatAppearancePanel"),opening=!panel.classList.contains("open");
@@ -868,7 +746,6 @@ applyChatWallpaper("");updateWallpaperSelection("");$("wallpaperFile").value="";
 }
 document.querySelectorAll(".wallpaper-choice").forEach(b=>b.onclick=()=>updateWallpaperSelection(b.dataset.wallpaper));
 $("saveWallpaper").onclick=saveWallpaper;$("resetWallpaper").onclick=resetChatWallpaper;
-
 async function loadConversations(){
 if(!currentUser)return;
 const list=$("conversationList");list.textContent="Chargement...";
@@ -1106,11 +983,13 @@ async function refresh(){
 const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
 $("auth").hidden=!!currentUser;$("app").hidden=!currentUser;$("navigation").hidden=!currentUser;$("logout").hidden=!currentUser;$("headerAvatar").hidden=!currentUser;
 if(currentUser){
-loadThemeMode();loadAIHistory();renderAIHistory();loadAvatar();await loadProfile();await loadConversations();showPage("messages");listenForIncomingCalls();
-}else{
-if(currentCall)await closeCall(false);
-if(incomingCallChannel){await db.removeChannel(incomingCallChannel);incomingCallChannel=null}
-currentProfile=null;acceptedFriends=[];activeConversation=null;activeFriend=null;activeGroup=false;chipGroups=[];aiHistory=[];renderAIHistory();loadThemeMode();stopCamera(false);stopMessageRefresh();setAuthMode("signup");loadAvatar();
+startIncomingListener();
+loadThemeMode();loadAIHistory();renderAIHistory();loadAvatar();await loadProfile();await loadConversations();showPage("messages")
+}
+else{
+stopIncomingListener();
+if(activeCallId)await hangupCall();
+currentProfile=null;acceptedFriends=[];activeConversation=null;activeFriend=null;activeGroup=false;chipGroups=[];aiHistory=[];renderAIHistory();loadThemeMode();stopCamera(false);stopMessageRefresh();setAuthMode("signup");loadAvatar()
 }
 icons();requestAnimationFrame(moveNavIndicator);
 }
@@ -1135,7 +1014,7 @@ const {error}=await db.auth.signInWithPassword({email,password});$("login").disa
 if(error){$("status").textContent=error.message;return}
 $("status").textContent="Connexion réussie !";await refresh();
 };
-$("logout").onclick=async()=>{if(currentCall)await closeCall(true);stopCamera(false);await db.auth.signOut();await refresh()};
+$("logout").onclick=async()=>{if(activeCallId)await hangupCall();stopIncomingListener();stopCamera(false);await db.auth.signOut();await refresh()};
 
 async function sendFriendRequest(userId,button){
 if(!currentUser||!userId||userId===currentUser.id)return;
