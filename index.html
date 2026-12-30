@@ -267,12 +267,35 @@ nav button i{width:20px;height:20px}
 <section id="auth" class="panel">
 <h1>Bienvenue sur ChipChat 💙</h1>
 <p>Discute, partage et retrouve tes amis.</p>
-<div class="actions"><button id="showSignup">Créer un compte</button><button id="showLogin" class="secondary">Connexion</button></div>
-<div id="usernameField"><h2>Choisis ton pseudo</h2><input id="username" placeholder="Ton pseudo" maxlength="24"></div>
+
+<div class="actions">
+<button id="showSignup">Créer un compte</button>
+<button id="showLogin" class="secondary">Connexion</button>
+</div>
+
+<div id="signupView">
 <h2 id="authTitle">Créer mon compte</h2>
-<input id="email" type="email" placeholder="Adresse e-mail">
-<input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)">
-<div class="actions"><button id="signup">Créer mon compte</button><button id="login" class="secondary" hidden>Me connecter</button></div>
+<div id="usernameField">
+<h2>Choisis ton pseudo</h2>
+<input id="username" placeholder="Ton pseudo" maxlength="24" autocomplete="username">
+</div>
+<input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email">
+<input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)" autocomplete="new-password">
+<div class="actions">
+<button id="signup">Créer mon compte</button>
+</div>
+</div>
+
+<div id="loginView" hidden>
+<h2>Connexion</h2>
+<p>Ravi de te retrouver sur ChipChat 💙</p>
+<input id="emailLogin" type="email" placeholder="Adresse e-mail" autocomplete="email">
+<input id="passwordLogin" type="password" placeholder="Mot de passe" autocomplete="current-password">
+<div class="actions">
+<button id="login">Me connecter</button>
+</div>
+</div>
+
 <p id="status" class="status"></p>
 </section>
 
@@ -547,7 +570,6 @@ if(name==="avatar"){renderAvatar();resize3DAvatar()}
 icons();
 requestAnimationFrame(moveNavIndicator);
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
 /* CHIP AVATAR 3D */
 const avatarDefaults={skin:"#e9b995",hair:"#38271f",outfit:"#3985ff",accessory:"none"};
@@ -908,6 +930,18 @@ aiHistory=[];saveAIHistory();renderAIHistory();$("aiStatus").textContent="Histor
 };
 
 /* AUTHENTIFICATION */
+function setAuthMode(mode){
+authMode=mode==="login"?"login":"signup";
+$("signupView").hidden=authMode!=="signup";
+$("loginView").hidden=authMode!=="login";
+$("showSignup").classList.toggle("secondary",authMode!=="signup");
+$("showLogin").classList.toggle("secondary",authMode!=="login");
+$("status").textContent="";
+}
+
+$("showSignup").onclick=()=>setAuthMode("signup");
+$("showLogin").onclick=()=>setAuthMode("login");
+
 async function refresh(){
 const {data:{session}}=await db.auth.getSession();
 currentUser=session?.user||null;
@@ -939,12 +973,14 @@ $("status").textContent="Compte créé ! Vérifie tes e-mails si une confirmatio
 await refresh();
 };
 $("login").onclick=async()=>{
-const email=$("email").value.trim(),password=$("password").value;
+const email=$("emailLogin").value.trim(),password=$("passwordLogin").value;
 if(!email||!password){$("status").textContent="Entre ton e-mail et ton mot de passe.";return}
 $("login").disabled=true;$("status").textContent="Connexion...";
 const {error}=await db.auth.signInWithPassword({email,password});
-$("login").disabled=false;$("status").textContent=error?error.message:"Connexion réussie !";
-if(!error)await refresh();
+$("login").disabled=false;
+if(error){$("status").textContent=error.message;return}
+$("status").textContent="Connexion réussie !";
+await refresh();
 };
 $("logout").onclick=async()=>{stopCamera(false);await db.auth.signOut();await refresh()};
 
@@ -1130,6 +1166,7 @@ if(show)$("cameraStatus").textContent="Caméra fermée.";
 $("switchCamera").onclick=switchCamera;
 $("stopCamera").onclick=()=>stopCamera(true);
 
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
 refresh();
 icons();
